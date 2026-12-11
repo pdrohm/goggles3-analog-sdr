@@ -1,0 +1,24 @@
+PONG t
+== r_lin --ph-lin alive=
+stream #1 kBps=10755 fields=0 rows=0 lost=10661 color_fields=0 fd=0 decode_pct=98 backlog_kB=552 fps_x10=0
+stream #2 kBps=11380 fields=0 rows=0 lost=21015 color_fields=0 fd=0 decode_pct=98 backlog_kB=411 fps_x10=0
+stream #3 kBps=10566 fields=0 rows=0 lost=31280 color_fields=0 fd=0 decode_pct=99 backlog_kB=2328 fps_x10=0
+stream #4 kBps=11373 fields=0 rows=0 lost=42469 color_fields=0 fd=0 decode_pct=99 backlog_kB=749 fps_x10=0
+stream #5 kBps=11186 fields=0 rows=0 lost=53257 color_fields=0 fd=0 decode_pct=99 backlog_kB=667 fps_x10=0
+stream #6 kBps=10948 fields=0 rows=0 lost=62678 color_fields=0 fd=0 decode_pct=99 backlog_kB=1861 fps_x10=0
+== r_pb  alive=
+stream #1 kBps=6976 fields=0 rows=0 lost=15867 color_fields=0 fd=0 decode_pct=99 backlog_kB=6473 fps_x10=0
+stream #2 kBps=7452 fields=0 rows=0 lost=32149 color_fields=0 fd=0 decode_pct=99 backlog_kB=5713 fps_x10=0
+stream #3 kBps=7536 fields=0 rows=0 lost=48412 color_fields=0 fd=0 decode_pct=99 backlog_kB=5650 fps_x10=0
+stream #4 kBps=7553 fields=0 rows=0 lost=63513 color_fields=0 fd=0 decode_pct=99 backlog_kB=5847 fps_x10=0
+== r_corlin --color --sat 150 --ph-lin alive=
+stream #1 kBps=8349 fields=0 rows=0 lost=10713 color_fields=0 fd=0 decode_pct=99 backlog_kB=3919 fps_x10=0
+stream #2 kBps=8244 fields=0 rows=0 lost=21139 color_fields=0 fd=0 decode_pct=99 backlog_kB=4474 fps_x10=0
+stream #3 kBps=8947 fields=0 rows=0 lost=33240 color_fields=0 fd=0 decode_pct=99 backlog_kB=3737 fps_x10=0
+stream #4 kBps=8692 fields=0 rows=0 lost=44544 color_fields=0 fd=0 decode_pct=99 backlog_kB=3592 fps_x10=0
+stream #5 kBps=9081 fields=0 rows=0 lost=55899 color_fields=0 fd=0 decode_pct=99 backlog_kB=3065 fps_x10=0
+== r_cor --color --sat 150 alive=
+stream #1 kBps=6333 fields=0 rows=0 lost=13565 color_fields=0 fd=0 decode_pct=99 backlog_kB=6823 fps_x10=0
+stream #2 kBps=5986 fields=0 rows=0 lost=27951 color_fields=0 fd=0 decode_pct=99 backlog_kB=8585 fps_x10=0
+stream #3 kBps=6100 fields=0 rows=0 lost=43955 color_fields=0 fd=0 decode_pct=99 backlog_kB=8099 fps_x10=0
+PONG t

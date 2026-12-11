@@ -1,0 +1,16 @@
+{
+  "name": "pedro-fpv",
+  "owner": {
+    "name": "Pedro"
+  },
+  "plugins": [
+    {
+      "name": "fpv-editor",
+      "source": "./",
+      "description": "AI video editor for FPV drone footage."
+    }
+  ],
+  "metadata": {
+    "description": "Personal FPV drone video tools"
+  }
+}

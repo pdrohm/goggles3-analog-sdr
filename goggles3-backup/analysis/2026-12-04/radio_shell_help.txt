@@ -1,0 +1,6 @@
+[dji_mb_ctrl] read global seq: 2
+Send message, from machine 0x900 host 1e07, to machine 0 host 0e00, msg_id: 00090055, attrib: 00001040, len: 9, seq_id: 2, data:
+  00 64 00 18 68 65 6c 70 0d 
+duss_event_send_sync_v2() error: -1002
+operation fail, error: -1002
+EXIT=255

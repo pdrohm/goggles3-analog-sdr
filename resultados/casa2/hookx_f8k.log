@@ -1,0 +1,19 @@
+PONG t
+TUNE nf=0x00000a36 status=0x00000000 cur_nf=0x00000a36 lock_ms=3
+F8RUN bytes=16777216 in 1350.6 ms (11.84 MB/s)
+F8_STAT sent=16777216 ticks=1342 laps=10 waits=241478 qfull=0 err=0 wr_still_n=22 wr_still_max=9
+  pause ends at tick 51 ms=7 cur_nf=0x00040a36
+  pause ends at tick 117 ms=5 cur_nf=0x00040a36
+  pause ends at tick 158 ms=5 cur_nf=0x00040a36
+  pause ends at tick 195 ms=9 cur_nf=0x00040a36
+  pause ends at tick 265 ms=7 cur_nf=0x00040a36
+  pause ends at tick 283 ms=6 cur_nf=0x00040a36
+  pause ends at tick 378 ms=9 cur_nf=0x00040a36
+  pause ends at tick 547 ms=8 cur_nf=0x00040a36
+  pause ends at tick 571 ms=5 cur_nf=0x00040a36
+  pause ends at tick 627 ms=5 cur_nf=0x00040a36
+F8RUN bytes=33554432 in 2698.7 ms (11.85 MB/s)
+F8_STAT sent=33554432 ticks=2693 laps=20 waits=469728 qfull=4 err=0 wr_still_n=47 wr_still_max=17
+0x71286ab0: 00040a36 00000000 0a360001 00000004
+0x71286ac0: 00020000 00040a36 00040a36 00000000
+PONG t

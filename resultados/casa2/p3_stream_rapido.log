@@ -1,0 +1,15 @@
+PONG t
+== f_lin --ph-lin alive=
+stream #1 kBps=11055 fields=0 rows=0 lost=11374 color_fields=0 fd=0 decode_pct=88 backlog_kB=538 fps_x10=0
+stream #2 kBps=11573 fields=0 rows=0 lost=21319 color_fields=0 fd=0 decode_pct=88 backlog_kB=333 fps_x10=0
+stream #3 kBps=11431 fields=0 rows=0 lost=31910 color_fields=0 fd=0 decode_pct=88 backlog_kB=247 fps_x10=0
+stream #4 kBps=12219 fields=0 rows=0 lost=43477 color_fields=0 fd=0 decode_pct=88 backlog_kB=190 fps_x10=0
+stream #5 kBps=11298 fields=0 rows=0 lost=60383 color_fields=0 fd=0 decode_pct=83 backlog_kB=374 fps_x10=0
+stream #6 kBps=11660 fields=0 rows=0 lost=71774 color_fields=0 fd=0 decode_pct=88 backlog_kB=638 fps_x10=0
+== f_corlin --color --sat 150 --ph-lin alive=
+stream #1 kBps=10265 fields=0 rows=0 lost=11076 color_fields=0 fd=0 decode_pct=99 backlog_kB=1753 fps_x10=0
+stream #2 kBps=10013 fields=0 rows=0 lost=22528 color_fields=0 fd=0 decode_pct=99 backlog_kB=2582 fps_x10=0
+stream #3 kBps=10302 fields=0 rows=0 lost=34748 color_fields=0 fd=0 decode_pct=98 backlog_kB=1468 fps_x10=0
+stream #4 kBps=10815 fields=0 rows=0 lost=47337 color_fields=0 fd=0 decode_pct=99 backlog_kB=1271 fps_x10=0
+stream #5 kBps=10476 fields=0 rows=0 lost=58096 color_fields=0 fd=0 decode_pct=99 backlog_kB=2019 fps_x10=0
+PONG t

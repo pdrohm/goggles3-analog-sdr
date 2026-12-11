@@ -1,0 +1,51 @@
+diff --git a/wip/stream-lanes/stream/cvbs_stream.c b/wip/stream-lanes/stream/cvbs_stream.c
+index a40697f..1a94ac6 100644
+--- a/wip/stream-lanes/stream/cvbs_stream.c
++++ b/wip/stream-lanes/stream/cvbs_stream.c
+@@ -31,7 +31,10 @@
+ #ifndef CVS_JUMP_RAD
+ #define CVS_JUMP_RAD 1.9     /* jump rule threshold, rad per sample step */
+ #endif
+-#define CVS_HOLD_MAX 3       /* longest run of held samples the jump rule may cause */
++#ifndef CVS_RENDER_FIR
++#define CVS_RENDER_FIR 0     /* 1: notch once per sample + one lerp per pixel (faster, not bit-exact) */
++#endif
++#define CVS_HOLD_MAX 3      /* longest run of held samples the jump rule may cause */
+ 
+ uint64_t (*cvbs_stream_clock_ns)(void) = 0;
+ 
+@@ -434,6 +437,34 @@ static void render(cvbs_stream_t *st, double e, float lb, float sh)
+     const int32_t Sq = st->step_q, Hq = st->half_q;
+     int32_t pq = (int32_t)((e + st->act0 - (double)i0) * 65536.0 + 0.5);
+     uint8_t *dst = st->line;
++#if CVS_RENDER_FIR
++    /* Fast path: the chroma notch (2c + cm + cp) is applied once per input sample j, with its side taps at j -+ half
++       (a constant fraction, so one lerp each), then each pixel takes ONE lerp of that filtered line instead of three.
++       Not bit-exact with the 3-lerp path: the side taps get the pixel's lerp on top of their own (second order). */
++    {
++        const int32_t jlo = pq >> 16;
++        const int32_t jhi = ((pq + (CVBS_STREAM_W - 1) * Sq) >> 16) + 1;
++        const int32_t mo = (-Hq) >> 16, mf = (-Hq) & 0xffff;   /* j - half = (j + mo) + mf / 65536 */
++        const int32_t po = Hq >> 16,    pf = Hq & 0xffff;      /* j + half = (j + po) + pf / 65536 */
++        if (jlo + mo >= 0 && jhi + po + 1 < span && jhi - jlo + 1 <= CVS_SPAN_MAX) {
++            int32_t w[CVS_SPAN_MAX];
++            for (int32_t j = jlo; j <= jhi; j++) {
++                const int32_t a = j + mo, b = j + po;
++                const int32_t cm = vl[a] * 65536 + mf * (vl[a + 1] - vl[a]);
++                const int32_t cp = vl[b] * 65536 + pf * (vl[b + 1] - vl[b]);
++                w[j - jlo] = 2 * (vl[j] * 65536) + cm + cp;   /* |w| <= 4 * 127 * vlen * 65536 < 2^31 for vlen <= 63 */
++            }
++            for (int x = 0; x < CVBS_STREAM_W; x++, pq += Sq) {
++                const int32_t i = (pq >> 16) - jlo, f = pq & 0xffff;
++                const int64_t y4 = (int64_t)w[i] + (((int64_t)f * (int64_t)(w[i + 1] - w[i])) >> 16);
++                int64_t v = ((y4 - LB4) * G + ((int64_t)1 << 31)) >> 32;
++                v = v < 0 ? 0 : (v > 255 ? 255 : v);
++                dst[x] = (uint8_t)v;
++            }
++            return;
++        }
++    }
++#endif
+     for (int x = 0; x < CVBS_STREAM_W; x++, pq += Sq) {
+         int32_t pm = pq - Hq, pp = pq + Hq;
+         int32_t i = pq >> 16, im = pm >> 16, ip = pp >> 16;

@@ -1,0 +1,16 @@
+== FPV_PHLIN=1
+gnal) decoded in 1291.90 ms = 80.74 ns/sample; rows=16255 good=15688 low/mid/high=0/16255/0 vsyncs=37
+== FPV_COLOR=1
+gnal) decoded in 2943.35 ms = 183.96 ns/sample; rows=16246 good=15210 low/mid/high=0/16246/0 vsyncs=4
+== FPV_COLOR=1 FPV_PHLIN=1
+gnal) decoded in 1984.16 ms = 124.01 ns/sample; rows=16255 good=15688 low/mid/high=0/16255/0 vsyncs=3
+== FPV_CHUNK=4096
+gnal) decoded in 2116.22 ms = 132.26 ns/sample; rows=16246 good=15210 low/mid/high=0/16246/0 vsyncs=4
+cpu0
+1 ms = 88.94 ns/sample; rows=8126 good=7799 low/mid
+cpu1
+3 ms = 80.49 ns/sample; rows=8126 good=7799 low/mid
+cpu2
+0 ms = 76.89 ns/sample; rows=8126 good=7799 low/mid
+cpu3
+9 ms = 77.01 ns/sample; rows=8126 good=7799 low/mid

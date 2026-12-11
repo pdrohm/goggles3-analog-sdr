@@ -1,0 +1,17 @@
+PONG t
+F8RUN bytes=67108864 in 5368.2 ms (11.92 MB/s)
+F8_STAT sent=67108864 ticks=5360 laps=45 waits=1006450 qfull=5 err=0 peak=2047 dt_max=9
+  lap at tick 117 loop_dt=2 wr_step=151168
+  lap at tick 174 loop_dt=1 wr_step=156896
+  lap at tick 290 loop_dt=2 wr_step=210912
+PONG t
+F8RUN bytes=67108864 in 5302.2 ms (12.07 MB/s)
+F8_STAT sent=67108864 ticks=5295 laps=43 waits=851178 qfull=7 err=0 peak=1604 dt_max=6
+  lap at tick 144 loop_dt=2 wr_step=216416
+  lap at tick 205 loop_dt=2 wr_step=210464
+  lap at tick 339 loop_dt=1 wr_step=151296
+F8RUN bytes=33554432 in 2712.1 ms (11.79 MB/s)
+F8_STAT sent=33554432 ticks=2702 laps=24 waits=463425 qfull=6 err=0 peak=1875 dt_max=34
+  lap at tick 102 loop_dt=2 wr_step=210912
+  lap at tick 246 loop_dt=1 wr_step=151040
+PONG t

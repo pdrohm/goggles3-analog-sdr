@@ -1,0 +1,45 @@
+== 1-0:1.0 :  |  | speed= | bInterfaceClass=09 drv=hub
+== 2-0:1.0 :  |  | speed= | bInterfaceClass=09 drv=hub
+== 2-1 2ca3:1020 DJI | C5 | speed=5000 | bInterfaceClass= drv=usb
+== 2-1:1.0 :  |  | speed= | bInterfaceClass=ff drv=
+== 2-1:1.1 :  |  | speed= | bInterfaceClass=ff drv=
+== 2-1:1.10 :  |  | speed= | bInterfaceClass=ff drv=
+== 2-1:1.2 :  |  | speed= | bInterfaceClass=ff drv=
+== 2-1:1.3 :  |  | speed= | bInterfaceClass=ff drv=
+== 2-1:1.4 :  |  | speed= | bInterfaceClass=ff drv=usbfs
+== 2-1:1.5 :  |  | speed= | bInterfaceClass=ff drv=
+== 2-1:1.6 :  |  | speed= | bInterfaceClass=ff drv=
+== 2-1:1.7 :  |  | speed= | bInterfaceClass=ff drv=usbfs
+== 2-1:1.8 :  |  | speed= | bInterfaceClass=ff drv=usbfs
+== 2-1:1.9 :  |  | speed= | bInterfaceClass=ff drv=usbfs
+== usb1 1d6b:0002 Linux 5.4.123-rt59-g4d0cc6697013-ab38460 xhci-hcd | xHCI Host Controller | speed=480 | bInterfaceClass= drv=usb
+== usb2 1d6b:0003 Linux 5.4.123-rt59-g4d0cc6697013-ab38460 xhci-hcd | xHCI Host Controller | speed=5000 | bInterfaceClass= drv=usb
+
+total 0
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 apple_roleswitch
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 cdc_acm
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 cdc_eem
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 cdc_ether
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 cdc_ncm
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 cdc_subset
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 cdc_wdm
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 hub
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 net1080
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 option
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 qmi_wwan
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 qmi_wwan_f
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 qmi_wwan_q
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 rndis_host
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 snd-usb-audio
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 usb
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 usb-storage
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 usb_aoa
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 usbfs
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 usbhid
+drwxr-xr-x 2 root root 0 2026-12-04 10:03 uvcvideo
+== f9000000.usb
+driver driver_override modalias of_node pools power subsystem uevent xhci-hcd.3.auto 
+== f9100000.usb
+driver driver_override gadget modalias of_node power subsystem udc uevent xhci-hcd.2.auto 
+== f910c000.typecotg
+driver driver_override modalias of_node power subsystem uevent 

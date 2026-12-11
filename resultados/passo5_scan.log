@@ -1,0 +1,28 @@
+SCAN nf=0x0000099f lock_ms=43 nsamp=16384 rms2=2.00 pk2=33 rms3=2.68 pk3=43 dt_ms=87
+SCAN nf=0x000009b3 lock_ms=119 nsamp=16384 rms2=3.68 pk2=34 rms3=3.64 pk3=14 dt_ms=162
+SCAN nf=0x000009c7 lock_ms=119 nsamp=16384 rms2=121.00 pk2=1071 rms3=98.60 pk3=301 dt_ms=163
+SCAN nf=0x000009db lock_ms=118 nsamp=16384 rms2=2.36 pk2=29 rms3=4.36 pk3=74 dt_ms=162
+SCAN nf=0x000009ef lock_ms=120 nsamp=16384 rms2=3.60 pk2=48 rms3=3.28 pk3=29 dt_ms=164
+SCAN nf=0x00000a03 lock_ms=119 nsamp=16384 rms2=66.12 pk2=218 rms3=75.20 pk3=253 dt_ms=163
+SCAN nf=0x00000a17 lock_ms=115 nsamp=16384 rms2=1.12 pk2=11 rms3=2.24 pk3=29 dt_ms=158
+SCAN nf=0x00000a2b lock_ms=119 nsamp=16384 rms2=3.08 pk2=18 rms3=3.92 pk3=34 dt_ms=162
+SCAN nf=0x00000a3f lock_ms=121 nsamp=16384 rms2=84.48 pk2=369 rms3=92.24 pk3=289 dt_ms=164
+SCAN nf=0x00000a53 lock_ms=121 nsamp=16384 rms2=3.00 pk2=40 rms3=2.92 pk3=47 dt_ms=165
+SCAN nf=0x00000a67 lock_ms=118 nsamp=16384 rms2=3.76 pk2=41 rms3=3.08 pk3=30 dt_ms=162
+SCAN nf=0x00000a7b lock_ms=120 nsamp=16384 rms2=62.64 pk2=203 rms3=64.76 pk3=203 dt_ms=164
+SCAN nf=0x00000a8f lock_ms=117 nsamp=16384 rms2=1884.16 pk2=13268 rms3=1883.88 pk3=12370 dt_ms=237
+SCAN nf=0x00000aa3 lock_ms=40 nsamp=16384 rms2=1884.16 pk2=13268 rms3=1883.88 pk3=12370 dt_ms=161
+SCAN nf=0x00000ab7 lock_ms=5 nsamp=16384 rms2=1884.16 pk2=13268 rms3=1883.88 pk3=12370 dt_ms=126
+SCAN nf=0x00000acb lock_ms=89 nsamp=16384 rms2=2.28 pk2=22 rms3=3.16 pk3=47 dt_ms=133
+mask=0x00000001 rms=27
+mask=0x00000002 rms=25
+mask=0x00000004 rms=31
+mask=0x00000008 rms=37
+BEST mask=0x00000008 rms=37
+SCAN nf=0x00000acb lock_ms=126 nsamp=16384 rms2=2.76 pk2=43 rms3=4.12 pk3=66 dt_ms=170
+SCAN nf=0x00000aa3 lock_ms=90 nsamp=16384 rms2=3.00 pk2=28 rms3=3.52 pk3=42 dt_ms=134
+SCAN nf=0x00000a8f lock_ms=119 nsamp=16384 rms2=62.36 pk2=225 rms3=64.00 pk3=201 dt_ms=163
+SCAN nf=0x00000a7b lock_ms=120 nsamp=16384 rms2=1.84 pk2=26 rms3=1.76 pk3=23 dt_ms=164
+SCAN nf=0x00000aa3 lock_ms=120 nsamp=16384 rms2=3.04 pk2=25 rms3=2.88 pk3=24 dt_ms=164
+SCAN nf=0x00000a3f lock_ms=119 nsamp=16384 rms2=62.60 pk2=187 rms3=70.48 pk3=247 dt_ms=163
+SCAN nf=0x000009c7 lock_ms=121 nsamp=16384 rms2=2.60 pk2=39 rms3=2.84 pk3=44 dt_ms=165

@@ -1,0 +1,4 @@
+ant2: ANALOG RX OK freq=5800MHz nf=0x0a36 frames=8 sig=-34dBm hsync=691 vsync=11 cvbs=1
+ant3: ANALOG RX OK freq=5800MHz nf=0x0a36 frames=8 sig=-34dBm hsync=637 vsync=10 cvbs=1
+div: ANALOG RX OK freq=5800MHz nf=0x0a36 frames=8 sig=-32dBm hsync=692 vsync=11 cvbs=1
+mimo: ANALOG RX OK freq=5800MHz nf=0x0a36 frames=8 sig=-34dBm hsync=597 vsync=9 cvbs=1

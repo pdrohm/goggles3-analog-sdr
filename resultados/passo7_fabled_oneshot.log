@@ -1,0 +1,22 @@
+cap len=1966080 st=0x731f5e81  fable #1 OK rms=63 rho_x1000=11 PAL sync=amp L_x100=98301 lines=166 vs_x100=85 vrow=112 blank_khz=-4815 amp=69 wrote=163 ms=103
+cap len=1966080 st=0x731f5f01  fable #2 RHO rms=218 rho_x1000=553 PAL sync=amp L_x100=98304 lines=166 vs_x100=16 vrow=112 blank_khz=-4810 amp=169 wrote=0 ms=74
+cap len=1966080 st=0x731f5e81  fable #3 NOSIG rms=3 rho_x1000=191 wrote=0 ms=12
+cap len=1966080 st=0x731f6381  fable #4 OK rms=59 rho_x1000=19 PAL sync=amp L_x100=98301 lines=165 vs_x100=3 vrow=4 blank_khz=-4867 amp=63 wrote=165 ms=108
+cap len=1966080 st=0x731f6381  fable #5 RHO rms=199 rho_x1000=156 PAL sync=amp L_x100=98319 lines=166 vs_x100=22 vrow=0 blank_khz=-4751 amp=204 wrote=0 ms=88
+cap len=1966080 st=0x731f6361  fable #6 NOSIG rms=4 rho_x1000=226 wrote=0 ms=14
+cap len=1966080 st=0x731f6361  fable #7 OK rms=64 rho_x1000=14 PAL sync=amp L_x100=98304 lines=165 vs_x100=91 vrow=17 blank_khz=-4782 amp=68 wrote=163 ms=75
+cap len=1966080 st=0x731f5e61  fable #8 RHO rms=209 rho_x1000=354 PAL sync=amp L_x100=98306 lines=166 vs_x100=30 vrow=51 blank_khz=-4714 amp=190 wrote=0 ms=84
+cap len=1966080 st=0x731f5ea1  fable #9 NOSIG rms=3 rho_x1000=112 wrote=0 ms=11
+cap len=1966080 st=0x731f5ee1  fable #10 OK rms=66 rho_x1000=17 PAL sync=amp L_x100=98304 lines=166 vs_x100=89 vrow=49 blank_khz=-4815 amp=71 wrote=163 ms=74
+cap len=1966080 st=0x731d8361  fable #11 RHO rms=214 rho_x1000=592 PAL sync=amp L_x100=98300 lines=166 vs_x100=62 vrow=3 blank_khz=-4845 amp=157 wrote=0 ms=77
+cap len=1966080 st=0x731f5e61  fable #12 NOSIG rms=4 rho_x1000=251 wrote=0 ms=12
+cap len=1966080 st=0x731f5e61  fable #13 OK rms=66 rho_x1000=22 PAL sync=amp L_x100=98301 lines=166 vs_x100=4 vrow=3 blank_khz=-4766 amp=70 wrote=166 ms=158
+cap len=1966080 st=0x731f5ec1  fable #14 OK rms=144 rho_x1000=42 PAL sync=amp L_x100=98301 lines=166 vs_x100=98 vrow=147 blank_khz=-4185 amp=68 wrote=88 ms=83
+cap len=1966080 st=0x731f5e61  fable #15 OK rms=60 rho_x1000=20 PAL sync=amp L_x100=98304 lines=165 vs_x100=91 vrow=111 blank_khz=-4859 amp=65 wrote=162 ms=79
+cap len=1966080 st=0x731f5ec1  fable #16 RHO rms=226 rho_x1000=576 PAL sync=amp L_x100=98300 lines=165 vs_x100=12 vrow=0 blank_khz=-4797 amp=167 wrote=0 ms=82
+cap len=1966080 st=0x731d8361  fable #17 NOSIG rms=4 rho_x1000=630 wrote=0 ms=19
+cap len=1966080 st=0x731f5ee1  fable #18 OK rms=67 rho_x1000=16 PAL sync=amp L_x100=98301 lines=166 vs_x100=5 vrow=7 blank_khz=-4780 amp=71 wrote=166 ms=131
+cap len=1966080 st=0x731f5e81  fable #19 NOSIG rms=4 rho_x1000=497 wrote=0 ms=10
+cap len=1966080 st=0x731f5f01  fable #20 NOSIG rms=4 rho_x1000=483 wrote=0 ms=11
+FABLE RX freq=5800MHz nf=0x0a36 captures=20 good=8 field_rows=310/312 sig=-96dBm
+rc=0

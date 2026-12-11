@@ -1,0 +1,52 @@
+  PID USER         NAME                        ARGS                       
+    1 root         init                        init
+  316 root         init                        init subcontext u:r:vendor_init:s0 9
+  317 root         init                        init subcontext u:r:vendor_init:s0 10
+  326 logd         logd                        logd
+  336 root         watchdogd                   watchdogd 2 6
+  337 root         dji_sdrs_agent              dji_sdrs_agent
+  352 system       servicemanager              servicemanager
+  353 root         vold                        vold --blkid_context=u:r:blkid:s0 --blkid_untrusted_context=u:r:blkid_untrusted:s0 --fsck_context=u:r:fsck:s0 --fsck_untrusted_context=u:r:fsck_untrusted:s0
+  354 root         sh                          sh
+  357 system       android.hardware.configstore@1.1-service android.hardware.configstore@1.1-service
+  358 root         netd                        netd
+  363 root         usb_bulk_raw                usb_bulk_raw
+  364 root         usb_bulk_raw                usb_bulk_raw 4
+  368 root         usb_bulk_raw                usb_bulk_raw 5
+  369 root         usb_bulk_raw                usb_bulk_raw 6
+  370 root         usb_bulk_raw                usb_bulk_raw 1
+  789 tombstoned   tombstoned                  tombstoned
+  790 root         coredump_monitor            coredump_monitor -p /blackbox/system/coredump -i 10 -n 10 -s 50
+  952 root         dji_kmsg                    dji_kmsg -l 10M -d /blackbox/system/ -n 8
+  958 root         logcat                      logcat -v threadtime -f /blackbox/system/system.log -r32768 -n5 DUSS85*:I OMX*:I DjiPlayer*:I OmxPlayer*:I DUSS75*:I DUSS7F:I DUSS12*:I DUSS11*:I DUSS5D*:I DUSS52*:I SysMode*:I DUSS5A*:I DUSS70*:I DUSS4A*:I DLNA*:I vold*:I VoldClt:D *:E DUSS73:I DUSS80:I wpa_supplicant*:I DUSS53*:I DUSS5C*:I hostapd*:I ENGPC*:I lbluez_app*:I
+  961 root         logcat                      logcat -v threadtime -f /blackbox/system/upgrade.log -r4096 -n7 DUSS63:I FTP:V *:S
+  968 root         tee-supplicant              tee-supplicant
+  971 root         dji_config_store            dji_config_store
+  973 root         dji_blackbox                dji_blackbox -v 2
+  975 root         dji_sys                     dji_sys
+  977 root         dji_media_player            dji_media_player
+  979 root         dji_glasses                 dji_glasses -g -f
+  981 root         dji_media_server            dji_media_server
+  983 root         dji_audio                   dji_audio
+  989 root         dji_wlm                     dji_wlm
+ 1006 root         dji_gfsk_agent              dji_gfsk_agent
+ 1017 root         dji_sec                     dji_sec
+ 1025 root         dji_upgrade                 dji_upgrade -j /system/etc/upgrade.json -l DUSS63
+ 1030 root         ss_dsp_manager              ss_dsp_manager
+ 1038 root         sh                          sh /system/bin/cam_log_dump.sh
+ 1054 root         sh                          sh /system/bin/start_dji_camera.sh
+ 1071 root         dji_camera3                 dji_camera3 -d cs -m coroutine -g -p buf_size 10240 exec_obj_count 128 dump_dir /blackbox/camera/log/perf_trace
+ 1072 root         logcat                      logcat -v threadtime -f /blackbox/camera/log/cam.log -r49152 -n3
+ 1106 root         dji_agent                   dji_agent
+ 1140 root         dji_amt                     dji_amt
+ 1177 root         dji_ftpd                    dji_ftpd
+ 1218 root         dji_charger                 dji_charger
+ 1232 root         dji_network                 dji_network
+ 1265 root         dji_arhome                  dji_arhome
+ 1302 root         dji_sw_uav                  dji_sw_uav
+ 1359 root         interconnect_service        interconnect_service
+ 1791 root         bt_light_bluez_app          bt_light_bluez_app
+ 2150 root         sys_perf_monitor            sys_perf_monitor
+ 2334 root         irisdbgd                    irisdbgd 1 /dev/i2c-8 0x26
+ 3008 root         adbd                        adbd --root_seclabel=u:r:su:s0
+ 3035 root         dji_engpc                   dji_engpc

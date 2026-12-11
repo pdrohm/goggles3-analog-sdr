@@ -1,0 +1,12 @@
+PONG t
+DEMOD_F8 ant=0x00000004 bytes=2097152 in 168.4 ms (11.87 MB/s)
+F8_STAT sent=2097152 ticks=166 laps=2 waits=21887 peak=1686 sh=0 dc_was_off=1
+DEMOD_F8 ant=0x00000004 bytes=2097152 in 167.6 ms (11.93 MB/s)
+F8_STAT sent=2097152 ticks=167 laps=2 waits=35176 peak=68 sh=0 dc_was_off=1
+DEMOD_F8 ant=0x00000004 bytes=2097152 in 162.1 ms (12.34 MB/s)
+F8_STAT sent=2097152 ticks=161 laps=1 waits=5421 peak=187 sh=3 dc_was_off=1
+DEMOD_F8 ant=0x00000004 bytes=2097152 in 170.7 ms (11.71 MB/s)
+F8_STAT sent=2097152 ticks=170 laps=3 waits=38819 peak=1594 sh=0 dc_was_off=1
+DEMOD_F8 ant=0x00000004 bytes=2097152 in 167.1 ms (11.96 MB/s)
+F8_STAT sent=2097152 ticks=166 laps=2 waits=29293 peak=94 sh=0 dc_was_off=1
+PONG t

@@ -1,0 +1,33 @@
+== if0 class=ff sub=43 proto=01 alt= 0 neps=02 drv= name=MA Channel
+   ep_01 type=Bulk dir=out maxp=0400 int=0ms
+   ep_81 type=Bulk dir=in maxp=0400 int=0ms
+== if1 class=ff sub=43 proto=01 alt= 0 neps=02 drv= name=HS/SS-Data Channel
+   ep_02 type=Bulk dir=out maxp=0400 int=0ms
+   ep_82 type=Bulk dir=in maxp=0400 int=0ms
+== if2 class=ff sub=43 proto=01 alt= 0 neps=02 drv= name=HS/SS-Data Channel
+   ep_03 type=Bulk dir=out maxp=0400 int=0ms
+   ep_83 type=Bulk dir=in maxp=0400 int=0ms
+== if3 class=ff sub=43 proto=01 alt= 0 neps=02 drv= name=MA Channel
+   ep_04 type=Bulk dir=out maxp=0400 int=0ms
+   ep_84 type=Bulk dir=in maxp=0400 int=0ms
+== if4 class=ff sub=43 proto=01 alt= 0 neps=02 drv=usbfs name=HS/SS-Data Channel
+   ep_05 type=Bulk dir=out maxp=0400 int=0ms
+   ep_85 type=Bulk dir=in maxp=0400 int=0ms
+== if5 class=ff sub=43 proto=01 alt= 0 neps=02 drv= name=HS/SS-Data Channel
+   ep_06 type=Bulk dir=out maxp=0400 int=0ms
+   ep_86 type=Bulk dir=in maxp=0400 int=0ms
+== if6 class=ff sub=43 proto=01 alt= 0 neps=02 drv= name=HS/SS-Data Channel
+   ep_07 type=Bulk dir=out maxp=0400 int=0ms
+   ep_87 type=Bulk dir=in maxp=0400 int=0ms
+== if7 class=ff sub=43 proto=01 alt= 0 neps=02 drv=usbfs name=HS/SS-Data Channel
+   ep_08 type=Bulk dir=out maxp=0400 int=0ms
+   ep_88 type=Bulk dir=in maxp=0400 int=0ms
+== if8 class=ff sub=43 proto=01 alt= 0 neps=02 drv=usbfs name=HS/SS-Data Channel
+   ep_09 type=Bulk dir=out maxp=0400 int=0ms
+   ep_89 type=Bulk dir=in maxp=0400 int=0ms
+== if9 class=ff sub=43 proto=01 alt= 0 neps=02 drv=usbfs name=HS/SS-Data Channel
+   ep_0a type=Bulk dir=out maxp=0400 int=0ms
+   ep_8a type=Bulk dir=in maxp=0400 int=0ms
+== if10 class=ff sub=43 proto=01 alt= 0 neps=02 drv= name=HS/SS-Data Channel
+   ep_0b type=Bulk dir=out maxp=0400 int=0ms
+   ep_8b type=Bulk dir=in maxp=0400 int=0ms

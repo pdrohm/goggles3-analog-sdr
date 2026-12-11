@@ -1,0 +1,3 @@
+getenforce: Couldn't get enforcing status: Permission denied
+cat: /sys/fs/selinux/enforce: Permission denied
+context=u:r:su:s0

@@ -1,0 +1,10 @@
+[*] Target Goggles 3 (e3t_zv902, fw 01.00.1400) detected at adb transport 4
+~/Documents/Pedro/drone/referencias/OpenDJI/sdr/s2_ap_hook_g3.bin: 1 file pushed, 0 skipped. 55.5 MB/s (4753 bytes in 0.000s)
+~/Documents/Pedro/drone/referencias/OpenDJI/sdr/s2_usb3_ctl: 1 file pushed, 0 skipped. 1338.5 MB/s (161176 bytes in 0.000s)
+[*] s2_ap_hook_g3.bin: 4753 B -> 0x00051000 (copy 0x2000 B)
+[*] Stopping dji_sdrs_agent and pulsing gpio0 reset...
+[*] BootROM 2ca3:0040 at /dev/bus/usb/001/006; running brload...
+/system/bin/sh: /data/local/tmp/die_probe: not found
+[!] ERROR: brload failed:
+/system/bin/sh: /data/local/tmp/die_probe: not found
+

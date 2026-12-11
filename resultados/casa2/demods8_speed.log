@@ -1,0 +1,18 @@
+PONG t
+DEMOD_S8 ant=0x00000004 word=0 bytes=2097152 in 500.9 ms (3.99 MB/s)
+DEMOD_S8 ant=0x00000004 word=0 bytes=2097152 in 507.8 ms (3.93 MB/s)
+DEMOD_S8 ant=0x00000004 word=0 bytes=2097152 in 506.1 ms (3.95 MB/s)
+DEMOD_S8 ant=0x00000004 word=0 bytes=2097152 in 517.8 ms (3.86 MB/s)
+DEMOD_S8 ant=0x00000004 word=0 bytes=2097152 in 497.9 ms (4.01 MB/s)
+DEMOD_S8 ant=0x00000004 word=0 bytes=2097152 in 504.3 ms (3.96 MB/s)
+DEMOD_S8 ant=0x00000008 word=0 bytes=2097152 in 507.1 ms (3.94 MB/s)
+DEMOD_S8 ant=0x00000004 word=1 bytes=2097152 in 450.9 ms (4.43 MB/s)
+PONG t
+total 10248
+drwxrwxrwx 2 root root    4096 2026-12-10 22:57 .
+drwxrwxrwx 4 root root    4096 2026-12-10 22:57 ..
+-rw-r--r-- 1 root root 2097152 2026-12-10 22:57 d04_1.s8
+-rw-r--r-- 1 root root 2097152 2026-12-10 22:57 d04_2.s8
+-rw-r--r-- 1 root root 2097152 2026-12-10 22:57 d04_3.s8
+-rw-r--r-- 1 root root 2097152 2026-12-10 22:57 d04w1_1.s8
+-rw-r--r-- 1 root root 2097152 2026-12-10 22:57 d08_1.s8

@@ -1,0 +1,30 @@
+Fri Dec  4 12:25:34 GMT 2026
+2026-12-04 12:25:35.552 18588 18588 DUSS70 :load file: /system/etc/dji.json...
+2026-12-04 12:25:35.575 18588 18588 DUSS44 :Updated default_level 2
+2026-12-04 12:25:35.575 18588 18588 DUSS44 :Updated default_channel 2
+2026-12-04 12:25:35.575 18588 18588 DUSS44 :Updated default_format 0x100
+2026-12-04 12:25:35.575 18588 18588 DUSS44 :Can't get default_module, so enable all to default_level
+2026-12-04 12:25:35.575 18588 18588 DUSS44 :Can't find self_lib domain!
+2026-12-04 12:25:35.575 18588 18588 DUSS44 :Use local lib: libduml_hal.so
+2026-12-04 12:25:35.576 18588 18588 DUSS44 :dlsym duss_hal_attach_dji_venc error: undefined symbol: duss_hal_attach_dji_venc
+2026-12-04 12:25:35.576 18588 18588 DUSS44 :dlsym duss_hal_detach_dji_venc error: undefined symbol: duss_hal_detach_dji_venc
+2026-12-04 12:25:35.577 18588 18588 DUSS44 :dlsym duss_hal_attach_dji_venc error: undefined symbol: duss_hal_attach_dji_venc
+2026-12-04 12:25:35.577 18588 18588 DUSS44 :dlsym duss_hal_detach_dji_venc error: undefined symbol: duss_hal_detach_dji_venc
+2026-12-04 12:25:35.577 18588 18588 DUSS44 :dlsym duss_hal_attach_dji_venc error: undefined symbol: duss_hal_attach_dji_venc
+2026-12-04 12:25:35.577 18588 18588 DUSS44 :dlsym duss_hal_detach_dji_venc error: undefined symbol: duss_hal_detach_dji_venc
+2026-12-04 12:25:35.577 18588 18588 DUSS44 :dlsym duss_hal_attach_dji_venc error: undefined symbol: duss_hal_attach_dji_venc
+2026-12-04 12:25:35.577 18588 18588 DUSS44 :dlsym duss_hal_detach_dji_venc error: undefined symbol: duss_hal_detach_dji_venc
+2026-12-04 12:25:35.577 18588 18588 DUSS44 :dlsym duss_hal_attach_vdec error: undefined symbol: duss_hal_attach_vdec
+2026-12-04 12:25:35.577 18588 18588 DUSS44 :dlsym duss_hal_detach_vdec error: undefined symbol: duss_hal_detach_vdec
+2026-12-04 12:25:35.577 18588 18588 DUSS44 :dlsym duss_hal_attach_vdec error: undefined symbol: duss_hal_attach_vdec
+2026-12-04 12:25:35.577 18588 18588 DUSS44 :dlsym duss_hal_detach_vdec error: undefined symbol: duss_hal_detach_vdec
+2026-12-04 12:25:35.577 18588 18588 DUSS44 :dlsym duss_hal_attach_vdec error: undefined symbol: duss_hal_attach_vdec
+2026-12-04 12:25:35.578 18588 18588 DUSS44 :dlsym duss_hal_detach_vdec error: undefined symbol: duss_hal_detach_vdec
+2026-12-04 12:25:35.578 18588 18588 DUSS44 :dlsym duss_hal_attach_vdec error: undefined symbol: duss_hal_attach_vdec
+2026-12-04 12:25:35.578 18588 18588 DUSS44 :dlsym duss_hal_detach_vdec error: undefined symbol: duss_hal_detach_vdec
+[dji_mb_ctrl] read global seq: 1
+Send message, from machine 0x900 host 1e07, to machine 0 host 0e00, msg_id: 00090055, attrib: 00001040, len: 2, seq_id: 1, data:
+  00 02 
+Resp message, len = 3, data:
+  00 01 07 
+EXIT=0

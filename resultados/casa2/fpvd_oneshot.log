@@ -1,0 +1,45 @@
+PONG t
+== fpvd 
+cap len=1966080 st=0x731da921  fable #1 NOVS rms=79 PAL sync=amp L_x100=98302 lines=166 good=166 vrow=-1000 us=21049 wrote=0 ms=21
+cap len=1966080 st=0x731da941  fable #2 HIGH rms=310 PAL sync=amp L_x100=98303 lines=166 good=163 vrow=56 us=24557 wrote=163 ms=24
+cap len=1966080 st=0x731da5c1  fable #3 HIGH rms=221 PAL sync=amp L_x100=98302 lines=165 good=163 vrow=-1000 us=35757 wrote=163 ms=35
+cap len=1966080 st=0x731da5c1  fable #4 MID rms=70 PAL sync=amp L_x100=98302 lines=165 good=162 vrow=86 us=21966 wrote=162 ms=21
+cap len=1966080 st=0x731da961  fable #5 HIGH rms=290 PAL sync=amp L_x100=98302 lines=165 good=162 vrow=55 us=25262 wrote=162 ms=25
+cap len=1966080 st=0x731da5e1  fable #6 HIGH rms=458 PAL sync=amp L_x100=98302 lines=166 good=161 vrow=24 us=25203 wrote=161 ms=25
+cap len=1966080 st=0x731da5e1  fable #7 LOW rms=3 PAL sync=amp L_x100=98301 lines=166 good=166 vrow=-1000 us=45630 wrote=166 ms=45
+cap len=1966080 st=0x731da5c1  fable #8 MID rms=61 PAL sync=amp L_x100=98302 lines=165 good=162 vrow=86 us=20585 wrote=162 ms=20
+cap len=1966080 st=0x731da5c1  fable #9 HIGH rms=441 PAL sync=amp L_x100=98303 lines=165 good=162 vrow=86 us=27167 wrote=162 ms=27
+cap len=1966080 st=0x731da5e1  fable #10 NOVS rms=224 PAL sync=amp L_x100=98310 lines=165 good=163 vrow=-1000 us=45016 wrote=0 ms=45
+cap len=1966080 st=0x731da921  fable #11 LOW rms=4 PAL sync=amp L_x100=98310 lines=166 good=166 vrow=-1000 us=49526 wrote=166 ms=49
+cap len=1966080 st=0x731da7a1  fable #12 MID rms=84 PAL sync=amp L_x100=98303 lines=166 good=163 vrow=102 us=20722 wrote=163 ms=20
+cap len=1966080 st=0x731da5c1  fable #13 HIGH rms=220 PAL sync=amp L_x100=98303 lines=165 good=162 vrow=133 us=25922 wrote=162 ms=25
+cap len=1966080 st=0x731da901  fable #14 LOW rms=4 PAL sync=amp L_x100=98304 lines=166 good=166 vrow=-1000 us=49745 wrote=166 ms=49
+cap len=1966080 st=0x731da921  fable #15 MID rms=81 PAL sync=amp L_x100=98302 lines=165 good=165 vrow=-1000 us=40332 wrote=165 ms=40
+cap len=1966080 st=0x731da781  fable #16 MID rms=81 PAL sync=amp L_x100=98302 lines=166 good=166 vrow=-1000 us=40314 wrote=166 ms=40
+cap len=1966080 st=0x731da621  fable #17 HIGH rms=194 PAL sync=amp L_x100=98302 lines=165 good=163 vrow=24 us=23980 wrote=163 ms=23
+cap len=1966080 st=0x731da5c1  fable #18 LOW rms=4 PAL sync=amp L_x100=98302 lines=166 good=166 vrow=-1000 us=50217 wrote=166 ms=50
+cap len=1966080 st=0x731da5c1  fable #19 MID rms=84 PAL sync=amp L_x100=98302 lines=166 good=163 vrow=134 us=19427 wrote=163 ms=19
+cap len=1966080 st=0x731d8001  fable #20 MID rms=73 PAL sync=amp L_x100=98302 lines=166 good=166 vrow=-1000 us=41460 wrote=166 ms=41
+FABLE RX freq=5800MHz nf=0x0a36 captures=20 good=18 field_rows=312/312 sig=-64dBm
+== fpvd --color
+cap len=1966080 st=0x731da7a1  fable #1 NOVS rms=3 PAL sync=amp L_x100=98305 lines=166 good=166 vrow=-1000 color=no fd=0 us=48362 wrote=0 ms=48
+cap len=1966080 st=0x731da5e1  fable #2 NOVS rms=49 PAL sync=amp L_x100=98304 lines=165 good=165 vrow=-1000 color=no fd=0 us=37458 wrote=0 ms=37
+cap len=1966080 st=0x731da5c1  fable #3 MID rms=75 PAL sync=amp L_x100=98302 lines=166 good=163 vrow=118 color=lock fd=44 us=36538 wrote=163 ms=36
+cap len=1966080 st=0x731da5c1  fable #4 HIGH rms=236 PAL sync=amp L_x100=98303 lines=166 good=161 vrow=149 color=lock fd=52 us=39740 wrote=161 ms=39
+cap len=1966080 st=0x731da5c1  fable #5 LOW rms=3 PAL sync=amp L_x100=98302 lines=165 good=165 vrow=-1000 color=no fd=0 us=54581 wrote=165 ms=54
+cap len=1966080 st=0x731da5e1  fable #6 MID rms=67 PAL sync=amp L_x100=98302 lines=166 good=163 vrow=133 color=lock fd=38 us=35461 wrote=163 ms=35
+cap len=1966080 st=0x731da5c1  fable #7 HIGH rms=176 PAL sync=amp L_x100=98306 lines=166 good=164 vrow=-1000 color=lock fd=44 us=49068 wrote=164 ms=49
+cap len=1966080 st=0x731da5c1  fable #8 LOW rms=4 PAL sync=amp L_x100=98306 lines=166 good=166 vrow=-1000 color=no fd=0 us=58629 wrote=166 ms=58
+cap len=1966080 st=0x731da5c1  fable #9 MID rms=77 PAL sync=amp L_x100=98303 lines=166 good=166 vrow=-1000 color=lock fd=42 us=56364 wrote=166 ms=56
+cap len=1966080 st=0x731da5e1  fable #10 HIGH rms=160 PAL sync=amp L_x100=98302 lines=165 good=162 vrow=133 color=lock fd=59 us=36543 wrote=162 ms=36
+cap len=1966080 st=0x731da5c1  fable #11 NOVS rms=129 PAL sync=amp L_x100=98295 lines=165 good=164 vrow=-1000 color=lock fd=48 us=59589 wrote=0 ms=59
+cap len=1966080 st=0x731da5e1  fable #12 NOVS rms=66 PAL sync=amp L_x100=98300 lines=165 good=155 vrow=-1000 color=lock fd=61 us=51889 wrote=0 ms=51
+cap len=1966080 st=0x731da621  fable #13 MID rms=68 PAL sync=amp L_x100=98302 lines=165 good=162 vrow=39 color=lock fd=42 us=35546 wrote=162 ms=35
+cap len=1966080 st=0x731da5c1  fable #14 HIGH rms=184 PAL sync=amp L_x100=98303 lines=166 good=166 vrow=-1000 color=lock fd=40 us=55273 wrote=166 ms=55
+cap len=1966080 st=0x731da5c1  fable #15 LOW rms=4 PAL sync=amp L_x100=98302 lines=166 good=166 vrow=-1000 color=no fd=0 us=63717 wrote=166 ms=63
+cap len=1966080 st=0x731da5c1  fable #16 MID rms=87 PAL sync=amp L_x100=98308 lines=165 good=163 vrow=-1000 color=lock fd=40 us=68930 wrote=163 ms=68
+cap len=1966080 st=0x731da781  fable #17 HIGH rms=252 PAL sync=amp L_x100=98302 lines=165 good=162 vrow=101 color=lock fd=45 us=38333 wrote=162 ms=38
+cap len=1966080 st=0x731da601  fable #18 LOW rms=4 PAL sync=amp L_x100=98304 lines=165 good=165 vrow=-1000 color=no fd=0 us=66762 wrote=165 ms=66
+cap len=1966080 st=0x731da5c1  fable #19 MID rms=78 PAL sync=amp L_x100=98303 lines=166 good=163 vrow=149 color=lock fd=43 us=35991 wrote=163 ms=35
+cap len=1966080 st=0x731da5c1  fable #20 HIGH rms=182 PAL sync=amp L_x100=98302 lines=166 good=166 vrow=-1000 color=lock fd=43 us=57839 wrote=166 ms=57
+FABLE RX freq=5800MHz nf=0x0a36 captures=20 good=16 field_rows=312/312 sig=-63dBm

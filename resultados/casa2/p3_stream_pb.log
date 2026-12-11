@@ -1,0 +1,18 @@
+alive=
+7 /data/local/tmp/odji/st_pb.log
+s2_sdr_daemon online (Sparrow2 USB3 5GHz SDR <-> ODJI analog-menu)
+fable: live analog start
+stream #1 kBps=5406 fields=31 rows=2030 lost=14035 color_fields=0 fd=0 decode_pct=75 fps_x10=151
+stream #2 kBps=5199 fields=37 rows=2760 lost=27336 color_fields=0 fd=0 decode_pct=75 fps_x10=129
+stream #3 kBps=5226 fields=34 rows=2453 lost=41242 color_fields=0 fd=0 decode_pct=75 fps_x10=234
+stream #4 kBps=5546 fields=5 rows=57 lost=57914 color_fields=0 fd=0 decode_pct=74 fps_x10=234
+stream: stop file, exit
+...
+s2_sdr_daemon online (Sparrow2 USB3 5GHz SDR <-> ODJI analog-menu)
+fable: live analog start
+stream #1 kBps=5406 fields=31 rows=2030 lost=14035 color_fields=0 fd=0 decode_pct=75 fps_x10=151
+stream #2 kBps=5199 fields=37 rows=2760 lost=27336 color_fields=0 fd=0 decode_pct=75 fps_x10=129
+stream #3 kBps=5226 fields=34 rows=2453 lost=41242 color_fields=0 fd=0 decode_pct=75 fps_x10=234
+stream #4 kBps=5546 fields=5 rows=57 lost=57914 color_fields=0 fd=0 decode_pct=74 fps_x10=234
+stream: stop file, exit
+PONG t

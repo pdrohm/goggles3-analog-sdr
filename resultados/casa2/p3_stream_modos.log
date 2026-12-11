@@ -1,0 +1,19 @@
+== lin --ph-lin alive=
+stream #1 kBps=7235 fields=5 rows=55 lost=16676 color_fields=0 fd=0 decode_pct=60 fps_x10=0
+stream #2 kBps=6761 fields=28 rows=2937 lost=30164 color_fields=0 fd=0 decode_pct=62 fps_x10=156
+stream #3 kBps=6786 fields=29 rows=2633 lost=44043 color_fields=0 fd=0 decode_pct=63 fps_x10=219
+stream #4 kBps=6613 fields=28 rows=2766 lost=57815 color_fields=0 fd=0 decode_pct=63 fps_x10=180
+== cor --color --sat 150 alive=
+stream #1 kBps=4393 fields=27 rows=1591 lost=14980 color_fields=16 fd=48 decode_pct=79 fps_x10=224
+stream #2 kBps=4290 fields=31 rows=2009 lost=29440 color_fields=12 fd=52 decode_pct=79 fps_x10=179
+stream #3 kBps=4282 fields=27 rows=1648 lost=44208 color_fields=14 fd=50 decode_pct=79 fps_x10=95
+== corlin --color --sat 150 --ph-lin alive=
+stream #1 kBps=5263 fields=52 rows=3249 lost=13079 color_fields=21 fd=41 decode_pct=73 fps_x10=229
+stream #2 kBps=5425 fields=24 rows=1783 lost=27952 color_fields=15 fd=47 decode_pct=73 fps_x10=157
+stream #3 kBps=5448 fields=22 rows=1654 lost=42835 color_fields=15 fd=47 decode_pct=73 fps_x10=122
+PONG t
+cores=4
+1200000 1200000 1200000 1200000 userspace
+200000 300000 400000 500000 600000 701000 800000 900000 1000000 1100000 1200000 
+0-3
+ 08:48:06 up 3 min,  0 users,  load average: 10.17, 5.83, 2.41

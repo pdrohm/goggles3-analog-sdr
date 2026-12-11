@@ -1,0 +1,12 @@
+PONG t
+TUNE nf=0x00000a36 status=0x00000000 cur_nf=0x00000a36 lock_ms=98
+F8RUN bytes=16777216 in 1280.6 ms (12.49 MB/s)
+F8_STAT sent=16777216 ticks=1276 laps=8 waits=148 qfull=589 err=0 wr_still_n=17 wr_still_max=9
+  pause ends at tick 89 ms=7 cur_nf=0x00040a36
+  pause ends at tick 232 ms=4 cur_nf=0x00040a36
+PONG t
+F8RUN bytes=67108864 in 5149.2 ms (12.42 MB/s)
+F8_STAT sent=67108864 ticks=5146 laps=32 waits=631 qfull=2336 err=0 wr_still_n=75 wr_still_max=10
+F8RUN bytes=33554432 in 3559.6 ms (8.98 MB/s)
+F8_STAT sent=33554432 ticks=3555 laps=26 waits=263 qfull=1266 err=0 wr_still_n=59 wr_still_max=822
+PONG t

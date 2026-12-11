@@ -1,0 +1,33 @@
+SCAN nf=0x000009d1 lock_ms=3 nsamp=16384 rms2=105.40 pk2=359 rms3=131.04 pk3=427 dt_ms=46
+SCAN nf=0x000009f9 lock_ms=53 nsamp=16384 rms2=4.20 pk2=65 rms3=3.92 pk3=65 dt_ms=98
+SCAN nf=0x00000a0d lock_ms=118 nsamp=16384 rms2=2.64 pk2=13 rms3=3.32 pk3=25 dt_ms=162
+SCAN nf=0x00000a21 lock_ms=121 nsamp=16384 rms2=166.48 pk2=507 rms3=167.96 pk3=600 dt_ms=165
+SCAN nf=0x00000a2b lock_ms=119 nsamp=16384 rms2=1885.48 pk2=13268 rms3=1885.28 pk3=12376 dt_ms=239
+SCAN nf=0x00000a35 lock_ms=41 nsamp=16384 rms2=1885.48 pk2=13268 rms3=1885.28 pk3=12376 dt_ms=161
+SCAN nf=0x00000a3f lock_ms=24 nsamp=16384 rms2=1885.48 pk2=13268 rms3=1885.28 pk3=12376 dt_ms=144
+SCAN nf=0x00000a49 lock_ms=90 nsamp=16384 rms2=1.32 pk2=16 rms3=2.60 pk3=42 dt_ms=134
+SCAN nf=0x00000a5d lock_ms=119 nsamp=16384 rms2=5.32 pk2=48 rms3=3.28 pk3=25 dt_ms=163
+SCAN nf=0x00000a85 lock_ms=118 nsamp=16384 rms2=158.44 pk2=514 rms3=94.32 pk3=304 dt_ms=162
+---
+SCAN nf=0x000009d1 lock_ms=117 nsamp=16384 rms2=2.36 pk2=37 rms3=1.36 pk3=10 dt_ms=161
+SCAN nf=0x000009f9 lock_ms=120 nsamp=16384 rms2=3.88 pk2=29 rms3=4.80 pk3=27 dt_ms=164
+SCAN nf=0x00000a0d lock_ms=121 nsamp=16384 rms2=93.04 pk2=277 rms3=114.24 pk3=364 dt_ms=164
+SCAN nf=0x00000a21 lock_ms=119 nsamp=16384 rms2=3.76 pk2=28 rms3=7.56 pk3=31 dt_ms=163
+SCAN nf=0x00000a2b lock_ms=114 nsamp=16384 rms2=1543.20 pk2=2549 rms3=1438.16 pk3=2573 dt_ms=158
+SCAN nf=0x00000a35 lock_ms=121 nsamp=16384 rms2=179.68 pk2=747 rms3=166.72 pk3=584 dt_ms=165
+SCAN nf=0x00000a3f lock_ms=115 nsamp=16384 rms2=1886.00 pk2=13266 rms3=1885.48 pk3=12372 dt_ms=237
+SCAN nf=0x00000a49 lock_ms=52 nsamp=16384 rms2=1886.00 pk2=13266 rms3=1885.48 pk3=12372 dt_ms=172
+SCAN nf=0x00000a5d lock_ms=42 nsamp=16384 rms2=1886.00 pk2=13266 rms3=1885.48 pk3=12372 dt_ms=162
+SCAN nf=0x00000a85 lock_ms=45 nsamp=16384 rms2=5.12 pk2=84 rms3=2.04 pk3=24 dt_ms=89
+---
+SCAN nf=0x000009d1 lock_ms=117 nsamp=16384 rms2=2.88 pk2=24 rms3=4.20 pk3=50 dt_ms=161
+SCAN nf=0x000009f9 lock_ms=118 nsamp=16384 rms2=67.76 pk2=223 rms3=75.28 pk3=244 dt_ms=163
+SCAN nf=0x00000a0d lock_ms=119 nsamp=16384 rms2=2.76 pk2=44 rms3=2.28 pk3=34 dt_ms=162
+SCAN nf=0x00000a21 lock_ms=120 nsamp=16384 rms2=651.88 pk2=1941 rms3=663.12 pk3=1982 dt_ms=165
+SCAN nf=0x00000a2b lock_ms=119 nsamp=16384 rms2=1432.24 pk2=3210 rms3=1427.12 pk3=3275 dt_ms=163
+SCAN nf=0x00000a35 lock_ms=121 nsamp=16384 rms2=16.28 pk2=63 rms3=8.44 pk3=42 dt_ms=165
+SCAN nf=0x00000a3f lock_ms=114 nsamp=16384 rms2=4.92 pk2=41 rms3=3.88 pk3=22 dt_ms=158
+SCAN nf=0x00000a49 lock_ms=118 nsamp=16384 rms2=92.64 pk2=348 rms3=73.44 pk3=222 dt_ms=162
+SCAN nf=0x00000a5d lock_ms=118 nsamp=16384 rms2=1884.48 pk2=13269 rms3=1883.96 pk3=12369 dt_ms=238
+SCAN nf=0x00000a85 lock_ms=44 nsamp=16384 rms2=1884.48 pk2=13269 rms3=1883.96 pk3=12369 dt_ms=164
+---

@@ -1,0 +1,2 @@
+auto: ANALOG RX OK freq=5800MHz nf=0x0a36 frames=6 sig=-48dBm hsync=0 vsync=0 cvbs=0
+div: ANALOG RX OK freq=5800MHz nf=0x0a36 frames=6 sig=-34dBm hsync=0 vsync=0 cvbs=0

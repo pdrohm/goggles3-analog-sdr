@@ -1,0 +1,97 @@
+/vendor/firmware:
+total 120
+drwxr-xr-x  5 root shell 4096 1969-12-31 21:00 .
+drwxr-xr-x 13 root root  4096 1969-12-31 21:00 ..
+-rw-r--r--  1 root root  5284 1969-12-31 21:00 bt_configure_pskey.ini
+-rw-r--r--  1 root root  3051 1969-12-31 21:00 bt_configure_rf.ini
+drwxr-xr-x  3 root shell 4096 1969-12-31 21:00 dspf
+drwxr-xr-x  2 root shell 4096 1969-12-31 21:00 iris
+drwxr-xr-x  2 root shell 4096 1969-12-31 21:00 ml
+-rw-r--r--  1 root root  6880 1969-12-31 21:00 wifi_board_acma.ini
+-rw-r--r--  1 root root  6880 1969-12-31 21:00 wifi_board_chile.ini
+-rw-r--r--  1 root root  6882 1969-12-31 21:00 wifi_board_china.ini
+-rw-r--r--  1 root root  6880 1969-12-31 21:00 wifi_board_default.ini
+-rw-r--r--  1 root root  6858 1969-12-31 21:00 wifi_board_etsi.ini
+-rw-r--r--  1 root root  6880 1969-12-31 21:00 wifi_board_fcc.ini
+-rw-r--r--  1 root root  6880 1969-12-31 21:00 wifi_board_ic.ini
+-rw-r--r--  1 root root  6883 1969-12-31 21:00 wifi_board_kcc.ini
+-rw-r--r--  1 root root  6880 1969-12-31 21:00 wifi_board_mexico.ini
+-rw-r--r--  1 root root  6858 1969-12-31 21:00 wifi_board_mkk.ini
+-rw-r--r--  1 root root  6880 1969-12-31 21:00 wifi_board_ww.ini
+
+/vendor/firmware/dspf:
+total 9196
+drwxr-xr-x 3 root shell    4096 1969-12-31 21:00 .
+drwxr-xr-x 5 root shell    4096 1969-12-31 21:00 ..
+drwxr-xr-x 2 root shell    4096 1969-12-31 21:00 dsp_bandwidth_fw
+-rw-r--r-- 1 root root  4385120 1969-12-31 21:00 ss_dsp0.fw
+-rw-r--r-- 1 root root   315264 1969-12-31 21:00 ss_dsp0_no_EC.fw
+-rw-r--r-- 1 root root  4385120 1969-12-31 21:00 ss_dsp1.fw
+-rw-r--r-- 1 root root   315264 1969-12-31 21:00 ss_dsp1_no_EC.fw
+
+/vendor/firmware/dspf/dsp_bandwidth_fw:
+total 80
+drwxr-xr-x 2 root shell  4096 1969-12-31 21:00 .
+drwxr-xr-x 3 root shell  4096 1969-12-31 21:00 ..
+-rw-r--r-- 1 root root  35968 1969-12-31 21:00 ss_dsp0.fw
+-rw-r--r-- 1 root root  35968 1969-12-31 21:00 ss_dsp1.fw
+
+/vendor/firmware/iris:
+total 656
+drwxr-xr-x 2 root shell   4096 1969-12-31 21:00 .
+drwxr-xr-x 5 root shell   4096 1969-12-31 21:00 ..
+-rw-r--r-- 1 root root   57284 1969-12-31 21:00 iris6.fw
+-rw-r--r-- 1 root root  141568 1969-12-31 21:00 iris6_ccf1.fw
+-rw-r--r-- 1 root root    3144 1969-12-31 21:00 iris6_ccf2.fw
+-rw-r--r-- 1 root root     798 1969-12-31 21:00 iris6_ccf3.fw
+-rw-r--r-- 1 root root  141568 1969-12-31 21:00 p11_iris6_ccf1b.fw
+-rw-r--r-- 1 root root    3144 1969-12-31 21:00 p11_iris6_ccf2b.fw
+-rw-r--r-- 1 root root     798 1969-12-31 21:00 p11_iris6_ccf3b.fw
+-rw-r--r-- 1 root root  141568 1969-12-31 21:00 p12_iris6_ccf1b.fw
+-rw-r--r-- 1 root root    3144 1969-12-31 21:00 p12_iris6_ccf2b.fw
+-rw-r--r-- 1 root root     798 1969-12-31 21:00 p12_iris6_ccf3b.fw
+-rw-r--r-- 1 root root  141568 1969-12-31 21:00 p26_iris6_ccf1b.fw
+-rw-r--r-- 1 root root    3144 1969-12-31 21:00 p26_iris6_ccf2b.fw
+-rw-r--r-- 1 root root     798 1969-12-31 21:00 p26_iris6_ccf3b.fw
+
+/vendor/firmware/ml:
+total 8
+drwxr-xr-x 2 root shell 4096 1969-12-31 21:00 .
+drwxr-xr-x 5 root shell 4096 1969-12-31 21:00 ..
+ls: /vendor/etc/init: No such file or directory
+total 152
+drwxr-xr-x  2 root root  4096 2008-12-31 13:00 .
+drwxr-xr-x 27 root root  8192 2008-12-31 13:00 ..
+-rw-r--r--  1 root root   144 2008-12-31 13:00 android.hardware.configstore@1.1-service.rc
+-rw-r--r--  1 root root   191 2008-12-31 13:00 cam_log_dump.rc
+-rw-r--r--  1 root root   235 2008-12-31 13:00 dbus.rc
+-rw-r--r--  1 root root   202 2008-12-31 13:00 dji_agent.rc
+-rw-r--r--  1 root root   190 2008-12-31 13:00 dji_amt.rc
+-rw-r--r--  1 root root   220 2008-12-31 13:00 dji_arhome.rc
+-rw-r--r--  1 root root   202 2008-12-31 13:00 dji_audio.rc
+-rw-r--r--  1 root root   461 2008-12-31 13:00 dji_blackbox.rc
+-rw-r--r--  1 root root   489 2008-12-31 13:00 dji_camera3.rc
+-rw-r--r--  1 root root   214 2008-12-31 13:00 dji_charger.rc
+-rw-r--r--  1 root root   195 2008-12-31 13:00 dji_ftpd.rc
+-rw-r--r--  1 root root   191 2008-12-31 13:00 dji_glasses.rc
+-rw-r--r--  1 root root   190 2008-12-31 13:00 dji_hms.rc
+-rw-r--r--  1 root root   228 2008-12-31 13:00 dji_media_player.rc
+-rw-r--r--  1 root root   227 2008-12-31 13:00 dji_media_server.rc
+-rw-r--r--  1 root root   190 2008-12-31 13:00 dji_sec.rc
+-rw-r--r--  1 root root   196 2008-12-31 13:00 dji_system.rc
+-rw-r--r--  1 root root   252 2008-12-31 13:00 dji_upgrade.rc
+-rw-r--r--  1 root root   226 2008-12-31 13:00 djiconfigstore.rc
+-rw-r--r--  1 root root   219 2008-12-31 13:00 init.boot.rc
+-rw-r--r--  1 root root  1830 2008-12-31 13:00 init.e3t.rc
+-rw-r--r--  1 root root 11386 2008-12-31 13:00 init.e3t.usb.rc
+-rw-r--r--  1 root root   656 2008-12-31 13:00 init.log.rc
+-rw-r--r--  1 root root   291 2008-12-31 13:00 irisdbgd.rc
+-rw-r--r--  1 root root   183 2008-12-31 13:00 lmkd.rc
+-rw-r--r--  1 root root   596 2008-12-31 13:00 logd.rc
+-rw-r--r--  1 root root   291 2008-12-31 13:00 logtagd.rc
+-rw-r--r--  1 root root   277 2008-12-31 13:00 netd.rc
+-rw-r--r--  1 root root   520 2008-12-31 13:00 servicemanager.rc
+-rw-r--r--  1 root root   399 2008-12-31 13:00 tombstoned.rc
+-rw-r--r--  1 root root   150 2008-12-31 13:00 upgrade_test.rc
+-rw-r--r--  1 root root   360 2008-12-31 13:00 vold.rc
+-rw-r--r--  1 root root   127 2008-12-31 13:00 wait_for_keymaster.rc

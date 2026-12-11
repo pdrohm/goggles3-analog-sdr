@@ -1,0 +1,31 @@
+PONG t
+cur_nf=0x00000a36
+st=0x731f13a1
+st=0x731f1381
+st=0x731f17a1
+F8RUN bytes=33554432 in 2704.1 ms (11.83 MB/s)
+F8_STAT sent=33554432 ticks=2700 laps=23 waits=488055 qfull=17 err=0 peak=1843 dt_max=12
+  lap at tick 106 loop_dt=1 wr_step=179840
+  lap at tick 162 loop_dt=2 wr_step=211776
+  lap at tick 285 loop_dt=2 wr_step=194528
+  lap at tick 366 loop_dt=2 wr_step=177664
+  lap at tick 501 loop_dt=2 wr_step=1003616
+  lap at tick 666 loop_dt=2 wr_step=946496
+  lap at tick 729 loop_dt=1 wr_step=982752
+  lap at tick 817 loop_dt=2 wr_step=167392
+  lap at tick 888 loop_dt=1 wr_step=983392
+  lap at tick 1049 loop_dt=2 wr_step=214720
+F8RUN bytes=67108864 in 5292.1 ms (12.09 MB/s)
+F8_STAT sent=67108864 ticks=5285 laps=42 waits=719759 qfull=17 err=0 peak=2047 dt_max=8
+  lap at tick 95 loop_dt=2 wr_step=211808
+  lap at tick 251 loop_dt=2 wr_step=208096
+  lap at tick 407 loop_dt=2 wr_step=940672
+  lap at tick 509 loop_dt=1 wr_step=152992
+  lap at tick 595 loop_dt=1 wr_step=150656
+  lap at tick 649 loop_dt=2 wr_step=224384
+  lap at tick 775 loop_dt=2 wr_step=148832
+  lap at tick 845 loop_dt=1 wr_step=148224
+  lap at tick 1006 loop_dt=2 wr_step=212800
+  lap at tick 1124 loop_dt=2 wr_step=151360
+DEMOD_S8 ant=0x00000004 word=0 bytes=2097152 in 534.7 ms (3.74 MB/s)
+PONG t

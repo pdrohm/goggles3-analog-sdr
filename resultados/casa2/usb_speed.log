@@ -1,0 +1,13 @@
+PONG t
+ant=04 tap=1 : STREAM_RAW sync ant=0x00000004 bw=0 tap=1 bytes=16777216 in 684.2 ms (23.38 MB/s)
+ant=04 tap=2 : STREAM_RAW sync ant=0x00000004 bw=0 tap=2 bytes=7449088 in 5301.7 ms (1.33 MB/s)
+ant=04 tap=4 : STREAM_RAW sync ant=0x00000004 bw=0 tap=4 bytes=16777216 in 619.1 ms (25.84 MB/s)
+ant=0c tap=1 : STREAM_RAW sync ant=0x0000000c bw=0 tap=1 bytes=16777216 in 633.6 ms (25.25 MB/s)
+ant=0c tap=2 : STREAM_RAW sync ant=0x0000000c bw=0 tap=2 bytes=16777216 in 680.4 ms (23.51 MB/s)
+ant=0c tap=4 : STREAM_RAW sync ant=0x0000000c bw=0 tap=4 bytes=65536 in 5079.2 ms (0.01 MB/s)
+ant=04 tap=1 async: STREAM_RAW async ant=0x00000004 bw=0 tap=1 bytes=524288 in 20.7 ms (24.14 MB/s)
+ant=04 tap=2 async: ERROR: bulk IN rc=-75
+ant=04 tap=4 async: ERROR: bulk IN rc=-71
+ant=0c tap=1 async: ERROR: bulk IN rc=-71
+ant=0c tap=2 async: ERROR: bulk IN rc=-71
+ant=0c tap=4 async: ERROR: bulk IN rc=-71

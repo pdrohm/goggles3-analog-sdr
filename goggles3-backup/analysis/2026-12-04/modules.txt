@@ -1,0 +1,5 @@
+cat: /proc/modules: Permission denied
+---
+ls: /proc/config.gz: No such file or directory
+ls: /vendor/lib/modules: No such file or directory
+ls: /lib/modules: No such file or directory

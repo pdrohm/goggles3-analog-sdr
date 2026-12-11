@@ -1,0 +1,6 @@
+PONG t
+F8RUN bytes=67108864 in 5208.6 ms (12.28 MB/s) F8_STAT sent=67108864 ticks=5205 laps=60 waits=482813 qfull=18 err=0 
+F8RUN bytes=67108864 in 5211.2 ms (12.28 MB/s) F8_STAT sent=67108864 ticks=5208 laps=60 waits=598653 qfull=7 err=0 
+F8RUN bytes=67108864 in 5205.8 ms (12.29 MB/s) F8_STAT sent=67108864 ticks=5202 laps=56 waits=507778 qfull=16 err=0 
+F8RUN bytes=67108864 in 5545.5 ms (11.54 MB/s) F8_STAT sent=67108864 ticks=5544 laps=96 waits=244572 qfull=2714 err=0 
+PONG t

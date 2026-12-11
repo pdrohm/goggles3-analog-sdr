@@ -1,0 +1,7 @@
+{
+  "name": "fpv-editor",
+  "version": "0.2.0",
+  "description": "AI video editor for FPV drone / DJI goggles footage: analyze clips, pick the best moments, cut to the beat and render with NVENC.",
+  "author": { "name": "Pedro" },
+  "keywords": ["fpv", "drone", "video", "editing", "ffmpeg", "nvenc"]
+}

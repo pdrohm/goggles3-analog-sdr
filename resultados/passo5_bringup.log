@@ -1,0 +1,16 @@
+[*] Target Goggles 3 (e3t_zv902, fw 01.00.1400) detected at adb transport 103
+~/Documents/Pedro/drone/referencias/OpenDJI/sdr/s2_ap_hook_g3.bin: 1 file pushed, 0 skipped. 16.5 MB/s (4753 bytes in 0.000s)
+~/Documents/Pedro/drone/referencias/OpenDJI/sdr/s2_usb3_ctl: 1 file pushed, 0 skipped. 319.8 MB/s (161176 bytes in 0.000s)
+[*] s2_ap_hook_g3.bin: 4753 B -> 0x00051000 (copy 0x2000 B)
+[*] Stopping dji_sdrs_agent and pulsing gpio0 reset...
+[*] BootROM 2ca3:0040 at /dev/bus/usb/001/008; running brload...
+brload: 131072 bytes
+  enuflag sent
+  got 'D'
+  header sent
+  got 'J'
+  image sent (131072 bytes)
+  got 'I'
+brload OK
+[*] Sparrow2 LK fastboot 18d1:d00d at /dev/bus/usb/001/009
+[!] ERROR: [Errno 32] Broken pipe

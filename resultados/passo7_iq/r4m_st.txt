@@ -1,0 +1,17 @@
+PONG t
+st=0x731eed81
+st=0x731ee8a1
+st=0x731ee8a1
+st=0x731ee8e1
+st=0x731eeda1
+st=0x731ee8e1
+st=0x731ee881
+st=0x731ee8a1
+st=0x731ee881
+st=0x731ee8e1
+st=0x731ee8e1
+st=0x731ee8a1
+st=0x731ee8a1
+st=0x731ee8c1
+STREAM_RAW sync ant=0x00000004 bw=0 tap=1 bytes=8388608 in 917.3 ms (8.72 MB/s)
+15

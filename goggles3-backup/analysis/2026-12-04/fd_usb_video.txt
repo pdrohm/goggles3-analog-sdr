@@ -1,0 +1,36 @@
+== 337 dji_sdrs_agent
+      1 /dev/bus/usb/002/002
+== 975 dji_sys
+      3 /dev/bus/usb/002/002
+== 979 dji_glasses
+      1 /dev/dji_display
+== 981 dji_media_serve
+      8 /dev/dji_display
+== 1071 dji_camera3
+      2 /dev/v4l-subdev0
+      4 /dev/v4l-subdev11
+      4 /dev/v4l-subdev12
+      4 /dev/v4l-subdev13
+      4 /dev/v4l-subdev14
+      4 /dev/v4l-subdev15
+      4 /dev/v4l-subdev16
+      4 /dev/v4l-subdev18
+      4 /dev/v4l-subdev19
+      4 /dev/v4l-subdev20
+      4 /dev/v4l-subdev22
+      2 /dev/v4l-subdev5
+      1 /dev/v4l-subdev6
+      2 /dev/v4l-subdev8
+      1 /dev/v4l-subdev9
+      4 /dev/video1
+      4 /dev/video12
+      4 /dev/video17
+      4 /dev/video20
+      2 /dev/video3
+      1 /dev/video4
+      4 /dev/video9
+== 1265 dji_arhome
+      1 /dev/dji_display
+total 0
+crw------- 1 root root 189, 128 1969-12-31 21:00 001
+crw------- 1 root root 189, 129 2026-12-04 10:19 002

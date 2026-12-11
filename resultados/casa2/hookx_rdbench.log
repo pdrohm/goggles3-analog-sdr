@@ -1,0 +1,8 @@
+PONG t
+RDBENCH mode=0 passes=16 status=0x00000000 ticks=218 sum=0xae3a7680 ccr=0x00040200
+RDBENCH mode=1 passes=16 status=0x00000000 ticks=65 sum=0x50b9efaf ccr=0x00040200
+PONG t
+RDBENCH mode=3 passes=16 status=0x00000000 ticks=60 sum=0xf90aac09 ccr=0x00040200
+RDBENCH mode=1 passes=16 status=0x00000000 ticks=65 sum=0x5e43bd0e ccr=0x00040200
+RDBENCH mode=0 passes=16 status=0x00000000 ticks=217 sum=0x57067ea1 ccr=0x00040200
+PONG t

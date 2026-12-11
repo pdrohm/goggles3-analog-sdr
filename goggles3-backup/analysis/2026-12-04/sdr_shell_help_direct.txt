@@ -1,0 +1,27 @@
+68656c700d0a
+2026-12-04 10:07:44.347  3860  3860 DUSS70 :load file: /system/etc/dji.json...
+2026-12-04 10:07:44.370  3860  3860 DUSS44 :Updated default_level 2
+2026-12-04 10:07:44.370  3860  3860 DUSS44 :Updated default_channel 2
+2026-12-04 10:07:44.370  3860  3860 DUSS44 :Updated default_format 0x100
+2026-12-04 10:07:44.370  3860  3860 DUSS44 :Can't get default_module, so enable all to default_level
+2026-12-04 10:07:44.370  3860  3860 DUSS44 :Can't find self_lib domain!
+2026-12-04 10:07:44.370  3860  3860 DUSS44 :Use local lib: libduml_hal.so
+2026-12-04 10:07:44.371  3860  3860 DUSS44 :dlsym duss_hal_attach_dji_venc error: undefined symbol: duss_hal_attach_dji_venc
+2026-12-04 10:07:44.371  3860  3860 DUSS44 :dlsym duss_hal_detach_dji_venc error: undefined symbol: duss_hal_detach_dji_venc
+2026-12-04 10:07:44.372  3860  3860 DUSS44 :dlsym duss_hal_attach_dji_venc error: undefined symbol: duss_hal_attach_dji_venc
+2026-12-04 10:07:44.372  3860  3860 DUSS44 :dlsym duss_hal_detach_dji_venc error: undefined symbol: duss_hal_detach_dji_venc
+2026-12-04 10:07:44.372  3860  3860 DUSS44 :dlsym duss_hal_attach_dji_venc error: undefined symbol: duss_hal_attach_dji_venc
+2026-12-04 10:07:44.372  3860  3860 DUSS44 :dlsym duss_hal_detach_dji_venc error: undefined symbol: duss_hal_detach_dji_venc
+2026-12-04 10:07:44.372  3860  3860 DUSS44 :dlsym duss_hal_attach_dji_venc error: undefined symbol: duss_hal_attach_dji_venc
+2026-12-04 10:07:44.372  3860  3860 DUSS44 :dlsym duss_hal_detach_dji_venc error: undefined symbol: duss_hal_detach_dji_venc
+2026-12-04 10:07:44.372  3860  3860 DUSS44 :dlsym duss_hal_attach_vdec error: undefined symbol: duss_hal_attach_vdec
+2026-12-04 10:07:44.372  3860  3860 DUSS44 :dlsym duss_hal_detach_vdec error: undefined symbol: duss_hal_detach_vdec
+2026-12-04 10:07:44.372  3860  3860 DUSS44 :dlsym duss_hal_attach_vdec error: undefined symbol: duss_hal_attach_vdec
+2026-12-04 10:07:44.372  3860  3860 DUSS44 :dlsym duss_hal_detach_vdec error: undefined symbol: duss_hal_detach_vdec
+2026-12-04 10:07:44.372  3860  3860 DUSS44 :dlsym duss_hal_attach_vdec error: undefined symbol: duss_hal_attach_vdec
+2026-12-04 10:07:44.373  3860  3860 DUSS44 :dlsym duss_hal_detach_vdec error: undefined symbol: duss_hal_detach_vdec
+2026-12-04 10:07:44.373  3860  3860 DUSS44 :dlsym duss_hal_attach_vdec error: undefined symbol: duss_hal_attach_vdec
+2026-12-04 10:07:44.373  3860  3860 DUSS44 :dlsym duss_hal_detach_vdec error: undefined symbol: duss_hal_detach_vdec
+Unable to open file '/tmp/dji_mb_ctrl_0x9001e07.flock'! error: Permission denied
+lock_client with mach_id: 0, host_id: 0x1e07 fail!
+exit=255

@@ -1,0 +1,7 @@
+PONG t
+DEMOD_F8 ant=0x00000004 bytes=2097152 in 170.6 ms (11.72 MB/s) F8_STAT sent=2097152 ticks=169 laps=3 waits=8905 send_ticks=45 send_max=3 gap_max=1 send_slow=1 
+DEMOD_F8 ant=0x00000004 bytes=2097152 in 172.7 ms (11.58 MB/s) F8_STAT sent=2097152 ticks=171 laps=3 waits=28767 send_ticks=55 send_max=4 gap_max=7 send_slow=1 
+DEMOD_F8 ant=0x00000004 bytes=2097152 in 167.0 ms (11.97 MB/s) F8_STAT sent=2097152 ticks=166 laps=2 waits=36373 send_ticks=50 send_max=1 gap_max=7 send_slow=0 
+DEMOD_F8 ant=0x00000004 bytes=2097152 in 166.4 ms (12.02 MB/s) F8_STAT sent=2097152 ticks=166 laps=2 waits=26026 send_ticks=41 send_max=1 gap_max=6 send_slow=0 
+DEMOD_F8 ant=0x00000004 bytes=2097152 in 221.6 ms (9.02 MB/s) F8_STAT sent=2097152 ticks=221 laps=10 waits=14086 send_ticks=111 send_max=2 gap_max=3 send_slow=0 
+PONG t

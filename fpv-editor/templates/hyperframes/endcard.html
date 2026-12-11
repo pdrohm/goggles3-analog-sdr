@@ -1,0 +1,127 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-composition-variables='[
+    {"id":"title","type":"string","label":"Channel handle","default":"@SEUCANAL"},
+    {"id":"subtitle","type":"string","label":"Call to action","default":"INSCREVA-SE PRA MAIS FPV"},
+    {"id":"accent","type":"color","label":"Accent","default":"#ffd400"},
+    {"id":"layout","type":"enum","label":"Layout","default":"bottom","options":[
+      {"value":"top","label":"Top (Shorts)"},{"value":"bottom","label":"Center (long)"}]}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>FPV end card overlay</title>
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Anton";
+        src: url("fonts/Anton-Regular.ttf") format("truetype");
+      }
+      @font-face {
+        font-family: "Space Mono";
+        src: url("fonts/SpaceMono-Bold.ttf") format("truetype");
+        font-weight: 700;
+      }
+      html,
+      body {
+        margin: 0;
+        background: transparent;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: transparent;
+        --u: min(1vw, 1vh);
+      }
+      #end-card {
+        position: absolute;
+        inset: 0;
+      }
+      .shade {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+      }
+      .block {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: calc(var(--u) * 3);
+      }
+      .layout-top .block {
+        justify-content: flex-start;
+        padding-top: 30%;
+      }
+      .mask {
+        overflow: hidden;
+        padding: calc(var(--u) * 2.5) calc(var(--u) * 0.5) calc(var(--u) * 1);
+      }
+      #e-handle {
+        display: block;
+        margin: 0;
+        font-family: "Anton", sans-serif;
+        font-size: calc(var(--u) * 10);
+        line-height: 1.15;
+        color: #fff;
+      }
+      .pill {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--u) * 1.5);
+        padding: calc(var(--u) * 1.6) calc(var(--u) * 3.2);
+        border-radius: calc(var(--u) * 1);
+        background: var(--accent);
+      }
+      #e-cta {
+        font-family: "Space Mono", monospace;
+        font-weight: 700;
+        font-size: calc(var(--u) * 3.2);
+        letter-spacing: 0.1em;
+        color: #111;
+      }
+      .play {
+        width: 0;
+        height: 0;
+        border-top: calc(var(--u) * 1.5) solid transparent;
+        border-bottom: calc(var(--u) * 1.5) solid transparent;
+        border-left: calc(var(--u) * 2.4) solid #111;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="endcard"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="3"
+    >
+      <section id="end-card" class="clip" data-start="0" data-duration="3" data-track-index="0">
+        <div class="shade" id="shade"></div>
+        <div class="block">
+          <div class="mask"><h1 id="e-handle" data-var-text="title">@SEUCANAL</h1></div>
+          <div class="pill" id="pill"><div class="play"></div><span id="e-cta" data-var-text="subtitle">INSCREVA-SE PRA MAIS FPV</span></div>
+        </div>
+      </section>
+    </div>
+    <script>
+      const { layout } = window.__hyperframes.getVariables();
+      document.getElementById("end-card").classList.add("layout-" + (layout || "bottom"));
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#shade", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 0)
+        .fromTo("#e-handle", { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "power4.out" }, 0.15)
+        .fromTo("#pill", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2)" }, 0.45)
+        .to("#pill", { scale: 1.06, duration: 0.25, ease: "power1.inOut", repeat: 3, yoyo: true }, 1.2);
+      window.__timelines["endcard"] = tl;
+    </script>
+  </body>
+</html>

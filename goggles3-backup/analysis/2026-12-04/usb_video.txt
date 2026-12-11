@@ -1,0 +1,55 @@
+ls: /dev/video*: No such file or directory
+ls: /dev/media*: No such file or directory
+ls: /dev/v4l*: No such file or directory
+ls: /dev/bus/usb: Permission denied
+ls: /sys/class/usb_role: No such file or directory
+ls: /sys/class/typec: No such file or directory
+ls: /sys/class/dual_role_usb: No such file or directory
+/sys/class/udc:
+f9100000.usb
+
+/sys/class/video4linux:
+v4l-subdev0
+v4l-subdev1
+v4l-subdev10
+v4l-subdev11
+v4l-subdev12
+v4l-subdev13
+v4l-subdev14
+v4l-subdev15
+v4l-subdev16
+v4l-subdev17
+v4l-subdev18
+v4l-subdev19
+v4l-subdev2
+v4l-subdev20
+v4l-subdev21
+v4l-subdev22
+v4l-subdev23
+v4l-subdev3
+v4l-subdev4
+v4l-subdev5
+v4l-subdev6
+v4l-subdev7
+v4l-subdev8
+v4l-subdev9
+video1
+video10
+video11
+video12
+video13
+video14
+video15
+video16
+video17
+video18
+video19
+video2
+video20
+video3
+video4
+video5
+video6
+video7
+video8
+video9
