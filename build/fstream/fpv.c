@@ -1851,10 +1851,13 @@ int fpv_field_gray(const fpv_field_t *f, uint8_t *dst, float lo, float hi)
  * then keep only what is above the junk measured in the control band */
 static float g_pu[FPV_NFMAX * FPV_CW], g_pv[FPV_NFMAX * FPV_CW];
 static uint8_t g_pc[FPV_NFMAX];
-static void color_planes(const fpv_field_t *f, float beta)
+/* colour planes of field rows [r_lo, r_hi] (the drawing of a band of rows needs only those) */
+static void color_planes_rng(const fpv_field_t *f, float beta, int r_lo, int r_hi)
 {
     static float u[FPV_CW], v[FPV_CW], x[FPV_CW];
-    for (int r = 0; r < f->nf; r++) {
+    if (r_lo < 0) r_lo = 0;
+    if (r_hi > f->nf - 1) r_hi = f->nf - 1;
+    for (int r = r_lo; r <= r_hi; r++) {
         int k = 0;
         for (int i = 0; i < FPV_CW; i++) { u[i] = 0.0f; v[i] = 0.0f; x[i] = 0.0f; }
         for (int j = r - 1; j <= r + 2; j++) {
@@ -1885,13 +1888,45 @@ void fpv_field_blit(const fpv_field_t *f, uint32_t *argb, int w, int h, int stri
     fpv_field_blit_color(f, argb, w, h, stride_px, lo, hi, box43, 0.0f);
 }
 
+/* canvas row y -> the two field rows it is made from (a = first, the second is a + 1) */
+static int blit_row_a(const fpv_field_t *f, int h, int y)
+{
+    int v0, rows; field_vis(f, &v0, &rows);
+    float p = ((float)y + 0.5f) * (float)rows / (float)h - 0.5f;
+    if (p < 0.0f) p = 0.0f;
+    if (p > (float)(rows - 1)) p = (float)(rows - 1);
+    int r0 = (int)p; if (r0 > rows - 2) r0 = rows - 2;
+    return v0 + r0;
+}
+
+/* Canvas rows [0, result) can be drawn when the field rows up to last_row are in: a canvas row uses field rows a and
+ * a + 1, and their colour uses the rows up to a + 3. */
+int fpv_field_ready_y(const fpv_field_t *f, int h, int last_row)
+{
+    int y = 0;
+    while (y < h && blit_row_a(f, h, y) + 3 <= last_row) y++;
+    return y;
+}
+
 void fpv_field_blit_color(const fpv_field_t *f, uint32_t *argb, int w, int h, int stride_px,
                           float lo, float hi, int box43, float sat)
 {
+    fpv_field_blit_color_rows(f, argb, w, h, stride_px, lo, hi, box43, sat, 0, h);
+}
+
+/* Same as fpv_field_blit_color, but only the canvas rows [y0, y1): the picture can be drawn while the field comes in
+ * (less delay: a row is on the screen ~1 ms after it came from the radio, not at the end of the field). */
+void fpv_field_blit_color_rows(const fpv_field_t *f, uint32_t *argb, int w, int h, int stride_px,
+                               float lo, float hi, int box43, float sat, int y0, int y1)
+{
     static float cu[FPV_W], cv[FPV_W];
     static int   cxi[2048]; static float cxf[2048];
+    static int   tab_ow = -1;
+    if (y0 < 0) y0 = 0;
+    if (y1 > h) y1 = h;
+    if (y0 >= y1) return;
     int color = sat > 0.0f;
-    if (color) color_planes(f, 1.6f);
+    if (color) color_planes_rng(f, 1.6f, blit_row_a(f, h, y0), blit_row_a(f, h, y1 - 1) + 1);
 
     int v0, rows; field_vis(f, &v0, &rows);
     int ow = w, ox = 0;
@@ -1901,16 +1936,19 @@ void fpv_field_blit_color(const fpv_field_t *f, uint32_t *argb, int w, int h, in
     static int   sx[2048];
     static float sf[2048];
     if (ow > 2048) ow = 2048;
-    for (int x = 0; x < ow; x++) {
-        float p = ((float)x + 0.5f) * (float)FPV_W / (float)ow - 0.5f;
-        if (p < 0.0f) p = 0.0f;
-        if (p > (float)(FPV_W - 1)) p = (float)(FPV_W - 1);
-        int i = (int)p; if (i > FPV_W - 2) i = FPV_W - 2;
-        sx[x] = i; sf[x] = p - (float)i;
-        float pc = p * (float)(FPV_CW - 1) / (float)(FPV_W - 1); int ic = (int)pc; if (ic > FPV_CW - 2) ic = FPV_CW - 2;
-        cxi[x] = ic; cxf[x] = pc - (float)ic;
+    if (ow != tab_ow) {                       /* the tables depend only on the width: make them once */
+        tab_ow = ow;
+        for (int x = 0; x < ow; x++) {
+            float p = ((float)x + 0.5f) * (float)FPV_W / (float)ow - 0.5f;
+            if (p < 0.0f) p = 0.0f;
+            if (p > (float)(FPV_W - 1)) p = (float)(FPV_W - 1);
+            int i = (int)p; if (i > FPV_W - 2) i = FPV_W - 2;
+            sx[x] = i; sf[x] = p - (float)i;
+            float pc = p * (float)(FPV_CW - 1) / (float)(FPV_W - 1); int ic = (int)pc; if (ic > FPV_CW - 2) ic = FPV_CW - 2;
+            cxi[x] = ic; cxf[x] = pc - (float)ic;
+        }
     }
-    for (int y = 0; y < h; y++) {
+    for (int y = y0; y < y1; y++) {
         uint32_t *d = argb + y * stride_px;
         for (int x = 0; x < ox; x++) d[x] = 0xff000000u;
         for (int x = ox + ow; x < w; x++) d[x] = 0xff000000u;

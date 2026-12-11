@@ -83,6 +83,8 @@ log "=== bring-up start (boot $(getprop persist.sys.boot_index), build $(getprop
 pkill -x s2_sdr_fpvd 2>/dev/null
 i=0
 while pidof s2_sdr_fpvd >/dev/null && [ $i -lt 50 ]; do sleep 0.1; i=$((i+1)); done
+# v0.2: a receiver that waits on a dead radio can need more than 5 s to stop: force it
+pidof s2_sdr_fpvd >/dev/null && { pkill -9 -x s2_sdr_fpvd 2>/dev/null; sleep 1; }
 setprop dji.sdrs_agent_service 0
 i=0
 svc=""
@@ -308,12 +310,17 @@ if [ -x "$DAEMON" ]; then
   while pidof s2_sdr_fpvd >/dev/null && [ $i -lt 50 ]; do sleep 0.1; i=$((i+1)); done
   : > "$ODJI/analog.cmd"
   cd /data/local/tmp
-  setsid ./s2_sdr_fpvd --daemon --live "$FREQ" --stream --stream-hdr --ph-lin --color --centre --agc --sat 130 --stream-mib 6 --verbose \
-    > "$ODJI/st_boot.log" 2>&1 < /dev/null &
+  # v0.2: --draw-rows = each band of rows goes to the screen when it comes (~7 ms inside the goggles, was ~30 ms)
+  # ">>": the watchdog can trim the log while the receiver writes
+  : > "$ODJI/st_boot.log"
+  setsid ./s2_sdr_fpvd --daemon --live "$FREQ" --stream --stream-hdr --ph-lin --color --centre --agc --sat 130 --stream-mib 6 --draw-rows --verbose \
+    >> "$ODJI/st_boot.log" 2>&1 < /dev/null &
   log "receptor ligado: $BAND$((CH+1)) $FREQ MHz"
 else
   log "warn: $DAEMON ausente"
 fi
 rm -f "$PIDF"
 log "=== bring-up OK ==="
+# v0.2: watchdog for a radio that stops answering (it starts once; it calls this script again when needed)
+[ -f "$ODJI/autostart/watchdog.sh" ] && setsid sh "$ODJI/autostart/watchdog.sh" >/dev/null 2>&1 < /dev/null &
 exit 0

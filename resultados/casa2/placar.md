@@ -561,3 +561,19 @@ Pedro: "bem melhor, mas a cor tá muito saturada... FORTE fraco FORTE fraco, osc
 - (21c) Partida automática testada a frio: persist.sh rodou, re-armou, UI com mods e rádio ligados sozinhos (~1 min). Problemas do Pedro: (1) menu ficava por cima do vídeo: BACK não chama Dismiss → nova thread lê Owner do menu (+0x30), testada com teclas: vídeo volta só ao fechar o menu todo; (2) travou perto do drone: decodificador preso (fields=0 com pk alto), só a busca (gap > 2 s) destravava → reset automático após 3 rajadas vazias + reset ao trocar canal. Scan fino agora acerta F4 (FINE SCAN -> F4, 2 vezes). Versão em versoes/2026-12-11d_partida_automatica.
 - (21d) Teste do Pedro: perto ainda caía 3-5 s (ganho lento: 1 passo de 3-6 dB por rajada de 1,1 s); longe aparecia a tela de depuração (espectro/cascata). Correção: rajadas de 6 MiB + passos -9/-6/-3; tela "SEM SINAL" com chuvisco (sem_sinal.png). Taxa igual (~45 campos/s com cor).
 - APROVADO pelo Pedro ("esta bom, mto bom"). Versão salva em versoes/2026-12-11d_partida_automatica (fontes + binários).
+
+## (22) v0.2 — linha a linha, tela em RAM, vigia do rádio (2026-12-11 noite)
+- Base v0.1 medida no óculos: 18–38 quadros/s na tela, `skip_draw` 1–8 por rajada, desenho 12–18 ms, CPU ~3,5 de 4 núcleos
+  (`dji_media_server` 60–67 % logo depois de ligar).
+- Causa dos quadros pulados: depois de cada desenho (13 ms = ~200 linhas) a fila passava de 40 linhas e o campo seguinte era pulado.
+- Mudanças: fila 512 + `--skip-rows 300`; `--draw-rows` (faixas de >= 12 linhas enquanto o campo chega); tela em `/dev/odji` (RAM);
+  `mod_sdr_view` copia só as linhas novas e não lê a memória da tela de volta (12 ms -> 0,9 ms); `lat_ms` no log; `sdr-view.stats`.
+- Quadro inteiro (v0.2 sem `--draw-rows`): `skip_draw` 0, fps 39–41, `lat_ms` 15, idade na tela 14 ms (~30 ms no total).
+- Linha a linha: `lat_ms` 4–10, idade na tela 1,7–3,6 ms (~7 ms no total), fps 31–41. Pedro: "Liso e bom". Vira o padrão.
+- O rádio entrega ~33 campos/s (10,4 MB/s de 15,36): esse é o limite de lisura agora, não o desenho.
+- Rádio surdo de novo às 18:27 (receptor preso tentando o USB, sem log). Novo `watchdog.sh`: log parado 30 s -> `bringup_on.sh`.
+  Teste a frio (boot 429): partida automática com `--draw-rows` e vigia; receptor congelado de propósito às 20:33:32, vídeo de volta 20:34:24.
+- `dji_media_server` é o servidor da tela (`/dev/dji_display`): não pode parar. ~14 % depois dos primeiros minutos.
+- Pausa entre rajadas 11–14 ms: sem mudança (exige mudar o gancho do rádio).
+- Teste antigo `test_sdr_view` falhava desde a troca 2x -> 3x: corrigido, mais teste de cópia por linhas. `fstream/test.sh` igual.
+- Versão: `versoes/2026-12-11e_v0.2_linha_a_linha/`.

@@ -248,6 +248,9 @@ int  fpv_field_gray(const fpv_field_t *f, uint8_t *dst, float lo, float hi);
 /* same as fpv_field_blit with colour.  sat: 0 = gray, 1 = as sent, 1.5 = stronger. */
 void fpv_field_blit_color(const fpv_field_t *f, uint32_t *argb, int w, int h, int stride_px,
                           float lo, float hi, int box43, float sat);
+void fpv_field_blit_color_rows(const fpv_field_t *f, uint32_t *argb, int w, int h, int stride_px,
+                               float lo, float hi, int box43, float sat, int y0, int y1);
+int  fpv_field_ready_y(const fpv_field_t *f, int h, int last_row);
 /* burst lock of the rows of one capture (fpv_decode_capture calls it). */
 void fpv_color_fit(fpv_t *s, fpv_cap_t *cap);
 /* U, V (white = 1) of row r of a locked capture: PAL line average with row r - 1.  Returns 0 if no colour. */

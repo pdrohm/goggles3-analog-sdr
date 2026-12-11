@@ -129,6 +129,12 @@ struct __attribute__((packed)) odji_rsp {
 #define PATH_SCAN_TXT    ODJI_DIR "/scan-results.txt"
 #define PATH_CANVAS_BIN  ODJI_DIR "/sdr-canvas.bin"
 #define PATH_CANVAS_TMP  ODJI_DIR "/sdr-canvas.bin.tmp"
+/* v0.2: the shared canvas lives in RAM (/dev is tmpfs).  A file on /data is written back to the flash: each page that
+ * the drawing touches after a write-back costs a page fault, and the flash wears. */
+#define PATH_CANVAS_DEV_DIR "/dev/odji"
+#define PATH_CANVAS_DEV     PATH_CANVAS_DEV_DIR "/sdr-canvas.bin"
+/* hdr.reserved[2] = field id << 16 | canvas rows that are done in that field (one 32-bit store, read as one) */
+#define CV_ROWS_MAGIC 0x524f5753u      /* "ROWS" in hdr.reserved[4]: the reader may copy only the new rows */
 
 /* Shared live canvas header (read by mods/mods/sdr-view/mod_sdr_view.so) */
 #define SDR_CANVAS_MAGIC 0x5244534fu /* "OSDR" */
@@ -547,6 +553,7 @@ static struct sdr_canvas  g_canvas_local;
 static struct sdr_canvas *g_cv = &g_canvas_local;
 static int                g_cv_shared = 0;
 static int                g_cv_want_shared = 1;
+static int                g_cv_tmpfs = 1;          /* --canvas-data: the old place (/data) */
 #define g_canvas (*g_cv)
 
 /* Analog route / antenna selection (toggles exposed via analog.cmd, CLI and menu). */
@@ -625,7 +632,13 @@ static const char *g_fb_state = "INIT";
 static void canvas_map(void)
 {
     if (!g_cv_want_shared || g_cv_shared) return;
-    s64 fd = sys_open(PATH_CANVAS_BIN, O_RDWR | O_CREAT, 0644);
+    s64 fd = -1;
+    if (g_cv_tmpfs) {
+        sys_mkdir(PATH_CANVAS_DEV_DIR, 0755);
+        fd = sys_open(PATH_CANVAS_DEV, O_RDWR | O_CREAT, 0644);
+        out_str(fd >= 0 ? "canvas: " PATH_CANVAS_DEV " (RAM)\n" : "canvas: no " PATH_CANVAS_DEV ", file on /data\n");
+    }
+    if (fd < 0) fd = sys_open(PATH_CANVAS_BIN, O_RDWR | O_CREAT, 0644);
     if (fd < 0) return;
     if (sc6(SYS_ftruncate, (u64)fd, (u64)sizeof(struct sdr_canvas), 0, 0, 0, 0) == 0) {
         s64 p = sc6(SYS_mmap, 0, (u64)sizeof(struct sdr_canvas), 3 /* PROT_READ|PROT_WRITE */, 1 /* MAP_SHARED */, (u64)fd, 0);
@@ -638,12 +651,25 @@ static void canvas_begin(void)
     g_canvas.hdr.reserved[0] |= 1u;
     __sync_synchronize();
 }
-static void canvas_publish(void)
+static u32 g_cv_field;
+static u64 now_us(void);
+/* rows [0, y_done) of the canvas are new.  new_field: they start a new picture (the rows below y_done are still the
+ * last picture). */
+static void canvas_publish_rows(u32 y_done, int new_field)
 {
-    if (g_cv_shared) { g_canvas.hdr.reserved[0]++; __sync_synchronize(); return; }
+    if (g_cv_shared) {
+        __sync_synchronize();
+        if (new_field) g_cv_field++;
+        g_canvas.hdr.reserved[1] = (u32)now_us();
+        g_canvas.hdr.reserved[4] = CV_ROWS_MAGIC;
+        g_canvas.hdr.reserved[2] = ((g_cv_field & 0xffffu) << 16) | (y_done & 0xffffu);
+        __sync_synchronize();
+        g_canvas.hdr.reserved[0]++; __sync_synchronize(); return;
+    }
     g_canvas.hdr.reserved[0] = 0u;
     write_file_atomic(PATH_CANVAS_TMP, PATH_CANVAS_BIN, &g_canvas, sizeof(g_canvas));
 }
+static void canvas_publish(void) { canvas_publish_rows(CANVAS_H, 1); }
 
 /* Tiny 5x7 ASCII bitmap font (uppercase + digits + symbols) for canvas HUD */
 static u8 font5x7_row(char c, int r)
@@ -758,6 +784,24 @@ static u32 thermal_color(u8 v)
     return 0xff000000u | (r << 16) | (g << 8) | b;
 }
 
+/* top bar of the picture (12 px): band, channel, state, rows, colour, fields */
+static void hud_fable(const char *band_lbl, u32 ch_num, u32 freq_mhz)
+{
+    px_fill(0, 0, CANVAS_W, 12, 0xb0102434);
+    char hud[160], *p = hud;
+    p = buf_str(p, band_lbl); p = buf_u64(p, ch_num);
+    p = buf_str(p, " "); p = buf_u64(p, freq_mhz);
+    p = buf_str(p, g_fp_cap.is_pal ? " PAL " : " NTSC ");
+    p = buf_str(p, g_fb_state);
+    p = buf_str(p, " L"); p = buf_u64(p, g_fb_rows);
+    p = buf_str(p, " A"); p = buf_u64(p, (u64)g_fp_cap.rms);
+    if (g_fp_cfg.color) p = buf_str(p, g_fp_cap.c_ok ? " COR" : " PB");
+    p = buf_str(p, " "); p = buf_u64(p, g_fb_good); p = buf_str(p, "/"); p = buf_u64(p, g_fb_caps);
+    p = buf_str(p, " "); p = buf_u64(p, g_snap_decode_ms); p = buf_str(p, "MS ");
+    p = buf_u64(p, g_snap_fps_x10 / 10u); p = buf_str(p, ".");
+    p = buf_u64(p, g_snap_fps_x10 % 10u); p = buf_str(p, "FPS");
+    px_text(4, 3, hud, 0xffe8f7ff);
+}
 static void render_canvas(u32 mode, u32 freq_mhz, const char *band_lbl, u32 ch_num,
                           s32 sig_db, u32 ant_sel, u32 hsync_score, u32 seq, int use_cvbs)
 {
@@ -779,20 +823,7 @@ static void render_canvas(u32 mode, u32 freq_mhz, const char *band_lbl, u32 ch_n
     if (use_cvbs && g_use_fable) {
         fpv_field_blit_color(g_use_stream ? &g_sf.fld : &g_fp_field, g_canvas.pixels, (int)CANVAS_W, (int)CANVAS_H, (int)CANVAS_W,
                              -0.2f, g_fb_hi > 0.2f ? g_fb_hi : 1.0f, g_fb_box43, g_fp_cfg.color ? g_fp_sat : 0.0f);
-        px_fill(0, 0, CANVAS_W, 12, 0xb0102434);
-        char hud[160], *p = hud;
-        p = buf_str(p, band_lbl); p = buf_u64(p, ch_num);
-        p = buf_str(p, " "); p = buf_u64(p, freq_mhz);
-        p = buf_str(p, g_fp_cap.is_pal ? " PAL " : " NTSC ");
-        p = buf_str(p, g_fb_state);
-        p = buf_str(p, " L"); p = buf_u64(p, g_fb_rows);
-        p = buf_str(p, " A"); p = buf_u64(p, (u64)g_fp_cap.rms);
-        if (g_fp_cfg.color) p = buf_str(p, g_fp_cap.c_ok ? " COR" : " PB");
-        p = buf_str(p, " "); p = buf_u64(p, g_fb_good); p = buf_str(p, "/"); p = buf_u64(p, g_fb_caps);
-        p = buf_str(p, " "); p = buf_u64(p, g_snap_decode_ms); p = buf_str(p, "MS ");
-        p = buf_u64(p, g_snap_fps_x10 / 10u); p = buf_str(p, ".");
-        p = buf_u64(p, g_snap_fps_x10 % 10u); p = buf_str(p, "FPS");
-        px_text(4, 3, hud, 0xffe8f7ff);
+        hud_fable(band_lbl, ch_num, freq_mhz);
         canvas_publish();
         return;
     }
@@ -1386,15 +1417,21 @@ static struct { u32 freq, ch, frames; const char *band; s32 dbm; u32 n_fields; u
  *   colour:             fpv_chroma_poll (band-pass at the subcarrier, ring)
  *   picture:            colour of each row from the ring, field, burst lock, drawing of the screen
  * The decoder state and the queues are in one shared mapping. */
-#define MC_RQN 256u
+#define MC_RQN 512u      /* v0.2: 256 -> 512 rows (33 ms): a whole field can be drawn while the rows wait */
 struct mc_shared {
     volatile u32 rq_wr, rq_rd, rq_drop, nocol, skip_draw;
     volatile u32 t_draw_us, n_draw, t_wait_us, t_row_us, max_draw_us;     /* picture process: where its time goes */
     volatile u32 fields, rows, color, lost, fps_x10, frames, good; volatile s32 c_fd; volatile u64 t_good;
     volatile u32 freq, ch; volatile s32 dbm; const char *volatile band;
+    volatile u32 lat_sum_us, lat_n, lat_max_us;     /* v0.2: time from the radio bytes to the canvas (feed -> publish) */
     fpv_t fp;
+    u64 rq_t[MC_RQN];                               /* time each row came in (the feed of its bytes) */
     fpv_row_t rq[MC_RQN];
 };
+static u64 g_feed_t, g_cur_t;                       /* decoder: time of the bytes in the feed now; picture: of the row now */
+static int g_draw_rows = 0;                         /* --draw-rows: draw each band of rows when it comes (less delay) */
+static u32 g_skip_rows = 300u;                      /* --skip-rows N: picture process behind by more rows -> skip a draw */
+static int g_band_y = 0, g_band_new = 1;
 static struct mc_shared *g_mc; static s64 g_mc_pid[2] = { -1, -1 };
 static void sleep_us(u32 us);
 static void mc_push(const fpv_row_t *row)
@@ -1405,6 +1442,7 @@ static void mc_push(const fpv_row_t *row)
         sleep_us(100u);
     }
     g_mc->rq[wr % MC_RQN] = *row;
+    g_mc->rq_t[wr % MC_RQN] = g_feed_t;
     __atomic_store_n(&g_mc->rq_wr, wr + 1u, __ATOMIC_SEQ_CST);
 }
 static void stream_row_out(const fpv_row_t *row);
@@ -1413,17 +1451,51 @@ static void stream_row(void *user, const fpv_row_t *row)
     (void)user;
     if (g_mc) mc_push(row); else stream_row_out(row);
 }
+static void lat_note(void)
+{
+    if (!g_mc || !g_cur_t) return;
+    u64 t = now_us(); if (t < g_cur_t) return;
+    u32 d = (u32)(t - g_cur_t);
+    g_mc->lat_sum_us += d; g_mc->lat_n++; if (d > g_mc->lat_max_us) g_mc->lat_max_us = d;
+}
+/* --draw-rows: draw the canvas rows [g_band_y, y_end) of the field that comes in now, and publish them */
+static void band_draw(int y_end)
+{
+    if (y_end <= g_band_y) return;
+    int y0 = g_band_y;
+    g_canvas.hdr.magic = SDR_CANVAS_MAGIC; g_canvas.hdr.w = CANVAS_W; g_canvas.hdr.h = CANVAS_H;
+    g_canvas.hdr.mode = 1u; g_canvas.hdr.freq_mhz = g_st.freq; g_canvas.hdr.seq = g_st.frames; g_canvas.hdr.hsync_score = 100u;
+    fpv_field_blit_color_rows(&g_sf.fld, g_canvas.pixels, (int)CANVAS_W, (int)CANVAS_H, (int)CANVAS_W,
+                              -0.2f, g_fb_hi > 0.2f ? g_fb_hi : 1.0f, g_fb_box43, g_fp_cfg.color ? g_fp_sat : 0.0f, y0, y_end);
+    if (y0 < 12 && y_end >= 12) hud_fable(g_st.band ? g_st.band : "", g_st.ch, g_st.freq);
+    canvas_publish_rows((u32)y_end, g_band_new);
+    g_band_new = 0; g_band_y = y_end;
+    lat_note();
+}
 static void stream_row_out(const fpv_row_t *row)
 {
     if (g_mc) g_mc->lost = g_sf.rows_lost;
-    if (!fpv_sfield_row(&g_sf, row)) return;
+    if (!fpv_sfield_row(&g_sf, row)) {
+        /* --draw-rows: the rows of this field that are in go to the screen now, in bands of >= 12 canvas rows (~1 ms) */
+        if (g_draw_rows && row->frow >= 0 && g_fb_good &&
+            !(g_mc && __atomic_load_n(&g_mc->rq_wr, __ATOMIC_SEQ_CST) - g_mc->rq_rd > g_skip_rows)) {
+            int ry = fpv_field_ready_y(&g_sf.fld, (int)CANVAS_H, row->frow);
+            if (ry - g_band_y >= 12) {
+                u64 t = now_us();
+                band_draw(ry);
+                if (g_mc) { u32 d = (u32)(now_us() - t); g_mc->t_draw_us += d; if (d > g_mc->max_draw_us) g_mc->max_draw_us = d; }
+            }
+        }
+        return;
+    }
     g_st_rows += (u32)g_sf.rows_last; g_st_color += (u32)g_sf.c_ok; g_st.n_fields++;
     if (g_mc) {
         g_mc->fields++; g_mc->rows += (u32)g_sf.rows_last; g_mc->color += (u32)g_sf.c_ok; g_mc->c_fd = (s32)g_sf.c_fd;
         g_st.freq = g_mc->freq; g_st.ch = g_mc->ch; g_st.dbm = g_mc->dbm; g_st.band = g_mc->band; g_st.frames = g_mc->frames;
     }
+    int band_y = g_band_y; g_band_y = 0; g_band_new = 1;   /* --draw-rows: the next field starts at the top */
     if (g_sf.rows_last < 40) return;                   /* almost nothing new: keep the picture that is on screen */
-    if (g_mc && __atomic_load_n(&g_mc->rq_wr, __ATOMIC_SEQ_CST) - g_mc->rq_rd > 40u) { g_mc->skip_draw++; return; }   /* behind: the rows first, draw the next field */
+    if (g_mc && __atomic_load_n(&g_mc->rq_wr, __ATOMIC_SEQ_CST) - g_mc->rq_rd > g_skip_rows) { g_mc->skip_draw++; return; }   /* behind: the rows first, draw the next field */
     if (g_fb_hi <= 0.0f || (g_st.n_fields & 7u) == 0u) {         /* the white level moves slowly: 1 field in 8 is enough (it costs ~1.5 ms) */
         float hi = fpv_field_white(&g_sf.fld);
         g_fb_hi = g_fb_hi > 0.0f ? 0.5f * g_fb_hi + 0.5f * hi : hi;
@@ -1435,7 +1507,15 @@ static void stream_row_out(const fpv_row_t *row)
     }
     g_st.t_last = t; g_fb_t_good = t; g_fb_good++;
     g_fp_cap.c_ok = g_sf.c_ok;
-    render_canvas(1u, g_st.freq, g_st.band, g_st.ch, g_st.dbm, 0u, 100u, ++g_st.frames, 1);
+    ++g_st.frames;
+    if (g_draw_rows && g_fb_good > 1u) {             /* the rest of the field (the first field is drawn whole) */
+        g_band_y = band_y; g_band_new = band_y == 0;
+        band_draw((int)CANVAS_H);
+        g_band_y = 0; g_band_new = 1;
+    } else {
+        render_canvas(1u, g_st.freq, g_st.band, g_st.ch, g_st.dbm, 0u, 100u, g_st.frames, 1);
+        lat_note();
+    }
     if (g_mc) { u32 d = (u32)(now_us() - t); g_mc->t_draw_us += d; g_mc->n_draw++; if (d > g_mc->max_draw_us) g_mc->max_draw_us = d; }
     if (g_mc) { g_mc->frames = g_st.frames; g_mc->good = g_fb_good; g_mc->t_good = g_fb_t_good; g_mc->fps_x10 = g_snap_fps_x10; }
 }
@@ -1461,6 +1541,7 @@ static void mc_start(void)
                 if (c < 0) { r->c_pend = 0; g_mc->nocol++; }
             }
             u64 tb = now_us();
+            g_cur_t = g_mc->rq_t[rd % MC_RQN];
             stream_row_out(r);
             g_mc->t_wait_us += (u32)(tb - ta); g_mc->t_row_us += (u32)(now_us() - tb);
             __atomic_store_n(&g_mc->rq_rd, rd + 1u, __ATOMIC_SEQ_CST);
@@ -1586,7 +1667,7 @@ static int stream_burst(int fd, u32 ant_mask, int log)
                 if (av > g_st_backlog) g_st_backlog = av;
                 if (!g_gap_us && g_prev_end) g_gap_us = now_us() - g_prev_end;
                 if (av > 65536u) av = 65536u;
-                u64 a = now_us();
+                u64 a = now_us(); g_feed_t = a;
                 if (g_st_hdr) fpv_feed_f8rec(&g_fp, g_sh_buf + got, av); else fpv_feed_ph8(&g_fp, (const int8_t *)(g_sh_buf + got), av);
                 t_dec += now_us() - a;
                 got += av;
@@ -1601,7 +1682,7 @@ static int stream_burst(int fd, u32 ant_mask, int log)
         s64 n = bulk_xfer(fd, EP_IN, g_st_buf, want, 5000);
         if (n < 0) return -1;
         if (n == 0) continue;
-        u64 a = now_us();
+        u64 a = now_us(); g_feed_t = a;
         if (g_st_hdr) fpv_feed_f8rec(&g_fp, g_st_buf, (u32)n); else fpv_feed_ph8(&g_fp, (const int8_t *)g_st_buf, (u32)n);
         t_dec += now_us() - a;
         got += (u32)n;
@@ -1632,6 +1713,10 @@ static int stream_burst(int fd, u32 ant_mask, int log)
             p = buf_str(p, " draw_us="); p = buf_u64(p, g_mc->n_draw ? g_mc->t_draw_us / g_mc->n_draw : 0u); p = buf_str(p, "/"); p = buf_u64(p, g_mc->max_draw_us);
             p = buf_str(p, " wait_ms="); p = buf_u64(p, g_mc->t_wait_us / 1000u); p = buf_str(p, " row_ms="); p = buf_u64(p, g_mc->t_row_us / 1000u);
             g_mc->t_draw_us = 0u; g_mc->n_draw = 0u; g_mc->max_draw_us = 0u; g_mc->t_wait_us = 0u; g_mc->t_row_us = 0u;
+            p = buf_str(p, " lat_ms="); p = buf_u64(p, g_mc->lat_n ? g_mc->lat_sum_us / g_mc->lat_n / 1000u : 0u);
+            p = buf_str(p, "."); p = buf_u64(p, g_mc->lat_n ? (g_mc->lat_sum_us / g_mc->lat_n / 100u) % 10u : 0u);
+            p = buf_str(p, "/"); p = buf_u64(p, g_mc->lat_max_us / 1000u);
+            g_mc->lat_sum_us = 0u; g_mc->lat_n = 0u; g_mc->lat_max_us = 0u;
             p = buf_str(p, " q="); p = buf_u64(p, g_mc->rq_wr - g_mc->rq_rd); p = buf_str(p, "/"); p = buf_u64(p, g_fp.cq_wr - g_fp.cq_rd);
         }
         p = buf_str(p, " decode_pct="); p = buf_u64(p, g_st_dec_pct);
@@ -1955,6 +2040,14 @@ int c_main(int argc, char **argv)
         } else if (streq(argv[i], "--stream-mib") && i + 1 < argc) {
             u32 mib = (u32)parse_dec(argv[++i]);
             g_stream_bytes = (mib < 1u ? 1u : (mib > 2048u ? 2048u : mib)) << 20;
+        } else if (streq(argv[i], "--draw-rows")) {
+            g_draw_rows = 1;
+        } else if (streq(argv[i], "--skip-rows") && i + 1 < argc) {
+            g_skip_rows = (u32)parse_dec(argv[++i]);
+            if (g_skip_rows < 16u) g_skip_rows = 16u;
+            if (g_skip_rows > MC_RQN - 16u) g_skip_rows = MC_RQN - 16u;
+        } else if (streq(argv[i], "--canvas-data")) {
+            g_cv_tmpfs = 0;
         } else if (streq(argv[i], "--file-canvas")) {
             g_cv_want_shared = 0;
         } else if (streq(argv[i], "--std") && i + 1 < argc) {
