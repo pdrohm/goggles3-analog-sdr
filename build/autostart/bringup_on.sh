@@ -309,13 +309,16 @@ if [ -x "$DAEMON" ]; then
   i=0
   while pidof s2_sdr_fpvd >/dev/null && [ $i -lt 50 ]; do sleep 0.1; i=$((i+1)); done
   : > "$ODJI/analog.cmd"
-  cd /data/local/tmp
-  # v0.2: --draw-rows = each band of rows goes to the screen when it comes (~7 ms inside the goggles, was ~30 ms)
-  # ">>": the watchdog can trim the log while the receiver writes
-  : > "$ODJI/st_boot.log"
-  setsid ./s2_sdr_fpvd --daemon --live "$FREQ" --stream --stream-hdr --ph-lin --color --centre --agc --sat 130 --stream-mib 6 --draw-rows --verbose \
-    >> "$ODJI/st_boot.log" 2>&1 < /dev/null &
-  log "receptor ligado: $BAND$((CH+1)) $FREQ MHz"
+  # v0.3: the receiver of the chosen version (odji/versao), see start_rx.sh.  Old copies of this script started v0.2 here.
+  if [ -f "$ODJI/autostart/start_rx.sh" ]; then
+    RV=$(sh "$ODJI/autostart/start_rx.sh" "$FREQ")
+  else
+    cd /data/local/tmp; : > "$ODJI/st_boot.log"
+    setsid ./s2_sdr_fpvd --daemon --live "$FREQ" --stream --stream-hdr --ph-lin --color --centre --agc --sat 130 --stream-mib 6 --draw-rows --verbose \
+      >> "$ODJI/st_boot.log" 2>&1 < /dev/null &
+    RV=v0.2
+  fi
+  log "receptor ligado: $BAND$((CH+1)) $FREQ MHz ($RV)"
 else
   log "warn: $DAEMON ausente"
 fi

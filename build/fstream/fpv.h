@@ -40,7 +40,8 @@ typedef struct {
     float fold_lo, fold_hi;   /* upper/lower power ratio where the fold starts / is full */
     float low_rms;       /* per-lane rms below this = low state (narrow filter) */
     float min_rms;       /* below this = no signal */
-    int   post;          /* post filter: 0 = 3.0 MHz, 1 = 2.6 MHz, 2 = 1.5 MHz, 3 = auto (2.6 mid, 1.5 high) */
+    int   post;          /* post filter: 0 = 3.0 MHz, 1 = 2.6 MHz, 2 = 1.5 MHz, 3 = auto (2.6 mid, 1.5 high),
+                          * 4 = follows the noise of the back porch (3.0 clean, 2.6, 1.5 noisy) */
     int   notch;         /* 1 = 2.066 MHz notch on the video */
     float g1, g2;        /* H flywheel gains (phase, period) */
     float vs_thr;        /* a row with the carrier gone for more than this part = V-sync row */
@@ -153,7 +154,25 @@ typedef struct {
     /* ---- colour lock memory (kept over fpv_reset) ---- */
     float  c_fd; int c_fd_n;           /* subcarrier offset of the camera crystal (Hz) and its confidence */
     float  c_amp;                      /* burst amplitude of normal lines (MHz) */
+    /* ---- noise of the luma (cfg.post == 4) ---- */
+    float  nz_r[FPV_LBUF];             /* the line buffer before the post filter (phase stream, ph_lin): the noise is
+                                        * measured there, so the filter in use does not change the measure */
+    float  nz_var;                     /* mean variance of the back porch after the colour burst (MHz^2), 0 = none yet */
+    int    pf_sel;                     /* post filter in use: 0 = 3.0, 1 = 2.6, 2 = 1.5 MHz */
 } fpv_t;
+
+/* Picture tuning (v0.3).  One copy per process; set it before the processes start. */
+typedef struct {
+    int   cgate;         /* colour gate: 0 = hard cut above beta * junk (v0.2), 1 = soft m^2 / (m^2 + beta^2 junk) */
+    float cbeta;         /* gate beta (v0.2: 1.6, soft: 1.0) */
+    float ctc;           /* chroma average over fields: the least weight of the new field (1 = off); motion gets 1 */
+    float cmot;          /* a colour change above cmot * junk is motion (the new field gets more weight) */
+    int   cwide;         /* 1 = [1 2 3 2 1] chroma smoothing along the line on noisy rows */
+    int   ygain;         /* 1 = less chroma in bright parts (two side bands in the radio filter: the halo) */
+    int   ilace;         /* 1 = draw the two fields of a frame half a row apart (real interlace) */
+    float nzhi, nzlo;    /* cfg.post == 4: porch noise (MHz^2, 2.6 MHz units) above nzhi = 1.5 MHz filter, below nzlo = 3.0 MHz */
+} fpv_tune_t;
+extern fpv_tune_t fpv_tune;
 
 void fpv_cfg_default(fpv_cfg_t *c);
 void fpv_init(fpv_t *s, const fpv_cfg_t *cfg, fpv_row_cb cb, void *user);

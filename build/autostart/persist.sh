@@ -31,14 +31,21 @@ if [ "$V" = "0x01000100" ]; then busybox devmem 0x17B6649 8 0x00; fi
 log "persist.sh rodou; selinux=$(getenforce)"
 
 # 2) Re-armar depois que o upgrade_test apagar o bloco (ele apaga após system()).
+#    v0.3: tenta cedo e muitas vezes (1 s .. 60 s).  Em modo carregador (óculos desligado no cabo USB) o sistema
+#    pode parar logo; antes, o único re-arme em 8 s às vezes não acontecia e o boot normal seguinte ficava stock.
 (
-  sleep 8
   CMD="/system/bin/sh /cache/upgrade_test/persist.sh # upgrade_test"
   LEN=$(printf '%s' "$CMD" | busybox wc -c)
-  printf '%s' "$CMD" > $C/UP_INFO_BLK_UP_TEST_SAVED_CMD
-  printf 'upgrade_tag:client_saved_cmd_size\nvalue:0x%x\n' "$LEN" > $C/upgrade_info
-  sync
-  log "re-armado"
+  n=0; ok=0
+  while [ $n -lt 30 ]; do
+    sleep 2; n=$((n+1))
+    if [ ! -s $C/UP_INFO_BLK_UP_TEST_SAVED_CMD ]; then
+      printf '%s' "$CMD" > $C/UP_INFO_BLK_UP_TEST_SAVED_CMD
+      printf 'upgrade_tag:client_saved_cmd_size\nvalue:0x%x\n' "$LEN" > $C/upgrade_info
+      sync; ok=$((ok+1))
+    fi
+  done
+  log "re-armado ($ok vezes)"
 ) &
 
 # Chave para desligar a partida (sem apagar nada).
@@ -48,6 +55,11 @@ if [ -f $D/autostart-off ]; then log "autostart-off: nada ligado"; exit 0; fi
 (
   # Esperar a tela stock subir.
   i=0; while ! pidof dji_glasses >/dev/null && [ $i -lt 90 ]; do sleep 1; i=$((i+1)); done
+  # v0.3: sem tela = modo carregador (óculos desligado no cabo USB): não ligar nada.
+  if ! pidof dji_glasses >/dev/null || [ "$(getprop ro.bootmode)" = "charger" ]; then
+    log "sem tela (modo carregador?): nada ligado"
+    exit 0
+  fi
   sleep 15
 
   # 3a) Tela com mods. Volta à tela stock se morrer em 10 s.

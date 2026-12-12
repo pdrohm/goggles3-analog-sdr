@@ -32,7 +32,9 @@ static void rq_drain(int final){
             while(k<0&&g_async==2&&!final&&tries++<200){ usleep(100); k=fpv_row_color(&dec,r); }
             if(k<0){ if(!final&&g_async==1) return; r->c_pend=0; g_nocol++; } }
         stream_out(0,r); __atomic_store_n(&rq_rd,rq_rd+1,__ATOMIC_SEQ_CST); } }
-static void stream_cb(void*u,const fpv_row_t*r){ if(!g_async){ stream_out(u,r); return; }
+static int g_nzlog; static double nz_sum[3]; static long nz_n[3];
+static void stream_cb(void*u,const fpv_row_t*r){ if(g_nzlog){ if((r->line_no&1023u)==0&&g_nzlog>1) fprintf(stderr,"nz line=%u var=%.5f sel=%d\n",r->line_no,(double)dec.nz_var,dec.pf_sel); if(dec.nz_var>0){ nz_sum[dec.pf_sel]+=dec.nz_var; nz_n[dec.pf_sel]++; } }
+    if(!g_async){ stream_out(u,r); return; }
     while(__atomic_load_n(&rq_wr,__ATOMIC_SEQ_CST)-__atomic_load_n(&rq_rd,__ATOMIC_SEQ_CST)>=RQN){ if(g_async==1){ fpv_chroma_poll(&dec); rq_drain(1); } else usleep(50); }
     rq[rq_wr%RQN]=*r; __atomic_store_n(&rq_wr,rq_wr+1,__ATOMIC_SEQ_CST); }
 static void*th_chroma(void*a){(void)a; while(!g_stop){ if(!fpv_chroma_poll(&dec)) usleep(50); } fpv_chroma_poll(&dec); return 0; }
@@ -41,6 +43,13 @@ static void chunk_cb(void*u,const fpv_row_t*r){fpv_cap_t*c=u; if(c->n<FPV_MAXROW
 int main(int argc,char**argv){
     if(argc<3){fprintf(stderr,"usage: %s out_prefix file.iq ...\n",argv[0]);return 1;}
     fpv_cfg_t cfg; fpv_cfg_default(&cfg);
+    /* picture tuning (v0.3): FPV_TUNE_V02=1 = the v0.2 picture */
+    if(getenv("FPV_TUNE_V02")){ fpv_tune.cgate=0; fpv_tune.cbeta=1.6f; fpv_tune.ctc=1.0f; fpv_tune.cwide=0; fpv_tune.ygain=0; fpv_tune.ilace=0; }
+    if(getenv("FPV_CGATE")) fpv_tune.cgate=atoi(getenv("FPV_CGATE")); if(getenv("FPV_CBETA")) fpv_tune.cbeta=(float)atof(getenv("FPV_CBETA"));
+    if(getenv("FPV_CTC")) fpv_tune.ctc=(float)atof(getenv("FPV_CTC")); if(getenv("FPV_CMOT")) fpv_tune.cmot=(float)atof(getenv("FPV_CMOT")); if(getenv("FPV_CWIDE")) fpv_tune.cwide=atoi(getenv("FPV_CWIDE"));
+    if(getenv("FPV_YGAIN")) fpv_tune.ygain=atoi(getenv("FPV_YGAIN")); if(getenv("FPV_ILACE")) fpv_tune.ilace=atoi(getenv("FPV_ILACE"));
+    if(getenv("FPV_NZHI")) fpv_tune.nzhi=(float)atof(getenv("FPV_NZHI")); if(getenv("FPV_NZLO")) fpv_tune.nzlo=(float)atof(getenv("FPV_NZLO"));
+    g_nzlog=getenv("FPV_NZLOG")?atoi(getenv("FPV_NZLOG")):0;
     #define ENVI(n,f) if(getenv(n)) cfg.f=atoi(getenv(n))
     #define ENVF(n,f) if(getenv(n)) cfg.f=(float)atof(getenv(n))
     ENVI("FPV_FOLD",fold); ENVI("FPV_HILB",hilb_t); ENVI("FPV_POST",post); ENVI("FPV_SIDE",side); ENVF("FPV_LOWRMS",low_rms);
@@ -59,6 +68,7 @@ int main(int argc,char**argv){
         if(getenv("FPV_SF")) sffp=fopen(getenv("FPV_SF"),"wb"); sf_sat=getenv("FPV_SAT")?(float)atof(getenv("FPV_SAT")):(cfg.color?1.0f:0.0f);
         double t0=now();
         for(int r=0;r<reps;r++){ memset(&S,0,sizeof S); fpv_sfield_init(&sfl); sf_rows=sf_fields=sf_full=sf_ok=0; dec.cb=stream_cb; fpv_reset(&dec); pthread_t t1,t2; if(g_async==2){ pthread_create(&t1,0,th_chroma,0); pthread_create(&t2,0,th_rows,0); } for(uint32_t o=0;o<n;o+=ch){ uint32_t m=n-o<(uint32_t)ch?n-o:(uint32_t)ch; if(hole_n && o>=hole_at && o<hole_at+hole_n){ if(o==hole_at) fpv_skip(&dec,hole_n); continue; } if(hole_n && o<hole_at && o+m>hole_at) m=hole_at-o; if(getenv("FPV_GAP")&&getenv("FPV_F8H")){ int gn=0,gk=0,gm=0; sscanf(getenv("FPV_GAP"),"%d,%d,%d",&gn,&gk,&gm); uint32_t rec=o/65536u; if(gn>0&&rec>=(uint32_t)gn&&((rec-gn)%(uint32_t)(gn))<(uint32_t)gk){ if(((rec-gn)%(uint32_t)gn)==0){ if(gm) fpv_reset(&dec); else fpv_rec_gap(&dec); } continue; } } if(ph8&&getenv("FPV_F8H")) fpv_feed_f8rec(&dec,buf+skip+o,m); else if(ph8) fpv_feed_ph8(&dec,(const int8_t*)buf+skip+o,m); else fpv_feed(&dec,iq+(size_t)o*2*cfg.lanes,m); if(g_async==1){ fpv_chroma_poll(&dec); rq_drain(0); } } fpv_flush(&dec); if(g_async==1){ fpv_chroma_poll(&dec); rq_drain(1); } if(g_async==2){ while(dec.cq_rd!=dec.cq_wr) usleep(100); usleep(2000); g_stop=1; pthread_join(t1,0); pthread_join(t2,0); rq_drain(1); g_stop=0; } }
+        if(g_nzlog) printf("nz mean var by filter: 3.0 %.5f (%ld)  2.6 %.5f (%ld)  1.5 %.5f (%ld)\n",nz_n[0]?nz_sum[0]/nz_n[0]:0,nz_n[0],nz_n[1]?nz_sum[1]/nz_n[1]:0,nz_n[1],nz_n[2]?nz_sum[2]/nz_n[2]:0,nz_n[2]);
         if(pixfp) fclose(pixfp);
         if(sffp) fclose(sffp);
         if(getenv("FPV_SFUV")){ int m=fpv_sfield_flush(&sfl); FILE*f2=fopen(getenv("FPV_SFUV"),"wb"); static float z[FPV_CW];

@@ -161,6 +161,7 @@ void fpv_init(fpv_t *s, const fpv_cfg_t *cfg, fpv_row_cb cb, void *user)
     s->side = cfg->side == FPV_SIDE_AUTO ? FPV_SIDE_NEG : cfg->side;
     s->ac_r = 0; s->ac_i = 0; s->use_freq = 0; s->aref = 0; s->blank = 0; s->nf = s->is_pal ? 312 : 262;
     s->sync_c = 0; s->c_fd = 0.0f; s->c_fd_n = 0; s->c_amp = 0.0f; s->ph_mode = 0;
+    s->nz_var = 0.0f; s->pf_sel = 1;
     fpv_reset(s);
 }
 
@@ -171,6 +172,7 @@ static float g_scr[1024];
 #ifdef FPV_DEBUG
 float fpv_dbg[8];
 #endif
+fpv_tune_t fpv_tune = { 1, 1.4f, 0.25f, 32.0f, 1, 1, 0, 0.035f, 0.0f };
 
 /* profile fold of metric m over nl lines at period L; returns contrast, *xmin = dip start */
 static float fold_dip(const float *m, int have, double L, int nl, float *xmin, float *med_out)
@@ -451,6 +453,21 @@ static void do_line(fpv_t *s)
       for (int k = b0; k < b1; k++) { bl += s->d[k]; pa += s->a[k]; }
       bl /= (float)(b1 - b0); pa /= (float)(b1 - b0); }
     if (s->pa_n == 0) paref = pa;
+    if (s->cfg.post == 4 && s->ph_mode && s->cfg.ph_lin && sync_ok && state != FPV_ST_LOW) {
+        /* noise of the luma: variance of the flat porch after the colour burst (8.0 .. 10.0 us), mean over ~64 lines.
+         * It picks the post filter: 3.0 MHz clean, 2.6 MHz, 1.5 MHz noisy (with hysteresis). */
+        int b0 = ib + (int)(8.2f * US), b1 = ib + (int)(9.6f * US); float m1 = 0.0f, m2 = 0.0f;
+        for (int k = b0; k < b1; k++) { float x = s->nz_r[k]; m1 += x; m2 += x * x; }
+        float nn = (float)(b1 - b0); m1 /= nn; float var = m2 / nn - m1 * m1;
+        if (var < 0.0f) var = 0.0f;
+        if (var > 4.0f) var = 4.0f;                          /* one bad line (edge, click) must not move the mean much */
+        s->nz_var = s->nz_var > 0.0f ? s->nz_var + (1.0f / 64.0f) * (var - s->nz_var) : var;
+        float v = s->nz_var;
+        if (s->pf_sel == 1 && v > fpv_tune.nzhi) s->pf_sel = 2;
+        else if (s->pf_sel == 2 && v < fpv_tune.nzhi * 0.6f) s->pf_sel = 1;
+        else if (s->pf_sel == 1 && v < fpv_tune.nzlo) s->pf_sel = 0;
+        else if (s->pf_sel == 0 && v > fpv_tune.nzlo * 1.6f) s->pf_sel = 1;
+    }
     /* active part: mean power, part of the line with no carrier, peak */
     float ra = 0.0f, gone = 0.0f, mx = 0.0f;
     { int c0 = ib + (int)(0.12 * s->L), c1 = ib + (int)(0.95 * s->L), cnt = 0;
@@ -607,6 +624,7 @@ static void lb_compact(fpv_t *s, int keep_from)
     if (keep_from > s->lb_have) keep_from = s->lb_have;
     int n = s->lb_have - keep_from;
     for (int i = 0; i < n; i++) { s->d[i] = s->d[i + keep_from]; s->a[i] = s->a[i + keep_from]; s->st[i] = s->st[i + keep_from]; }
+    if (s->cfg.post == 4) for (int i = 0; i < n; i++) s->nz_r[i] = s->nz_r[i + keep_from];
     s->lb_have = n; s->lb_base += (uint64_t)keep_from;
 }
 
@@ -650,7 +668,7 @@ static void track(fpv_t *s, int flush)
 #define PH_MHZ     0.06f             /* 15.36 MHz / 256 */
 #define PH_GATE1   1.6f              /* MHz: carrier further than this = video */
 
-static void lb_append(fpv_t *s, const float *yr, const float *yi, int n, int state, const float *ph)
+static void lb_append(fpv_t *s, const float *yr, const float *yi, int n, int state, const float *ph, const float *raw)
 {
     if (s->lb_have + n > FPV_LBUF) {
         int keep = s->locked ? (int)(s->pos - (double)s->lb_base) - (SYNC_R + 8) : s->lb_have - (int)((ACQ_LINES + 2) * s->L);
@@ -658,6 +676,7 @@ static void lb_append(fpv_t *s, const float *yr, const float *yi, int n, int sta
         lb_compact(s, keep);
     }
     float *d = s->d + s->lb_have, *a = s->a + s->lb_have;
+    if (raw) { float *r = s->nz_r + s->lb_have; for (int k = 0; k < n; k++) r[k] = raw[k]; }
     float off = s->side == FPV_SIDE_NEG ? -HALF_MHZ : (s->side == FPV_SIDE_POS ? HALF_MHZ : 0.0f);
     if (!ph) for (int k = 0; k < n; k++) {
         d[k] = fpv_atan2(yi[k], yr[k]) * K_MHZ + off;
@@ -1221,6 +1240,9 @@ static void fe_post(fpv_t *s, int state, int ph)
     const fpv_cfg_t *cfg = &s->cfg;
     const float *pf; int M;
     if (state == FPV_ST_LOW) { pf = PF05; M = 16; }
+    else if (cfg->post == 4) {
+        if (s->pf_sel == 2) { pf = PF15; M = 8; } else if (s->pf_sel == 0) { pf = PF30; M = 4; } else { pf = PF26; M = 4; }
+    }
     else if (cfg->post == 2 || (state == FPV_ST_HIGH && cfg->post == 3)) { pf = PF15; M = 8; }
     else if (cfg->post == 1 || cfg->post == 3) { pf = PF26; M = 4; }
     else { pf = PF30; M = 4; }
@@ -1240,7 +1262,7 @@ static void fe_post(fpv_t *s, int state, int ph)
         }
         }
         P1(2);
-        lb_append(s, yr, yi, nout, state, ph ? s->pw + FPV_MMAX : 0);
+        lb_append(s, yr, yi, nout, state, ph ? s->pw + FPV_MMAX : 0, (ph && cfg->ph_lin && cfg->post == 4) ? xr : 0);
         P1(3);
         int keep = 2 * FPV_MMAX;
         for (int i = 0; i < keep; i++) { s->pr[i] = s->pr[nout + i]; s->pi[i] = s->pi[nout + i]; }
@@ -1763,6 +1785,18 @@ static void sfield_put(fpv_sfield_t *sf, int fr, const fpv_row_t *row)
     f->have[fr] = 1; f->q[fr] = row->q; f->seq[fr] = sf->fields; sf->rows_field++;
     if (row->has_c == 2) {
         float *fu = f->fu + fr * FPV_CW, *fv = f->fv + fr * FPV_CW, *fx = f->fx + fr * FPV_CW;
+        const float a0 = fpv_tune.ctc;
+        if (a0 < 1.0f && f->nc[fr] && sf->fields - f->seqc[fr] <= 2u) {
+            /* Chroma average over fields (v0.3): in noise the colour of one field is mostly junk; the eye does not see
+             * a short colour lag as it sees a luma lag.  Where the colour changed more than the noise (motion) the new
+             * field gets all the weight.  fx follows the junk power that is left after the average. */
+            for (int i = 0; i < FPV_CW; i++) {
+                float du = row->cr[i] - fu[i], dv = row->ci[i] - fv[i], d2 = du * du + dv * dv, nx = row->cx[i];
+                float a = d2 / (fpv_tune.cmot * nx + 1e-9f);
+                a = a < a0 ? a0 : (a > 1.0f ? 1.0f : a);
+                fu[i] += a * du; fv[i] += a * dv; fx[i] = nx * (a / (2.0f - a));
+            }
+        } else
         for (int i = 0; i < FPV_CW; i++) { fu[i] = row->cr[i]; fv[i] = row->ci[i]; fx[i] = row->cx[i]; }
         f->nc[fr] = 1; f->seqc[fr] = sf->fields;
     }
@@ -1871,12 +1905,28 @@ static void color_planes_rng(const fpv_field_t *f, float beta, int r_lo, int r_h
         if (k < 2) continue;
         float ik = 1.0f / (float)k, jk = ik / ((float)k * 1.5f);      /* junk power left after the average */
         float *pu = g_pu + r * FPV_CW, *pv = g_pv + r * FPV_CW;
+        int wide = 0;
+        if (fpv_tune.cwide) {
+            /* noisy row (junk above a quarter of the colour power): smooth wider along the line */
+            float sm = 0.0f, sx = 0.0f;
+            for (int i = 0; i < FPV_CW; i++) { sm += u[i] * u[i] + v[i] * v[i]; sx += x[i]; }
+            wide = sx * jk > 0.25f * sm * ik * ik;
+        }
         for (int i = 0; i < FPV_CW; i++) {
             int a = i > 0 ? i - 1 : i, b = i < FPV_CW - 1 ? i + 1 : i;
-            float uu = (0.25f * (u[a] + u[b]) + 0.5f * u[i]) * ik, vv = (0.25f * (v[a] + v[b]) + 0.5f * v[i]) * ik;
-            float xx = (0.25f * (x[a] + x[b]) + 0.5f * x[i]) * jk;
-            float m = f_sqrt(uu * uu + vv * vv), g = (m - beta * f_sqrt(xx)) / (m + 1e-6f);
-            g = g < 0.0f ? 0.0f : g;
+            float uu, vv, xx;
+            if (wide) {
+                int a2 = i > 1 ? i - 2 : a, b2 = i < FPV_CW - 2 ? i + 2 : b;
+                uu = (u[a2] + 2.0f * u[a] + 3.0f * u[i] + 2.0f * u[b] + u[b2]) * (1.0f / 9.0f) * ik;
+                vv = (v[a2] + 2.0f * v[a] + 3.0f * v[i] + 2.0f * v[b] + v[b2]) * (1.0f / 9.0f) * ik;
+                xx = (x[a2] + 2.0f * x[a] + 3.0f * x[i] + 2.0f * x[b] + x[b2]) * (1.0f / 9.0f) * jk * 0.6f;   /* 0.6: junk left after the wider mean */
+            } else {
+                uu = (0.25f * (u[a] + u[b]) + 0.5f * u[i]) * ik; vv = (0.25f * (v[a] + v[b]) + 0.5f * v[i]) * ik;
+                xx = (0.25f * (x[a] + x[b]) + 0.5f * x[i]) * jk;
+            }
+            float m2 = uu * uu + vv * vv, g;
+            if (fpv_tune.cgate) g = m2 / (m2 + beta * beta * xx + 1e-12f);        /* soft (Wiener) gate: v0.3 */
+            else { float m = f_sqrt(m2); g = (m - beta * f_sqrt(xx)) / (m + 1e-6f); g = g < 0.0f ? 0.0f : g; }
             pu[i] = uu * g; pv[i] = vv * g;
         }
     }
@@ -1886,6 +1936,33 @@ void fpv_field_blit(const fpv_field_t *f, uint32_t *argb, int w, int h, int stri
                     float lo, float hi, int box43)
 {
     fpv_field_blit_color(f, argb, w, h, stride_px, lo, hi, box43, 0.0f);
+}
+
+/* Chroma weight by brightness (v0.3, the halo).  With the video near the edge of the radio filter (--centre) the colour
+ * of dark and middle pixels comes from one side band only; in bright pixels the other side band comes back inside the
+ * filter and the colour is up to 2 times too strong (model: an/dgain.py, "sharp FIR").  The burst (blank level) sets
+ * the gain, so the dark part is right.  w[v] = 1 / gain, with the old highlight cut made softer.
+ * v = 0 .. 255 after lo/hi; the blank level is at about v = 18, white at 255. */
+static float g_yw[256]; static int g_yw_mode = -1;
+static void yw_table(void)
+{
+    if (g_yw_mode == fpv_tune.ygain) return;
+    g_yw_mode = fpv_tune.ygain;
+    static const float LV[6] = { 0.0f, 0.6f, 0.7f, 0.8f, 0.9f, 1.0f }, GN[6] = { 1.0f, 1.0f, 1.13f, 1.46f, 1.82f, 1.98f };
+    for (int v = 0; v < 256; v++) {
+        float w;
+        if (fpv_tune.ygain) {
+            float L = ((float)v - 18.0f) * (1.0f / 237.0f), g = 1.0f;
+            if (L > 0.6f) { int k = 1; while (k < 5 && L > LV[k + 1]) k++; float t = (L - LV[k]) / (LV[k + 1] - LV[k]); t = t > 1.0f ? 1.0f : t; g = GN[k] + (GN[k + 1] - GN[k]) * t; }
+            float hl = (244.0f - (float)v) * (1.0f / 40.0f);                 /* near white the hue is not right: fade out */
+            hl = hl > 1.0f ? 1.0f : (hl < 0.0f ? 0.0f : hl);
+            w = hl / g;
+        } else {
+            float hl = (234.6f - (float)v) * (1.0f / 30.6f);                 /* v0.2: no colour in the highlights */
+            w = hl < 0.0f ? 0.0f : (hl > 1.0f ? 1.0f : hl);
+        }
+        g_yw[v] = w;
+    }
 }
 
 /* canvas row y -> the two field rows it is made from (a = first, the second is a + 1) */
@@ -1926,7 +2003,8 @@ void fpv_field_blit_color_rows(const fpv_field_t *f, uint32_t *argb, int w, int 
     if (y1 > h) y1 = h;
     if (y0 >= y1) return;
     int color = sat > 0.0f;
-    if (color) color_planes_rng(f, 1.6f, blit_row_a(f, h, y0), blit_row_a(f, h, y1 - 1) + 1);
+    yw_table();
+    if (color) color_planes_rng(f, fpv_tune.cbeta, blit_row_a(f, h, y0), blit_row_a(f, h, y1 - 1) + 1);
 
     int v0, rows; field_vis(f, &v0, &rows);
     int ow = w, ox = 0;
@@ -1988,8 +2066,7 @@ void fpv_field_blit_color_rows(const fpv_field_t *f, uint32_t *argb, int w, int 
                 for (int x = 0; x < FPV_W; x++) {
                     float v = (pa[x] + (pb[x] - pa[x]) * fy - lo) * k;
                     v = v < 0.0f ? 0.0f : (v > 255.0f ? 255.0f : v);
-                    float hl = (234.6f - v) * (1.0f / 30.6f);               /* no colour in the highlights */
-                    hl = hl < 0.0f ? 0.0f : (hl > 1.0f ? 1.0f : hl);
+                    float hl = g_yw[(int)v];                                 /* colour weight by brightness */
                     float uu = qu[x] * hl, vv = qv[x] * hl;
                     float R = v + 1.140f * vv, G = v - 0.395f * uu - 0.581f * vv, B = v + 2.032f * uu;
                     R = R < 0.0f ? 0.0f : (R > 255.0f ? 255.0f : R); G = G < 0.0f ? 0.0f : (G > 255.0f ? 255.0f : G); B = B < 0.0f ? 0.0f : (B > 255.0f ? 255.0f : B);
@@ -2000,8 +2077,7 @@ void fpv_field_blit_color_rows(const fpv_field_t *f, uint32_t *argb, int w, int 
             for (int x = 0; x < ow; x++) {
                 float v = line[sx[x]] + (line[sx[x] + 1] - line[sx[x]]) * sf[x];
                 v = v < 0.0f ? 0.0f : (v > 255.0f ? 255.0f : v);
-                float hl = (234.6f - v) * (1.0f / 30.6f);               /* no colour in the highlights */
-                hl = hl < 0.0f ? 0.0f : (hl > 1.0f ? 1.0f : hl);
+                float hl = g_yw[(int)v];                                 /* colour weight by brightness */
                 float uu = (cu[cxi[x]] + (cu[cxi[x] + 1] - cu[cxi[x]]) * cxf[x]) * hl;
                 float vv = (cv[cxi[x]] + (cv[cxi[x] + 1] - cv[cxi[x]]) * cxf[x]) * hl;
                 float R = v + 1.140f * vv, G = v - 0.395f * uu - 0.581f * vv, B = v + 2.032f * uu;

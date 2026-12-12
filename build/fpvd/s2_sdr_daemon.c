@@ -1698,7 +1698,7 @@ static int stream_burst(int fd, u32 ant_mask, int log)
     g_fb_state = g_st_fields ? "STREAM" : "NOSIG";
     g_fb_decode_us = (u32)t_dec; g_fb_caps++;
     if (log) {
-        char m[256], *p = m;
+        char m[400], *p = m;
         p = buf_str(p, "stream #"); p = buf_u64(p, g_fb_caps);
         p = buf_str(p, " kBps="); p = buf_u64(p, g_st_kbps);
         p = buf_str(p, " fields="); p = buf_u64(p, g_st_fields);
@@ -1724,6 +1724,10 @@ static int stream_burst(int fd, u32 ant_mask, int log)
         p = buf_str(p, " gap_ms="); p = buf_u64(p, g_gap_cmd_us / 1000u); p = buf_str(p, "/"); p = buf_u64(p, g_gap_us / 1000u); g_prev_end = now_us();
         if (g_agc != -1000) { p = buf_str(p, " pk="); p = buf_u64(p, g_agc_pk); p = buf_str(p, " gain="); if (g_agc < 0) { p = buf_str(p, "-"); p = buf_u64(p, (u64)(-g_agc)); } else p = buf_u64(p, (u64)g_agc); }
         p = buf_str(p, " fps_x10="); p = buf_u64(p, g_snap_fps_x10);
+        if (g_fp.cfg.post == 4) {     /* v0.3: luma filter that follows the noise (0 = 3.0, 1 = 2.6, 2 = 1.5 MHz), porch noise x 10000 */
+            p = buf_str(p, " pf="); p = buf_u64(p, (u64)g_fp.pf_sel);
+            p = buf_str(p, " nz="); p = buf_u64(p, (u64)(g_fp.nz_var * 10000.0f));
+        }
         p = buf_str(p, "\n");
         out_str(m);
     }
@@ -1978,6 +1982,7 @@ int c_main(int argc, char **argv)
     const char *ppm_out = NULL;
     u32 fb_persist = 0u, fb_sat = 100u, fb_color = 0u, live_freq = 0u;
     int fb_std = 0;
+    int fb_post = 4;     /* v0.3: the luma filter follows the noise (phase stream + --ph-lin only; else 3 as before) */
 
     for (int i = 1; i < argc; i++) {
         if (streq(argv[i], "--scan-once")) {
@@ -2040,6 +2045,17 @@ int c_main(int argc, char **argv)
         } else if (streq(argv[i], "--stream-mib") && i + 1 < argc) {
             u32 mib = (u32)parse_dec(argv[++i]);
             g_stream_bytes = (mib < 1u ? 1u : (mib > 2048u ? 2048u : mib)) << 20;
+        } else if (streq(argv[i], "--pic-v02")) {
+            /* v0.3 picture off: hard colour gate, no chroma average, highlight cut, fixed luma filter */
+            fpv_tune.cgate = 0; fpv_tune.cbeta = 1.6f; fpv_tune.ctc = 1.0f; fpv_tune.cwide = 0; fpv_tune.ygain = 0; fb_post = 3;
+        } else if (streq(argv[i], "--post") && i + 1 < argc) {
+            fb_post = (int)parse_dec(argv[++i]);
+        } else if (streq(argv[i], "--no-cavg")) {
+            fpv_tune.ctc = 1.0f;
+        } else if (streq(argv[i], "--no-ygain")) {
+            fpv_tune.ygain = 0;
+        } else if (streq(argv[i], "--cbeta") && i + 1 < argc) {
+            fpv_tune.cbeta = (float)parse_dec(argv[++i]) / 100.0f;
         } else if (streq(argv[i], "--draw-rows")) {
             g_draw_rows = 1;
         } else if (streq(argv[i], "--skip-rows") && i + 1 < argc) {
@@ -2061,7 +2077,9 @@ int c_main(int argc, char **argv)
                     "       fable: [--live <MHz>] start the daemon already in analog on <MHz>\n"
                     "       fable: [--stream] continuous phase stream (needs the hookx radio hook) [--stream-mib N] [--ph-lin]\n"
                     "              [--color] PAL colour  [--sat N] saturation % (100)  [--persist N] row averaging % (0 = least delay)\n"
-                    "              [--std auto|pal|ntsc]  [--box43]  [--verbose]  [--file-canvas] old canvas file write\n");
+                    "              [--std auto|pal|ntsc]  [--box43]  [--verbose]  [--file-canvas] old canvas file write\n"
+                    "       v0.3 picture: [--pic-v02] all off  [--post 0..4] luma filter (4 = follows the noise)  [--no-cavg]\n"
+                    "              [--no-ygain]  [--cbeta N] colour gate x100 (140)\n");
             return 0;
         }
     }
@@ -2073,6 +2091,7 @@ int c_main(int argc, char **argv)
     g_fp_cfg.ph_lin = g_fb_phlin;
     g_fp_cfg.ph_hold = g_fb_phhold;
     g_fp_cfg.ph_wide = g_bw5 || g_ctr;
+    g_fp_cfg.post = (fb_post == 4 && !(g_use_stream && g_fb_phlin)) ? 3 : fb_post;
     g_fp_persist = (float)(fb_persist > 100u ? 100u : fb_persist) / 100.0f;
     g_fp_sat = (float)(fb_sat > 300u ? 300u : fb_sat) / 100.0f;
     if (g_use_stream && fb_color && g_fb_phlin && !g_no_split) {
