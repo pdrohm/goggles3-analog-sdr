@@ -577,3 +577,17 @@ Pedro: "bem melhor, mas a cor tá muito saturada... FORTE fraco FORTE fraco, osc
 - Pausa entre rajadas 11–14 ms: sem mudança (exige mudar o gancho do rádio).
 - Teste antigo `test_sdr_view` falhava desde a troca 2x -> 3x: corrigido, mais teste de cópia por linhas. `fstream/test.sh` igual.
 - Versão: `versoes/2026-12-11e_v0.2_linha_a_linha/`.
+- Atraso total (VTX -> olho), por partes. Os 7 ms da v0.2 são só "dados do rádio no processador -> tela pronta":
+
+  | Parte | Atraso | Medido? |
+  |---|---|---|
+  | Ar (VTX -> antena do óculos) | ~0 ms | — |
+  | Rádio do óculos guarda e envia pelo USB | ~1–6 ms (estimado: registros de ~1 ms + atraso do anel) | não |
+  | Decodificar e desenhar (`lat_ms`) | ~5 ms | sim |
+  | Cópia para a tela (`sdr-view.stats` age_us) | ~2 ms | sim |
+  | Painel mostrar a imagem | ~5–16 ms (estimado) | não |
+  | **Total do óculos** | **~15–30 ms (estimado)** | não |
+
+  A câmera do drone soma o atraso dela (igual em qualquer receptor). Na v0.1 o mesmo total era ~25 ms maior.
+  Medida real pendente: cronômetro de celular na frente da câmera + outro celular em câmera lenta (240 fps) filmando
+  o cronômetro e a tela do óculos juntos; a diferença = atraso total (câmera + VTX + óculos).
