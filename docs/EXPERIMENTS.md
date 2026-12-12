@@ -189,3 +189,12 @@ Common device prelude (all device experiments): goggles on + USB → `duml_adb_e
   `nz≈36661` (noise only → PF15 chosen, as designed). Note: the `adb shell` command that ran the UI restart +
   bring-up did not return within 180 s (it kept a background child attached); the bring-up itself succeeded.
   **Pending: owner's visual comparison v0.2 ↔ v0.3 with the drone on.**
+
+## 2026-12-12 — Astra R1–R4, offline follow-up to 4c883ee
+
+[Results and reproduction](astra/OFFLINE_RESULTS.md). No device access. Only R1 changes receiver source. Existing packaged binaries remain unchanged.
+
+- **E-48** Long-running colour. The old decoder failed the translated-ring test. The corrected source passes sanitizer and optimized builds through simulated two-hour offsets. Both clean A/B RGB replays match the previous decoder byte for byte.
+- **E-49** First draw of PAL rows. Five traces reproduce replacement of good lines before first use. Clock-based boundaries plus expiry removed all replacements in this model, with 29 expired writes across five takes. Two sync conflicts on B remain.
+- **E-50** Clock validation. Tested a known gap across counter wrap and 511 independent artificial splits per centred take. With a 15 ms added gap the last field-row index disagreed with explicit gap marking on 43/511 A and 45/511 B.
+- **E-51** Radio simulation. Twelve complete bw4 traces, one incomplete prefix excluded from aggregates. Conditioning on measured long intervals reduced mean absolute payload-share error from 4.783 to 0.696 percentage points. Two timing gates failed. No radio changes.

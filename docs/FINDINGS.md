@@ -263,3 +263,10 @@ tested. **F-49** Restarting the modded UI many times < 30 s apart trips the load
 | "Hook proven only on 32055 = '1400'" vs shramko "1600" | PLANO-ANALOGICO | Naming conflict only; see F-08. |
 | README image `docs/sem_sinal.png` | `README.md` line 8 | File was missing; added in this handoff (copy of `versoes/2026-12-11d_partida_automatica/sem_sinal.png`). |
 | `resultados/casa2/cor_C_20_capturas.png`, `resultados/casa2/c2/c_canvas43.ppm` | `build/fstream/test.sh` regenerates them | The committed copies are v0.2-era outputs; running `test.sh` with v0.3 defaults rewrites them (working-folder copies are newer). |
+
+## F. Astra offline follow-up (2026-12-12)
+
+- **F-50 (E-48).** Absolute chroma interpolation indices exceeded signed 32-bit range near 1118.48 s without full reset. The source now subtracts whole ring turns after absolute validity checks. Deployed binaries were not updated.
+- **F-51 (E-49).** F-38 counts accepted rows relative to received bytes. It cannot establish picture freshness. Between detected syncs an ideal replay of the current cursor replaced 8,042 and 8,860 good writes before first use on A/B.
+- **F-52 (E-50).** F-25 is a model. The command bridge overcounts a synthetic initial skip and an in-record pause. The bw5 producer and payload counters use different units. No optical latency was measured.
+- **F-53 (E-51).** F-24's simulator clips large skips. Keeping elapsed time and modelling recorded stalls fits these clips substantially better, without proving the cause or forecasting stalls. See [offline results](astra/OFFLINE_RESULTS.md).

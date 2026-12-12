@@ -103,3 +103,11 @@ Confidence: **High** = strong indirect evidence, one test away; **Medium** = som
 - Against: Visor's method is not public; TOZ found no stock raw path.
 - Confidence: **Medium**. Not testable without Visor; relevant only for "is better possible" reasoning (owner
   reports Visor's picture as superior to v0.1 in noise; no side-by-side measurement exists).
+
+## H-15 Clock-based field changes can reduce visible delay
+
+E-49 supports earlier first use in a PAL scheduling model. Two phase conflicts, unknown worker load and already-visible stale pixels prevent an on-screen claim. Test moving edges, false sync and long gaps with generation tags before changing live scheduling.
+
+## H-16 Early admission can safely gain at least five points of delivery
+
+E-51 gives 2.79–5.98 points with a conservative part reserve. The target fails on some traces. The producer can still lap during long stalls. Independent service timing and ownership evidence are required. H-2 and H-9 remain unresolved.
