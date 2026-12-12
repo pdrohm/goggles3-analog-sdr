@@ -348,6 +348,11 @@ int fpv_row_color(const fpv_t *s, fpv_row_t *rowp)
     if (!(qb < (double)cnt - 1.0)) return -1;
     row.c_pend = 0;
     if (!(qa >= 0.0 && cnt >= 4u && qa > (double)cnt - (double)FPV_CRING + 1.0)) return 0;
+    /* Keep absolute qa for overwrite checks. Remove whole ring turns before the
+     * int casts below (1.92 MSPS reaches INT_MAX after about 18 min 38 s).
+     * qa is nonnegative and precedes every sampled point, even across wrap. */
+    uint64_t origin = (uint64_t)qa & ~((uint64_t)FPV_CRING - 1u);
+    t0 -= (double)origin * 8.0;
     {
         {
             const float *cr = s->c_r, *ci = s->c_i, *cx = s->c_x;

@@ -4,6 +4,11 @@
 set -eo pipefail
 cd "$(dirname "$0")"; PY=../../tools/.venv/bin/python; FD=../../tools/fable_decoder
 T=${CLAUDE_JOB_DIR:-/tmp}/tmp/robust; mkdir -p $T; fail=0
+echo "== long chroma clock (sanitizers and fast math)"
+cc -O1 -g -fsanitize=address,undefined,float-cast-overflow -fno-sanitize-recover=all -o "$T/clock_check" fpv.c test_chroma_clock.c
+"$T/clock_check"
+cc -O3 -ffast-math -fno-math-errno -o "$T/clock_fast" fpv.c test_chroma_clock.c
+"$T/clock_fast"
 cc -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -o $T/fpv_asan fpv.c fpv_host.c
 $PY $FD/robust_gen.py $T
 echo "== hostile inputs (address + undefined sanitizers, chunk sizes 0/1/777)"
