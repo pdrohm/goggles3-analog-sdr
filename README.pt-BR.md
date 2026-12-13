@@ -25,7 +25,7 @@ Sem receptor externo, sem módulo, sem antena extra: o óculos recebe o seu dron
 - **Atraso baixo:** a imagem vai para a tela linha a linha, ~7 ms dentro do óculos (dos dados do rádio até a
   tela pronta).
 - **Linha "Analog" nativa** no menu lateral da DJI: vídeo analógico, banda, canal, buscar canais, fechar vídeo.
-- **Busca automática** nas bandas A, B, E, F, R e L, com busca fina de 1 MHz para achar o canal exato.
+- **Busca automática** nas bandas A, B, E, F, R e H (a banda L pode ser escolhida à mão), com busca fina de 1 MHz para achar o canal exato.
 - **Partida automática:** ligue o óculos e em cerca de um minuto o analógico está pronto, sem computador.
 - **Vigia do rádio:** se o rádio para de responder, ele é ligado de novo (~1 minuto).
 - Controle de ganho rápido (sinal forte de perto) e tela **"SEM SINAL"** com chuvisco.

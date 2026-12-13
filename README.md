@@ -24,7 +24,7 @@ No external receiver, no module, no extra antenna: the goggles receive your anal
   The radio delivers ~33 fields/s, and all of them are drawn.
 - **Low latency:** the picture is drawn row by row, ~7 ms inside the goggles from radio data to a ready screen.
 - **Native "Analog" entry** in the DJI side menu: analog video, band, channel, scan, close video.
-- **Automatic scan** of bands A, B, E, F, R and L, with a 1 MHz fine search to find the exact channel.
+- **Automatic scan** of bands A, B, E, F, R and H (band L can be picked by hand), with a 1 MHz fine search to find the exact channel.
 - **Autostart:** power the goggles on and analog is ready in about a minute, no computer.
 - **Radio watchdog:** if the radio stops answering, it is started again (~1 minute).
 - Fast gain control (strong signal up close) and a **"SEM SINAL"** (no signal) snow screen.

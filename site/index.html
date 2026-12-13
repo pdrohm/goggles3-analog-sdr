@@ -345,7 +345,7 @@ section { scroll-margin-top: 72px; }
         <article class="feat flip">
           <div class="table-wrap">
             <table class="bands">
-              <caption data-i18n="f2.cap">The 48 channels it scans, in MHz. Highlighted: F4, the channel in the capture above.</caption>
+              <caption data-i18n="f2.cap">The 48 channels the scan checks, in MHz. Highlighted: F4, the channel in the capture above. In the menu you can also pick band L (Lowband) by hand.</caption>
               <thead><tr><th scope="col"><span class="sr" data-i18n="f2.band">Band</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead>
               <tbody>
                 <tr><th scope="row"><b>A</b>Boscam A</th><td>5865</td><td>5845</td><td>5825</td><td>5805</td><td>5785</td><td>5765</td><td>5745</td><td>5725</td></tr>
@@ -353,13 +353,13 @@ section { scroll-margin-top: 72px; }
                 <tr><th scope="row"><b>E</b>Boscam E</th><td>5705</td><td>5685</td><td>5665</td><td>5645</td><td>5885</td><td>5905</td><td>5925</td><td>5945</td></tr>
                 <tr><th scope="row"><b>F</b>Fatshark</th><td>5740</td><td>5760</td><td>5780</td><td class="lock"><span>5800</span></td><td>5820</td><td>5840</td><td>5860</td><td>5880</td></tr>
                 <tr><th scope="row"><b>R</b>Raceband</th><td>5658</td><td>5695</td><td>5732</td><td>5769</td><td>5806</td><td>5843</td><td>5880</td><td>5917</td></tr>
-                <tr><th scope="row"><b>L</b>Lowband</th><td>5362</td><td>5399</td><td>5436</td><td>5473</td><td>5510</td><td>5547</td><td>5584</td><td>5621</td></tr>
+                <tr><th scope="row"><b>H</b></th><td>5653</td><td>5703</td><td>5753</td><td>5803</td><td>5853</td><td>5903</td><td>5953</td><td>6003</td></tr>
               </tbody>
             </table>
           </div>
           <div class="feat-text">
             <h2 class="h2" data-i18n="f2.h">Finds your quad on its own</h2>
-            <p data-i18n="f2.p">Scan checks bands A, B, E, F, R and L, then runs a 1&nbsp;MHz fine search to land on the exact channel.</p>
+            <p data-i18n="f2.p">Scan checks bands A, B, E, F, R and H, then runs a 1&nbsp;MHz fine search to land on the exact channel.</p>
           </div>
         </article>
 
@@ -523,8 +523,8 @@ section { scroll-margin-top: 72px; }
     "f1.p": "Uma linha nova, <b>Analog</b>, no fim do menu lateral. Escolha banda e canal, busque canais ou feche o vídeo, tudo com os botões do próprio óculos. A escolha fica salva para a próxima vez.",
     "f1.alt": "A página Analog no menu do DJI Goggles 3: Vídeo analógico, Banda F Fatshark, Canal 4 5800 MHz, Buscar canais, Fechar vídeo analógico.",
     "f2.h": "Acha o seu drone sozinho",
-    "f2.p": "A busca passa pelas bandas A, B, E, F, R e L e depois faz uma busca fina de 1&nbsp;MHz para cair no canal exato.",
-    "f2.cap": "Os 48 canais da busca, em MHz. Em destaque: F4, o canal da captura lá em cima.",
+    "f2.p": "A busca passa pelas bandas A, B, E, F, R e H e depois faz uma busca fina de 1&nbsp;MHz para cair no canal exato.",
+    "f2.cap": "Os 48 canais que a busca confere, em MHz. Em destaque: F4, o canal da captura lá em cima. No menu você também pode escolher a banda L (Lowband) à mão.",
     "f2.band": "Banda",
     "f3.h": "Analógico ou digital. Você escolhe.",
     "f3.p": "Escolha <b>Vídeo analógico</b> no menu e o analógico liga em uns 15 segundos, sem computador. Voltar ao digital reinicia o óculos. Ao ligar, o óculos lembra o último modo.",
@@ -624,7 +624,7 @@ section { scroll-margin-top: 72px; }
     ["E", [5705, 5685, 5665, 5645, 5885, 5905, 5925, 5945]],
     ["F", [5740, 5760, 5780, 5800, 5820, 5840, 5860, 5880]],
     ["R", [5658, 5695, 5732, 5769, 5806, 5843, 5880, 5917]],
-    ["L", [5362, 5399, 5436, 5473, 5510, 5547, 5584, 5621]]
+    ["H", [5653, 5703, 5753, 5803, 5853, 5903, 5953, 6003]]
   ];
   var screen = document.getElementById("screen");
   var canvas = document.getElementById("snow");
