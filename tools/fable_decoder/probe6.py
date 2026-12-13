@@ -1,6 +1,6 @@
 import numpy as np
 from paldec import *
-R='~/Documents/Pedro/drone/resultados/passo7_iq/r4m/'
+R='~/Documents/Pedro/goggles3-analog-sdr/results/step7_iq/r4m/'
 lanes=load(R+'p0c_1.iq'); p=0
 for z in lanes:
     z=z-z.mean(); p=p+z[1:]*np.conj(z[:-1])

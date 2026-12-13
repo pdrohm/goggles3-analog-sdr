@@ -1,27 +1,61 @@
 # Changelog
 
+## v0.4 beta (2026-12-12): analog / digital switch from the menu
+
+No zip and no tag yet. Files in `versions/2026-12-12_v0.4_mode_switch/` and `build/`. Uses the v0.3 receiver.
+
+- Menu Analog > "Vídeo analógico" (analog video): if the radio is in digital mode, analog comes on right away
+  (~15 s, RAM only, no computer). While it starts, the screen shows "Ligando o analógico... aguarde uns 20 s"
+  (turning analog on, wait about 20 s).
+- Menu Analog > "Voltar ao digital (reinicia)" (back to digital, restarts) > "Sim" (yes): saves the digital mode
+  and restarts the goggles.
+- Boot remembers the last mode (`odji/modo`; no file = analog, as before). `odji/autostart-off` still turns
+  everything off.
+- The menu only writes `odji/modo.req`; the new `autostart/modo.sh` (root, started by `persist.sh`) does the work.
+- Receiver: the screen header is written also with no picture. Before, a receiver started with no drone on left
+  the screen empty instead of showing snow.
+- Test on the Mac: `sh build/autostart/test_modo.sh` (21 checks, with fake goggles commands).
+- Not tested on the goggles yet: the screen with mods during a digital flight, the restart command and the
+  confirmation page.
+
+## v0.3 beta (2026-12-12): color with a weak signal
+
+No zip and no tag yet. Only the decoder changed; the radio hook is the same as v0.2.
+
+- Color that holds with a weak signal: soft color gate, color averaged over fields (follows motion) and wide
+  smoothing on noisy rows.
+- The brightness filter follows the noise: normal with a good signal, stronger with a bad one.
+- Color gain set by brightness, with less halo near bright light.
+- Saturation 100 (v0.2: 130).
+- `persist.sh`: starts nothing in charger mode (goggles off on the USB cable) and arms the autostart again many
+  times.
+- `start_rx.sh` / `versao.sh`: switch between the v0.2 and v0.3 receivers on the goggles.
+- Fix: the color index overflowed after ~18.6 min of video (regression test included).
+- Bench (recording + white noise): at 13 dB CNR, the color kept goes from 6 % (v0.2) to 78 %; at 5 dB, bad pixels
+  go from 13.3 % to 5.0 %. Live test with the drone still to do.
+
 ## v0.2.0 (2026-12-11)
 
-Mais liso e menos atraso (medido no óculos, drone ligado).
+Smoother and less latency (measured on the goggles, drone on).
 
-- Desenho linha a linha (`--draw-rows`, padrão): atraso dentro do óculos ~30 ms -> ~7 ms.
-- Nenhum quadro pulado (antes 1–8 a cada 0,6 s): fila de linhas 512, `--skip-rows 300`.
-- Tela em RAM (`/dev/odji/sdr-canvas.bin`), sem escrita no flash.
-- `mod_sdr_view`: copia só as linhas novas e não lê a memória da tela de volta (12 ms -> 0,9 ms por cópia).
-- Novo `watchdog.sh`: se o rádio para de responder, `bringup_on.sh` roda de novo (vídeo de volta em ~1 min).
-- Medidas novas: `lat_ms` no log do receptor, `odji/sdr-view.stats`.
-- Teste `test_sdr_view` corrigido (3x tela cheia) + teste de cópia por linhas.
-- Correção: o rádio entrega ~33 campos/s (a v0.1 dizia ~45).
+- Row-by-row drawing (`--draw-rows`, default): latency inside the goggles ~30 ms -> ~7 ms.
+- No skipped frames (before: 1–8 every 0.6 s): row queue 512, `--skip-rows 300`.
+- Screen buffer in RAM (`/dev/odji/sdr-canvas.bin`), no flash writes.
+- `mod_sdr_view`: copies only the new rows and never reads the screen memory back (12 ms -> 0.9 ms per copy).
+- New `watchdog.sh`: if the radio stops answering, `bringup_on.sh` runs again (video back in ~1 min).
+- New measurements: `lat_ms` in the receiver log, `odji/sdr-view.stats`.
+- Test `test_sdr_view` fixed (3x full screen) + a row-copy test.
+- Correction: the radio delivers ~33 fields/s (v0.1 said ~45).
 
 ## v0.1.0 (2026-12-11)
 
-Primeira versão pública.
+First public version.
 
-- Vídeo analógico com cor no Goggles 3 pelo rádio interno (Sparrow2).
-- Menu nativo "Analog" (último item do menu lateral) com banda, canal, busca e fechar vídeo.
-- Busca automática com busca fina de 1 MHz (acerta F4 5800 em vez de A4/B4).
-- Partida automática a cada boot (`/cache/upgrade_test`), rádio ligado no próprio óculos.
-- O vídeo volta quando o menu da DJI fecha (inclusive com VOLTAR).
-- Decodificador recomeça sozinho após ~1 s sem imagem (antes travava com o drone perto).
-- Ganho mais rápido (rajadas de 0,4 s, passos -9/-6/-3).
-- Tela "SEM SINAL" com chuvisco no lugar da tela de depuração.
+- Analog color video on the Goggles 3 through the internal radio (Sparrow2).
+- Native "Analog" menu (last item of the side menu) with band, channel, scan and close video.
+- Automatic scan with a 1 MHz fine search (finds F4 5800 instead of A4/B4).
+- Autostart at every boot (`/cache/upgrade_test`), radio started on the goggles themselves.
+- The video comes back when the DJI menu closes (also with BACK).
+- The decoder restarts by itself after ~1 s with no picture (before, it froze with the drone close).
+- Faster gain (0.4 s bursts, steps -9/-6/-3).
+- "SEM SINAL" (no signal) screen with snow instead of the debug screen.

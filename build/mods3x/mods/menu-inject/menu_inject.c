@@ -594,6 +594,20 @@ static void sys_unlink(const char *path);
 static void touch_file(const char *path);
 #define ACMD_PATH  STATE_DIR "/analog.cmd"
 #define ACONF_PATH STATE_DIR "/analog.conf"
+/* Mode switch (v0.4): the menu only writes a request; autostart/modo.sh (root,
+ * started at boot) does the work.  "analog" = hook the radio now (no reboot);
+ * "digital" = remember digital and reboot (the hook cannot be undone live). */
+#define MODE_REQ_PATH STATE_DIR "/modo.req"
+
+static void mode_request(const char *mode)
+{
+    int fd = (int)sys_openat(AT_FDCWD, MODE_REQ_PATH, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    if (fd < 0) { log_line("mode: request not written"); return; }
+    sys_write(fd, mode, s_len(mode));
+    sys_write(fd, "\n", 1);
+    sys_close(fd);
+    log_line(mode);
+}
 
 static const char *const PG_BANDS[6] = {"A", "B", "E", "F", "R", "L"};
 static const char *const PG_BAND_NAMES[6] = {
@@ -611,6 +625,7 @@ static int g_band = 3, g_chan = 0, g_state_loaded;
 
 /* one object per row kind: the action object tells which row was pressed */
 enum { PG_VIEW, PG_BAND, PG_CHAN, PG_SEARCH, PG_CLOSE,
+       PG_DIGITAL, PG_DIG_YES, PG_DIG_NO,
        PG_BSEL0 = 16, PG_CSEL0 = 32 };
 static void *g_pg_act[48];   /* action value object of each row (last build) */
 
@@ -767,6 +782,10 @@ static void *pg_build(int page)
         pg_add(ds, b, PG_CHAN);
         pg_add(ds, "Buscar canais", PG_SEARCH);
         pg_add(ds, "Fechar v\xed" "deo anal\xf3" "gico", PG_CLOSE);
+        pg_add(ds, "Voltar ao digital (reinicia)", PG_DIGITAL);
+    } else if (page == 3) {
+        pg_add(ds, "Sim: reiniciar no digital", PG_DIG_YES);
+        pg_add(ds, "Cancelar", PG_DIG_NO);
     } else if (page == 1) {
         for (int k = 0; k < 6; k++) {
             i = put_s(b, 0, k == g_band ? "> " : "   ");
@@ -842,9 +861,17 @@ static void pg_row_action(void *obj, void *sender)
             ((fn_voidp)(*(void ***)root)[SLOT_DISMISS])(root);   /* our hook -> stock */
         sys_unlink(SV_OFF_PATH);
         log_line("video: on now");
+        mode_request("analog");      /* radio off (digital boot): modo.sh hooks it */
         return;
     }
     case PG_CLOSE:  touch_file(VIDEO_STOP_PATH); log_line("video: stopped"); return;
+    case PG_DIGITAL: pg_open(sender, 3); return;
+    case PG_DIG_YES:
+        touch_file(VIDEO_STOP_PATH);
+        mode_request("digital");     /* modo.sh saves it and reboots */
+        pg_back_to_root(sender);
+        return;
+    case PG_DIG_NO:  pg_back_to_root(sender); return;
     case PG_SEARCH: append_acmd("search all"); write_cmd("analog"); return;
     case PG_BAND:   pg_open(sender, 1); return;
     case PG_CHAN:   pg_open(sender, 2); return;

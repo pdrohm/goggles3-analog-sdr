@@ -1,7 +1,7 @@
 # Architecture
 
 Status 2026-12-12. Tags: **[C]** confirmed by measurement or by reading code/config; **[I]** inferred from
-evidence; **[S]** speculation. Sources are named in brackets; "placar (N)" = `resultados/casa2/placar.md` section N.
+evidence; **[S]** speculation. Sources are named in brackets; "placar (N)" = `results/home2/test-log.md` section N.
 
 ## 1. DJI Goggles 3 hardware and software (as far as known)
 
@@ -50,7 +50,7 @@ s2_usb3_ctl ping  ◄───────────────────�
 
 Source: `build/autostart/bringup_on.sh` (on-device, used at boot), `build/hookx/s2_ap_bringup.py` (PC-side).
 The hook also **hard-blocks TXDFE** (receive only). While the hook runs, the DJI O4 digital link does not
-connect [C] (PLANO-ANALOGICO passo 6). Power cycle = stock radio.
+connect [C] (docs/plans/analog-plan.md passo 6). Power cycle = stock radio.
 
 Address check for build 38460: the OMC word `0x894` = `0004b95c 0000a625`, L1C `0x71047084` = `0a8009eb`, and the
 9 functions the hook uses start at the same addresses as in build 32055, the build OpenDJI proved [C]

@@ -21,4 +21,4 @@ for f in sys.argv[1:]:
         us=np.arange(W0)/fs*1e6
         seg=lambda a,b: prof[(us>=a)&(us<b)].mean()
         print(f.split('/')[-1],'fc=%.3f'%(fc/1e6),' sync(1-4us)=%.3f burst(5.6-7.8)=%.3f porch(8.3-9.8)=%.3f active(12-60)=%.3f'%(seg(1,4),seg(5.6,7.8),seg(8.3,9.8),seg(12,60)))
-    np.save('resultados/casa1/prof_'+f.split('/')[-1]+'.npy',prof)
+    np.save('results/home1/prof_'+f.split('/')[-1]+'.npy',prof)

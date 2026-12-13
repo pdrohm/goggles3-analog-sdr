@@ -1,6 +1,6 @@
 import sys, numpy as np
 sys.path.insert(0,'tools/fable_decoder'); import paldec as P, fd2
-ref=np.load('resultados/casa1/ref_field.npy'); R=fd2.R
+ref=np.load('results/home1/ref_field.npy'); R=fd2.R
 HIGH=[R+'r4m/'+n+'.iq' for n in ['p0c_2','p0c_3','p0c_6','p04_2','p04_3','p08_3']]+[R+'raw/r_04_2.iq',R+'raw/r_0c_2.iq']
 MID=fd2.MID
 LOW=[R+'r4m/'+n+'.iq' for n in ['p0c_4','p0c_7','p0c_8','p08_1']]+[R+'raw/r_08_1.iq',R+'raw/r_08_2.iq']

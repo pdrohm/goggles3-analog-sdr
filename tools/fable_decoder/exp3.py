@@ -3,7 +3,7 @@ sys.path.insert(0,'tools/fable_decoder'); import paldec as P, fd2
 from scipy import signal
 from PIL import Image
 fs=P.fs
-ref=np.load('resultados/casa1/ref_field.npy'); R=fd2.R
+ref=np.load('results/home1/ref_field.npy'); R=fd2.R
 def fe_fold(lanes,nt=41,edge=0.0,bw=3.0e6,wpos=1.0,possign=-1):
     hn=fd2.cfir(nt,-6.5e6,edge); hp=np.conj(hn)   # mirror filter: -edge..+6.5
     p=0
@@ -33,4 +33,4 @@ for name,kw in V.items():
             o=dec(f,fe_fold,**kw); s=fd2.score(o['img'],ref,o['vs'],o['rv']); sn.append(s['snr']); ok.append(s['ok']); gn.append(s['gain'])
             if name=='fold e=0' and f.split('/')[-1] in('p0c_3.iq','p0c_2.iq','p04_2.iq','p0c_4.iq','p0c_8.iq'): tiles.append((np.clip((o['img'][:168]+0.3)/5.3,0,1)*255).astype(np.uint8))
         print(f"{name:12s} {g:4s} snr "+' '.join('%5.1f'%x for x in sn)+' | ok %.2f gain %.2f'%(np.mean(ok),np.median(gn)))
-Image.fromarray(np.vstack(tiles)).save('resultados/casa1/exp3.png')
+Image.fromarray(np.vstack(tiles)).save('results/home1/exp3.png')

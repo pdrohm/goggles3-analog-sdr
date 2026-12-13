@@ -8,7 +8,7 @@ Baseline `4c883ee` and [decision rules](RESEARCH_ROADMAP.md). One source correct
 
 ```sh
 tools/astra/check.sh
-tools/astra/check.sh ../drone/resultados/casa2/rec3/centro
+tools/astra/check.sh ../drone/results/home2/rec3/centro
 ```
 
 The clock tool reports known discrepancies as measurements. A successful exit is not a pass for every roadmap gate. The historical decoder suites require the private environment and were run separately on isolated copies. Do not use packaged v0.3 binaries to test the source correction. No device, hook, daemon, menu or boot script was changed.

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Read-only full eMMC dump in 256 MiB chunks. Retries a chunk on short read or hang (120 s).
-B=~/Documents/Pedro/drone/goggles3-backup; C=$B/raw/chunks; L=$B/logs/04_raw_chunks.log
+B=~/Documents/Pedro/goggles3-analog-sdr/goggles3-backup; C=$B/raw/chunks; L=$B/logs/04_raw_chunks.log
 mkdir -p $C; TOTAL=7456; CH=256
 for ((i=0; i*CH<TOTAL; i++)); do
   skip=$((i*CH)); cnt=$CH; [ $((skip+cnt)) -gt $TOTAL ] && cnt=$((TOTAL-skip)); want=$((cnt*1048576))

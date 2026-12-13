@@ -4,7 +4,7 @@ Date: 2026-12-12. Read-only analysis on the Mac. No project file was changed. No
 All experiments are in `tools/an_2026-12-12/ (pictures in docs/analysis/) `
 (scripts `*.py`, a patched copy of the decoder in `an/fs/`, pictures `*.png`).
 
-Paths below are relative to `~/Documents/Pedro/drone/`.
+Paths below are relative to `~/Documents/Pedro/goggles3-analog-sdr/`.
 
 ---
 
@@ -35,7 +35,7 @@ Honest limits:
 
 ## 1. Where the lines are lost today (measured)
 
-I read the 64-byte record headers of the recordings in `resultados/casa2/rec3/` (script `an/hdr.py`, `an/pz.py`, `an/pz2.py`).
+I read the 64-byte record headers of the recordings in `results/home2/rec3/` (script `an/hdr.py`, `an/pz.py`, `an/pz2.py`).
 The headers hold: skipped samples, pause events, CPU cycle counter, write and read counters.
 
 Typical recording (`centro/f8rec_bw4_a2e.rec`, drone on, live settings):

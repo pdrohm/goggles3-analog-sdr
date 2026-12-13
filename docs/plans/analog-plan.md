@@ -5,7 +5,7 @@ Data: 2026-12-09. Óculos: Goggles 3, firmware `01.00.1600` (backup completo em 
 Objetivo: um projeto open source que mostra vídeo analógico 5.8 GHz no Goggles 3, tão bom quanto o
 plugin pago da Visor, e que qualquer pessoa pode usar.
 
-## 1. O que existe (referências em `referencias/`)
+## 1. O que existe (referências em `references/`)
 
 | Projeto | Caminho | Estado | Licença |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Escolha: **caminho do rádio interno** (igual à Visor, sem peça extra). Plano 
 - [x] Ler os 3 repositórios.
 - [x] Compilar o decodificador `cvbs_snap` no Mac (clang) e rodar nas 5 gravações reais do shramko.
       Resultado igual ao README deles: `s8_1+s8_6` = 240/240 linhas, imagem limpa com OSD legível.
-      Saída: `resultados/s8.png`, `resultados/t.png`.
+      Saída: `results/s8.png`, `results/t.png`.
 - [x] Confirmar o firmware: `01.00.1600`, o mesmo que o shramko usa.
 
 ## 3. Fases
@@ -30,7 +30,7 @@ Escolha: **caminho do rádio interno** (igual à Visor, sem peça extra). Plano 
 ### Fase A — Decodificador no PC (sem óculos, sem drone, sem risco)
 O maior problema hoje é a latência. Isto é só processamento de sinal.
 1. [x] Decodificador **em fluxo**: já existe no branch `wip/stream-lanes-handoff` do shramko
-   (checkout em `referencias/shramko-handoff/`). No óculos eles mediram 27–28 ns/amostra (2,2× tempo real) e
+   (checkout em `references/shramko-handoff/`). No óculos eles mediram 27–28 ns/amostra (2,2× tempo real) e
    idade da linha p50 0,76 ms.
 2. [x] Rodado no Mac: 29 de 29 testes passam; stream sintético difícil (1/3 sem V-sync, cliques, 3 buracos):
    125/125 quadros certos.
@@ -64,7 +64,7 @@ do decodificador), `psnr_pgm.py` (compara duas imagens).
 3. Medir a latência com o teste de loop deles. Esse número é a nossa régua.
 
 ### Fase C — No óculos (rádio interno)
-Revisão do OpenDJI (2026-12-09, `referencias/OpenDJI`, commit f528130):
+Revisão do OpenDJI (2026-12-09, `references/OpenDJI`, commit f528130):
 - `s2_ap_bringup.py`: carrega as imagens de rádio originais do `/vendor` na RAM do rádio, confere 1 palavra
   (`0x894` = `0000a625`), troca 1 palavra (`0x898` → hook em `0x51000`), amplia a banda 5.8 GHz na RAM (só se
   `0x71047084` = `0a8009eb`), reinicia o serviço de rádio. Em erro: devolve o serviço. Nada em flash.
@@ -84,11 +84,11 @@ Revisão do OpenDJI (2026-12-09, `referencias/OpenDJI`, commit f528130):
   as 9 funções do hook começam nos mesmos endereços. Sem ajuste. Dump em `s2_plain/` (PRIVADO).
 - **Passo 5 FEITO (2026-12-09), build 38460:** `s2_ap_bringup.py` com `ODJI_PRODUCT=e3t_zv902` → hook
   `usb0bulk10 OPEN OK`, `2ca3:1020` a 5000 Mbps, `PONG` antes e depois do `dji_sdrs_agent`. Log:
-  `resultados/passo5_bringup2.log`. 1ª tentativa: queda USB do adb no boot do LK (`Broken pipe`); a 2ª passou.
-  Scan 5650–5950 MHz (`resultados/passo5_scan.log`): ruído rms ~2–4; picos ~60–120 que mudam de canal a cada
+  `results/step5_bringup2.log`. 1ª tentativa: queda USB do adb no boot do LK (`Broken pipe`); a 2ª passou.
+  Scan 5650–5950 MHz (`results/step5_scan.log`): ruído rms ~2–4; picos ~60–120 que mudam de canal a cada
   leitura (rajadas Wi-Fi, não vídeo). `ant 0a3b g3`: 4 cadeias vivas (rms 25–37). `nf = MHz − 3186.5`.
   Arquivos removidos do óculos; hook fica na RAM até desligar.
-- **Passo 6 (2026-12-09):** O4 não visto. Ruído de fundo ~3 igual com drone on/off (`resultados/passo6_scan*.log`).
+- **Passo 6 (2026-12-09):** O4 não visto. Ruído de fundo ~3 igual com drone on/off (`results/step6_scan*.log`).
   Picos do `scan` seguem ritmo de tempo (1 a cada 3 leituras; `1884` repetido = leitura velha), não frequência.
   Com hook ativo o O4 NÃO conecta (hook bloqueia TX); sem hook, conecta normal. Teste de sinal real: esperar VTX
   analógico (transmite sem parar). Ideia: o `scan` mede só 1 ms; para sinais em rajada usar `stream` longo.
@@ -98,16 +98,16 @@ Revisão do OpenDJI (2026-12-09, `referencias/OpenDJI`, commit f528130):
 - **Passo 7 FEITO em parte (2026-12-10, casa do amigo, VTX F4 5800 MHz, 25 mW, 1–2 m):** ADB ok (venv do
   `duml_adb_enable.py` recriado), bringup na 1ª tentativa (PONG). Scan: sinal largo 5780–5805, ruído ~3 fora.
   `s2_sdr_daemon --analog 5800 --frames 4 --ppm` → `ANALOG RX OK sig=-34dBm hsync=165 vsync=4 cvbs=1`, NTSC.
-  1ª imagem real: `resultados/passo7_a5800.png` — formas da cena visíveis, mas sincronismo horizontal ruim e
-  metade de baixo com ruído colorido. 5795: -50 dBm, cvbs=0. Logs `resultados/passo7_*`.
-- **Passo 7 RESULTADO (2026-12-10, 4 m):** gravações brutas `resultados/passo7_iq/r4m/` (+ `raw/`). Decodificador novo do
+  1ª imagem real: `results/step7_a5800.png` — formas da cena visíveis, mas sincronismo horizontal ruim e
+  metade de baixo com ruído colorido. 5795: -50 dBm, cvbs=0. Logs `results/step7_*`.
+- **Passo 7 RESULTADO (2026-12-10, 4 m):** gravações brutas `results/step7_iq/r4m/` (+ `raw/`). Decodificador novo do
   Fable (offline, Python): `tools/fable_decoder/paldec.py` → **imagem limpa**, 288/288 linhas:
-  `resultados/passo7_fable/r4m_field.png`. Descobertas: a câmera é **PAL** (983,04 amostras/linha, 312 linhas), não NTSC;
+  `results/step7_fable/r4m_field.png`. Descobertas: a câmera é **PAL** (983,04 amostras/linha, 312 linhas), não NTSC;
   SNR ~30 dB (nível baixo não importa); portadora ~2–3 MHz fora do centro, o filtro corta o sync (Fable usa a queda de
   amplitude como H-sync). Algumas capturas fortes têm distorção I/Q sem causa achada (rho>0,08, descartadas).
   Sem comando de ganho/AGC no OpenDJI. Próximo: `tune 0a34` (5798,5) ou `bw 5`; costurar `stream04.bin`; portar
-  para C no óculos e pôr na tela (mods OpenDJI já compilados em `referencias/OpenDJI/mods/build/`).
-- **Teste 2 MHz mais baixo (2026-12-10):** `tune 0a34`/`0a33`, gravações `resultados/passo7_iq/r2mb/`. Sync trava
+  para C no óculos e pôr na tela (mods OpenDJI já compilados em `references/OpenDJI/mods/build/`).
+- **Teste 2 MHz mais baixo (2026-12-10):** `tune 0a34`/`0a33`, gravações `results/step7_iq/r2mb/`. Sync trava
   (freq), mas a imagem fica PIOR: muito chuvisco perto do centro (a distorção I/Q que o Fable viu). Montagem de vários
   quadros falha (0/312 linhas, alinhamento V). Melhor: ficar em `0a36` (portadora fora do centro) + truque do Fable.
   Muitas capturas vêm sem portadora (amp ~2) mesmo com o drone ligado: causa não achada.

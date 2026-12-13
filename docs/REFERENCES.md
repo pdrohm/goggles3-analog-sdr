@@ -4,7 +4,7 @@
 
 | Project | URL | Revision used | Licence | Use |
 |---|---|---|---|---|
-| OpenDJI (LAP87) | https://github.com/LAP87/OpenDJI | `f528130dc5ad69bf0d23b08bde37c053aa842fe1` (2026-12-08) | MIT | radio hook, `s2_usb3_ctl`, `die_probe`, `s2_ap_bringup.py`, daemon base, mod framework (`build/mods3x`, `build/snapd`). Its `findings/sdr/*.md` (sparrow2-architecture, rxdfe-and-iq-streaming, analog-fm-cvbs-and-ui) were read; local clone `drone/referencias/OpenDJI` (private folder) |
+| OpenDJI (LAP87) | https://github.com/LAP87/OpenDJI | `f528130dc5ad69bf0d23b08bde37c053aa842fe1` (2026-12-08) | MIT | radio hook, `s2_usb3_ctl`, `die_probe`, `s2_ap_bringup.py`, daemon base, mod framework (`build/mods3x`, `build/snapd`). Its `findings/sdr/*.md` (sparrow2-architecture, rxdfe-and-iq-streaming, analog-fm-cvbs-and-ui) were read; local clone `references/OpenDJI` (private, in `.gitignore`) |
 | OpenGoggles (morrob955) | https://github.com/morrob955/OpenGoggles | `42fcb01fe2073ce33e8176ec297f002c785f20fe` (2026-12-08) | MIT | `upgrade_test` autostart, SELinux guard, `bringup_on.sh` base, `unroot()` idea; same build 38460 |
 | GogglesRoot-OpenDJI (instant-picture) | https://github.com/instant-picture/GogglesRoot-OpenDJI | `e8fb39340a3243ca475a358b03c8f1f1b6c8fe31` (2026-12-11) | — | read only (fw 1400) |
 | shramko-analog-fpv-link | https://github.com/AndriiShramko/shramko-analog-fpv-link | `main` `12cfdb6ae3b88e36ec012806f264e990b07eccb3`; `wip/stream-lanes-handoff` `accec395e75c9e3efdf5d5228585d2cb6724f1f8` (2026-12-08) | AGPL-3.0 | decoder ideas, daemon patches, NTSC recordings, stream lanes A–D, `FINDINGS-hw-2026-12-08.md` |

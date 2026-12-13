@@ -24,14 +24,14 @@ cor: 8 pares batem, sinal errado 0, matiz simulada <= 3 graus; custo com cor <= 
   MID 0,973 e HIGH 0,877 iguais, hashes iguais, cor igual (8 pares, sinal errado 0, matiz 2 graus), 7,4 ns/amostra.
   Custo: no fluxo real `r4m/stream04.bin` as linhas caem de 2130 para 1987 (-7 %, em ganho baixo); V-syncs achados 2 -> 5 (o certo seria ~7).
   Mantida. Rodadas sem ganho seguidas: 0. Próxima: meta 2 (azul) ou meta 5 (cor no modo contínuo).
-- **Sessão no óculos (2026-12-10, noite, drone ligado, aprovada pelo Pedro):** gravações novas em `resultados/casa2/rec3/`
+- **Sessão no óculos (2026-12-10, noite, drone ligado, aprovada pelo Pedro):** gravações novas em `results/home2/rec3/`
   (`n0a36/` e `n0a2c/`: 40 capturas 0c + 8 de 04 + 8 de 08 + 2 fluxos cada; `sweep/`: 6 capturas em 9 sintonias). 426 MB, privadas.
   `n0a36`: campo 312/312, 41 de 56 com trava de cor. `n0a2c` (portadora no centro): rajada 2200 normais / 1 invertida, mas o luma trava mal (caso novo para o loop).
-  `s2_sdr_fpvd` no A55: 20–50 ms por captura sem cor (antes 75–158), 35–68 ms com cor (`resultados/casa2/fpvd_oneshot.log`).
+  `s2_sdr_fpvd` no A55: 20–50 ms por captura sem cor (antes 75–158), 35–68 ms com cor (`results/home2/fpvd_oneshot.log`).
   Ao vivo com o `.so` novo (canvas compartilhado): 7,1 capturas/s sem cor, 6,1 com cor (antes 1,5–2,6). Pedro viu ~5 fps.
   Gargalo agora: captura + USB ~100 ms por volta. Decodificação fica lenta (40–50 ms) quando não acha V-sync ou em ganho baixo.
   Lição: matar o daemon derruba o hook; o bringup precisa do `die_probe` no óculos (não apagar antes do fim).
-- **Medidas de fluxo no óculos (2026-12-10, mesma sessão):** logs `resultados/casa2/usb_speed.log` e `demods8_speed.log`; gravações `rec3/s8/`.
+- **Medidas de fluxo no óculos (2026-12-10, mesma sessão):** logs `results/home2/usb_speed.log` e `demods8_speed.log`; gravações `rec3/s8/`.
   USB: 23–26 MB/s sem arquivo (14 com arquivo). `streamraw async` e matar o daemon derrubam o hook (bringup de novo).
   **O anel do DMA grava 8 bytes por amostra mesmo com 1 antena** (`[I,Q,0,0]`): 123 MB/s. O USB leva só 20 %.
   Os blocos que eu chamava de "lixo" na região [0x28000,0xA0000) são I/Q de 1 antena em 4 bytes por amostra (outro produtor).
@@ -68,7 +68,7 @@ cor: 8 pares batem, sinal errado 0, matiz simulada <= 3 graus; custo com cor <= 
   Se for (a): subir a prioridade da tarefa da conta ou aumentar o anel; se for (b): tratar como buraco conhecido (marcar no fluxo).
   Versão de 1 tarefa guardada em `build/hookx/s2_ap_hook.c.single`. Óculos limpo no fim (hook fica na RAM até desligar).
 - **`demodf8`, estado no fim de 2026-12-10 (23h30), drone ligado:** conteúdo validado. `rec3/f8on/odji/f8run_1.bin` e `rec3/f8on2/f8run_6.bin`
-  (1 byte por amostra, 15,36 MSPS, 256 códigos = 2 pi, 1 antena): campos inteiros limpos em sequência (`resultados/casa2/f8_crude.png`, `f8_crude2.png`).
+  (1 byte por amostra, 15,36 MSPS, 256 códigos = 2 pi, 1 antena): campos inteiros limpos em sequência (`results/home2/f8_crude.png`, `f8_crude2.png`).
   Versão atual em `build/hookx/s2_ap_hook.c` (compilar com `HOOK_DEFS="-DHOOK_PRIO=0x1eu" ./build.sh`): tabela de fase no ITCM (`f8_tbl.h`),
   anel 1 MiB em 0x73280000 (R13 + R14), fila de envio 2 x 64 KiB em 0x73380000 (R15), tarefa principal prio 30, envio prio 31, espera dormindo.
   `f8run 0x8000000 0x04 0 31`: **11,9 MB/s = 78 % do tempo real**, 85 voltas em 10,7 s (trechos seguidos de ~100 ms = ~5 campos, buracos de ~20 ms). Rádio estável.
@@ -104,7 +104,7 @@ cor: 8 pares batem, sinal errado 0, matiz simulada <= 3 graus; custo com cor <= 
   **O que as gravações mostraram:**
   - Os buracos são de ~94 linhas (6 ms) e vêm a cada 400–560 linhas, não a cada 100 ms. Um terço das linhas se perde porque o buraco chega
     antes do V-sync. Com marca no fluxo (`fpv_skip`) essas linhas voltam.
-  - **Ganho alto do rádio estraga o claro.** Em ganho alto o I do rádio satura em +-225 (conferido em `passo7_iq/r4m/p0c_2.iq`). No fluxo as partes
+  - **Ganho alto do rádio estraga o claro.** Em ganho alto o I do rádio satura em +-225 (conferido em `step7_iq/r4m/p0c_2.iq`). No fluxo as partes
     claras viram chuvisco (passos caóticos e positivos). Não é o hook. O decodificador pinta de branco (`fold`), mas o detalhe se perde. Solução = travar o ganho.
   - Ganho baixo: tudo vira "sem portadora" (linhas ruins). Também pede a trava de ganho.
   - A cena gravada é quase toda branca e cinza. A trava de cor pegou em 55–70 % dos campos, com q baixo (0,2–0,3). Cor real no fluxo ainda **não provada** em cena colorida.
@@ -112,16 +112,16 @@ cor: 8 pares batem, sinal errado 0, matiz simulada <= 3 graus; custo com cor <= 
   **Daemon:** `build/fpvd/s2_sdr_fpvd --stream [--stream-mib N] [--ph-lin] [--color --sat 150]` (compila, **nunca rodou**). Um comando `CMD_IQ_DEMOD_F8` de 16 MiB por volta,
   decodifica cada pedaço USB que chega e publica o canvas em cada V-sync. Cópia de antes: `s2_sdr_daemon.c.before-stream`.
   **Risco aberto:** velocidade no A55. No modo foto o A55 foi 25–55x mais lento que o Mac. Se valer aqui: 110–330 ns/amostra, e o tempo real pede <= 65. Medir no óculos com e sem `--ph-lin`, com e sem `--color`.
-  Imagens: `resultados/casa2/fluxo_campos_pb.png`, `fluxo_campos_cor.png`.
+  Imagens: `results/home2/fluxo_campos_pb.png`, `fluxo_campos_cor.png`.
 - **2026-12-11 manhã, óculos (sessão da conta pelvtime + esta):** `s2_sdr_fpvd --stream` rodou ao vivo com o drone ligado: 15–22 campos/s na tela,
   mas o decodificador só lia 44–75 % do fluxo (A55 lento: 129 ns/amostra P&B, 183 com cor; o fluxo chega a ~83 ns/amostra).
   Mudanças: leitor do USB em processo separado (memória compartilhada) + filtros em uma passada + reamostragem por tabela + `--ph-lin`.
   Perfil no A55 (`fpv_prof_a55`, `f8run_6.bin`): **57,7 ns/amostra P&B com `ph_lin`** (cabe); **103 ns com cor** (não cabe em 1 núcleo: croma 25 + cb 13 + track 19 a mais).
-  Ao vivo depois das mudanças (`resultados/casa2/p3_stream_rapido.log`): P&B lê 11–12 MB/s = todo o fluxo, decodificação em 88 % de um núcleo;
+  Ao vivo depois das mudanças (`results/home2/p3_stream_rapido.log`): P&B lê 11–12 MB/s = todo o fluxo, decodificação em 88 % de um núcleo;
   cor fica em 99 % com fila crescendo. Essas duas medidas foram com o drone DESLIGADO (linhas = 0): falta ver a imagem lisa com o drone ligado.
   **Próximo:** drone ligado -> conferir campos/s em P&B; depois pôr a cor em outro núcleo (processo do croma) ou baratear o croma.
 - **2026-12-11 09h, fluxo ao vivo com o drone ligado (`--stream --ph-lin`, P&B):** 27–34 campos/s na tela (modo foto: 6), decodificação em 84–92 % de um núcleo,
-  fila pequena. Pedro: "bem mais lisa, ainda tem muito ruído, e a cor não funciona". Imagem: `resultados/casa2/live_fluxo_pb_1.png`.
+  fila pequena. Pedro: "bem mais lisa, ainda tem muito ruído, e a cor não funciona". Imagem: `results/home2/live_fluxo_pb_1.png`.
   Ruído visto: (1) chuvisco branco nas partes claras = ganho alto do rádio (I satura) e o modo `ph_lin` não trata o salto de fase;
   (2) linhas vizinhas deslocadas na horizontal (sync por frequência com jitter); (3) faixa de linhas erradas embaixo (linhas postas no lugar errado depois de um buraco).
   Cor: desligada neste modo (103 ns/amostra não cabe em 1 núcleo).
@@ -135,7 +135,7 @@ cor: 8 pares batem, sinal errado 0, matiz simulada <= 3 graus; custo com cor <= 
 ## 2026-12-11 manhã — item 1 (ruído do fluxo), só no Mac, com as gravações `rec3/f8on*/f8run_{1,5,6}.bin`
 
 Estado antes de mexer: `build/fstream/test.sh` e `robust.sh` passam (MID 0.973, HIGH 0.877, LOW 0.618, hashes iguais, ROBUST PASS).
-Ferramentas novas em `tools/fluxo_ruido/` (score.py, mosaic.py, hist.py, peek3.py, rowsdump.py, lowq.py, click.py, dc.py, psd.py, ampf.py).
+Ferramentas novas em `tools/noise_stream/` (score.py, mosaic.py, hist.py, peek3.py, rowsdump.py, lowq.py, click.py, dc.py, psd.py, ampf.py).
 Figuras: `ruido_4_campos.png` (4 campos ampliados), `ruido_16_campos_antes.png` (16 campos seguidos).
 
 **O que os dados mostram (medido, não é palpite):**
@@ -175,7 +175,7 @@ Hook `build/hookx` (cópia de antes: `s2_ap_hook.c.before-peakfix`, `s2_usb3_ctl
 - **Pico antes do bloco:** o `sh` agora sai do pico das mesmas amostras (era o do bloco anterior). Conserta a faixa de lixo. Falta ver com o drone ligado.
 - **Registro por bloco** (`CMD_F8_LOG` = 24, impresso pelo `f8run` como linhas `LOG`): pico, `sh`, tick e 4 palavras candidatas, 256 blocos.
 - **Busca na memória:** `g_scan_base` (0x611818b8, escrever com `w32`) e `g_scan_tbl` (0x611818c4, ler com `read ... a000`). Em cada bloco o hook
-  guarda, para 2048 palavras da RAM, o valor mais comum em cada um de 4 níveis de pico (<8, <32, <128, >=128). `tools/fluxo_ruido/scan_show.py` lista as que mudam com o nível.
+  guarda, para 2048 palavras da RAM, o valor mais comum em cada um de 4 níveis de pico (<8, <32, <128, >=128). `tools/noise_stream/scan_show.py` lista as que mudam com o nível.
 
 Medidas (logs `hookx_f8log_1.log` sem sintonia, `hookx_f8log_2.log` em 5800, `hookx_scan1.txt`; dados privados em `rec3/scan1/` e `rec3/ram1/`):
 1. O ciclo de ganho roda também sem drone: trechos de ~28–31 blocos com pico ~5, ~14–27, ~140–280. As 4 candidatas antigas (0x71248f5c etc.) NÃO acompanham.
@@ -219,7 +219,7 @@ Pedro viu a imagem com o ganho travado: "ficou bom, ainda cinza, com chuviscos, 
   Modo com cabeçalho = bit 24 do argumento a3 (no `f8run`: prioridade + 256, ex. `f8run 0x2000000 0x04 0 287 arquivo`).
   Registro = 64 bytes (magic 0xf8a55a8f, seq, puladas, amostras, pico|sh, tick, ganho, prod, total pulado) + 65472 amostras.
 - **Decodificador:** `fpv_feed_f8rec()` em `fpv.c` (lê os registros em qualquer tamanho de bloco, chama `fpv_skip`). Host: `FPV_F8H=1`. Daemon: `--stream-hdr`.
-- **Teste no Mac com buracos simulados** (`tools/fluxo_ruido/mkrec.py`): linhas colocadas 52,3 % -> 72,5 %; pixels ruins 7,0 % -> 3,9 %; mesmo hash com blocos de 1024 e 4097.
+- **Teste no Mac com buracos simulados** (`tools/noise_stream/mkrec.py`): linhas colocadas 52,3 % -> 72,5 %; pixels ruins 7,0 % -> 3,9 %; mesmo hash com blocos de 1024 e 4097.
 - **Gravação real** `rec3/f8rec/f8rec_g10.rec` (log `hookx_f8rec_1.log`): 512 registros, 6,53 M amostras puladas e marcadas em 78 pulos.
   Mas o decodificador ainda acha 77 buracos NÃO marcados. Causa medida: o DMA do rádio só escreve 12,7 M amostras/s (devia 15,36): o próprio rádio
   para de gravar ~17 % do tempo (~24 pausas/s de ~7 ms). Suspeita: troca entre os 2 slots de varredura do firmware. A investigar.
@@ -247,7 +247,7 @@ Pergunta do Pedro sobre os núcleos: o óculos tem 4 núcleos A55; hoje usamos 2
   quando faltam mais de 64 amostras, cria um evento (posição, amostras). Cabeçalho do registro: palavras 11–14 = 2 eventos (offset, amostras), 9 = ciclos, 10 = consumidas.
   Eventos que caem num trecho pulado entram na conta do pulo.
 - **Decodificador:** `fpv_pause()` + `resync()` usa a contagem para manter a linha do campo (salto marcado = `jump 2`); `pause_expire()` se o sincronismo não se perdeu.
-- Teste no Mac com pausas simuladas (`tools/fluxo_ruido/mkrec2.py`): linhas colocadas 28,8 % -> 67,6 %; 83 % das linhas comparáveis no número certo
+- Teste no Mac com pausas simuladas (`tools/noise_stream/mkrec2.py`): linhas colocadas 28,8 % -> 67,6 %; 83 % das linhas comparáveis no número certo
   (os erros vêm dos buracos não marcados que já existiam na gravação de base). A nota de "pixels ruins" piora nesse teste por causa desses blocos fora do lugar.
 - Rodada real sem drone (`hookx_bringup_pm.log`): 16 eventos de pausa entregues (0,50 M amostras) + 74 pulos (2,84 M). Sobra ~0,55 M sem dono na conta: a conferir.
 - FALTA: medir com o drone ligado (buracos não marcados que sobram, linhas colocadas, imagem).
@@ -330,7 +330,7 @@ O hash do teste de blocos mudou (NEON arredonda diferente), igual entre os taman
 - Trama diagonal (cor desligada; sem o notch de 2,066 MHz fica pior: 4,5 -> 5,3 % pixels ruins) e faixas escuras leves.
 - Rádio: ainda entrega ~11 de 15,36 MSPS (núcleo M7 lento).
 - Ideias de velocidade ainda não feitas: frente toda em int16 NEON (conversão + meia-banda + filtro final: ~21 -> ~7 ns), notch em 4 cadeias (6 -> 2 ns), desenho da tela em outro núcleo.
-- Ferramentas novas: `tools/fluxo_ruido/nearjump.py` (linhas perto de saltos contra a mediana do campo), `evalrec.sh`.
+- Ferramentas novas: `tools/noise_stream/nearjump.py` (linhas perto de saltos contra a mediana do campo), `evalrec.sh`.
 
 ## 2026-12-11 manhã (10) — COR ao vivo no óculos, em 3 processos (drone ligado)
 
@@ -401,7 +401,7 @@ Pedro liberou ("faca oq voce achar melhoir, faca os testes ai q precisa"). Tudo 
 - Decodificador: `cfg.ph_wide` (host `FPV_PHWIDE=1`): sem porta de portadora, sincronismo pela frequência (`use_freq`). Conserto: 1ª linha depois da trava usava
   `blank` = 1e9 no teste de "linha sem portadora" e nunca virava boa (agora usa o nível do próprio pórtico). `cfg.ch_async` não era zerado em `fpv_cfg_default` (consertado).
 - Daemon: `--bw5` (pede `bw 5`, sintoniza 10 MHz abaixo, `ph_wide`). Existe, mas NÃO usar ao vivo ainda (trava o hook).
-- Ferramentas: `tools/fluxo_ruido/bw5hist.py`, `bw5to4.py`.
+- Ferramentas: `tools/noise_stream/bw5hist.py`, `bw5to4.py`.
 
 **Próximo (para a outra sessão)**: entender por que o gravador para em `bw 5` (palavras de slot `G3_SCAN_SLOT*`: o estoque é `bw 5` com 2 slots; em `bw 4` o hook
 mexe nos slots) e fazer o hook nunca ficar preso num `-110`. Se o gravador ficar contínuo em `bw 5`, a imagem ao vivo fica como a da gravação.
@@ -481,7 +481,7 @@ Pedro: "bem melhor, mas a cor tá muito saturada... FORTE fraco FORTE fraco, osc
 - Depois de ~2 h sem drone o daemon rodava (11 MB/s, pico 83, ganho 30) mas não via o drone religado; ao parar o daemon o gravador não partiu mais
   (`f8run` 0 bytes, 214 rearmes). Novo bringup resolveu (`hookx_bringup_tarde.log`). Causa não conhecida. Falta: recuperação automática.
 - Pedro (drone ligado, `st_live38.log`, ganho 12–15): "esta BEM BEM melhor, mto bom, salva isso, ainda da umas piscadas e perde as vezes".
-- Cópia do estado: `versoes/2026-12-11_centro8_agc_cor_firme/` (fontes, binários, `LEIA.md`). O projeto não é um repositório git.
+- Cópia do estado: `versions/2026-12-11a_centre8_agc_steady_color/` (fontes, binários, `NOTES.md`). O projeto não é um repositório git.
 - Piscadas: cada rajada de 1,1 s (16 MiB) recomeça a trava: 41–55 campos de 55 possíveis. Com `--stream-mib 64` (4,4 s, `st_live39.log`): 206–221 campos de 218,
   194–203 com cor, 66,5–66,8 mil linhas por rajada. Custo: o ganho automático e a troca de canal só agem a cada 4,4 s; o buffer usa 64 MiB (óculos com ~120 MB livres).
   Em uso agora. Ideal depois: fluxo sem fim no hook, com comando de parada e ganho automático dentro do hook.
@@ -495,7 +495,7 @@ Pedro: "bem melhor, mas a cor tá muito saturada... FORTE fraco FORTE fraco, osc
   Teste no Mac (`FPV_GAP=início,corte,modo`): mesmas linhas colocadas que com o zerar.
 - Ao vivo com rajadas de 1,1 s de novo (`st_live41.log`): `lost=0` em todas as rajadas (antes subia), campos com cor = quase todos (55/55, 51/51, 46/46),
   ganho automático age a cada 1,1 s. 90 telas seguidas: nenhuma faixa escura; as mudanças grandes eram movimento real na cena.
-- `test.sh` rc 0, `robust.sh` PASS (v13). Cópia: `versoes/2026-12-11b_sem_piscar/`.
+- `test.sh` rc 0, `robust.sh` PASS (v13). Cópia: `versions/2026-12-11b_no_flicker/`.
 - Comando em uso: `s2_sdr_fpvd --daemon --live 5800 --stream --stream-hdr --ph-lin --color --centre --agc --sat 130 --verbose` (sem `--stream-mib`).
 - Não feito: fluxo sem fim dentro do hook (não foi preciso por enquanto).
 
@@ -536,7 +536,7 @@ Pedro: "bem melhor, mas a cor tá muito saturada... FORTE fraco FORTE fraco, osc
   lista de canais (F4 5800 enviado ao receptor), escolha salva em `menu-page.state` e volta após reiniciar a interface.
 - Vídeo analógico pausa com o menu da DJI aberto e volta quando ele fecha (`sdr-view-off`, hook do Dismiss).
 - Com sendevent, 103 desce e 108 sobe nesta página (contrário do esperado); no 5D real ainda não testado.
-- Versão: `versoes/2026-12-11c_menu_nativo/`.
+- Versão: `versions/2026-12-11c_native_menu/`.
 - Atualização: linha renomeada para "Analog", última posição, ícone `DuImageQuickBarWifiScreen`
   (carregado com `EwLoadResource(&recurso, __vmt_ResourcesBitmap)`; ícones coloridos como `DuImageRadio` não ficam bons).
 - Pedro: "abre o menu, vejo os canais e nada aparece". Duas causas: (1) rádio surdo de novo (st_live42: fields=0 a tarde toda,
@@ -558,9 +558,9 @@ Pedro: "bem melhor, mas a cor tá muito saturada... FORTE fraco FORTE fraco, osc
   - persist.sh: SELinux permissive por devmem com guarda (0x17B6648 == 0x01000100 → byte 0x17B6649 = 0), depois troca a UI pela UI com mods (volta à stock se morrer em 10 s), depois bringup no próprio óculos.
   - Grava só em /cache (apagado por reset de fábrica ou update) e /data/local/tmp. Nada em /system, /vendor, boot ou rádio.
   - Cópia para leitura: scratchpad/gh/og e scratchpad/gh/gr (não rodado).
-- (21c) Partida automática testada a frio: persist.sh rodou, re-armou, UI com mods e rádio ligados sozinhos (~1 min). Problemas do Pedro: (1) menu ficava por cima do vídeo: BACK não chama Dismiss → nova thread lê Owner do menu (+0x30), testada com teclas: vídeo volta só ao fechar o menu todo; (2) travou perto do drone: decodificador preso (fields=0 com pk alto), só a busca (gap > 2 s) destravava → reset automático após 3 rajadas vazias + reset ao trocar canal. Scan fino agora acerta F4 (FINE SCAN -> F4, 2 vezes). Versão em versoes/2026-12-11d_partida_automatica.
+- (21c) Partida automática testada a frio: persist.sh rodou, re-armou, UI com mods e rádio ligados sozinhos (~1 min). Problemas do Pedro: (1) menu ficava por cima do vídeo: BACK não chama Dismiss → nova thread lê Owner do menu (+0x30), testada com teclas: vídeo volta só ao fechar o menu todo; (2) travou perto do drone: decodificador preso (fields=0 com pk alto), só a busca (gap > 2 s) destravava → reset automático após 3 rajadas vazias + reset ao trocar canal. Scan fino agora acerta F4 (FINE SCAN -> F4, 2 vezes). Versão em versions/2026-12-11d_v0.1_autostart.
 - (21d) Teste do Pedro: perto ainda caía 3-5 s (ganho lento: 1 passo de 3-6 dB por rajada de 1,1 s); longe aparecia a tela de depuração (espectro/cascata). Correção: rajadas de 6 MiB + passos -9/-6/-3; tela "SEM SINAL" com chuvisco (sem_sinal.png). Taxa igual (~45 campos/s com cor).
-- APROVADO pelo Pedro ("esta bom, mto bom"). Versão salva em versoes/2026-12-11d_partida_automatica (fontes + binários).
+- APROVADO pelo Pedro ("esta bom, mto bom"). Versão salva em versions/2026-12-11d_v0.1_autostart (fontes + binários).
 
 ## (22) v0.2 — linha a linha, tela em RAM, vigia do rádio (2026-12-11 noite)
 - Base v0.1 medida no óculos: 18–38 quadros/s na tela, `skip_draw` 1–8 por rajada, desenho 12–18 ms, CPU ~3,5 de 4 núcleos
@@ -576,7 +576,7 @@ Pedro: "bem melhor, mas a cor tá muito saturada... FORTE fraco FORTE fraco, osc
 - `dji_media_server` é o servidor da tela (`/dev/dji_display`): não pode parar. ~14 % depois dos primeiros minutos.
 - Pausa entre rajadas 11–14 ms: sem mudança (exige mudar o gancho do rádio).
 - Teste antigo `test_sdr_view` falhava desde a troca 2x -> 3x: corrigido, mais teste de cópia por linhas. `fstream/test.sh` igual.
-- Versão: `versoes/2026-12-11e_v0.2_linha_a_linha/`.
+- Versão: `versions/2026-12-11e_v0.2_row_by_row/`.
 - Atraso total (VTX -> olho), por partes. Os 7 ms da v0.2 são só "dados do rádio no processador -> tela pronta":
 
   | Parte | Atraso | Medido? |

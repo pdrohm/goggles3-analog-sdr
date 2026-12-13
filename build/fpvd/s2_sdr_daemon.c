@@ -755,6 +755,11 @@ static void draw_nosig(const char *l1, const char *band_lbl, u32 ch_num, u32 fre
 {
     static u32 rnd = 0x9e3779b9u;
     canvas_begin();
+    /* v0.4: the header too.  Before, only a picture field set it: a receiver started with no drone on left the
+     * header empty, and the screen ignored the snow (the menu just closed). */
+    g_canvas.hdr.magic = SDR_CANVAS_MAGIC; g_canvas.hdr.w = CANVAS_W; g_canvas.hdr.h = CANVAS_H;
+    g_canvas.hdr.mode = (l1 && l1[0] == 'B') ? 2u : 1u;   /* "BUSCANDO" = scanning */
+    g_canvas.hdr.freq_mhz = freq_mhz;
     u32 *px = g_canvas.pixels;
     for (u32 i = 0; i < CANVAS_W * CANVAS_H; i += 2u) {
         rnd ^= rnd << 13; rnd ^= rnd >> 17; rnd ^= rnd << 5;

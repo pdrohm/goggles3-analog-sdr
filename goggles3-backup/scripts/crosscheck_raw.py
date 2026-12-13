@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare each partition region inside raw/mmcblk0.img with partitions/<name>.img (offline)."""
 import hashlib, os, sys
-B = "~/Documents/Pedro/drone/goggles3-backup"
+B = "~/Documents/Pedro/goggles3-analog-sdr/goggles3-backup"
 raw = open(f"{B}/raw/mmcblk0.img", "rb")
 for line in open(f"{B}/device-info/partition_offsets.txt"):
     dev, start, size, name = line.split()

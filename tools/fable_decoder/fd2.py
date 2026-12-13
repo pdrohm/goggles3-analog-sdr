@@ -5,7 +5,7 @@ import sys, os, numpy as np
 sys.path.insert(0,os.path.dirname(__file__)); import paldec as P
 from scipy import signal
 fs=P.fs; W=P.W; NF=312
-R='resultados/passo7_iq/'
+R='results/step7_iq/'
 MID=[R+'r4m/p0c_1.iq',R+'r4m/p0c_5.iq',R+'r4m/p04_1.iq',R+'r4m/p08_2.iq',R+'raw/r_04_1.iq',R+'raw/r_0c_1.iq']
 def cfir(nt,f_lo,f_hi):
     """complex band-pass f_lo..f_hi (Hz)"""
@@ -69,7 +69,7 @@ def score(img,ref,vs=None,rv=None):
     ok=(np.abs(res/g) < 0.15*rng).mean() if g>0 else 0
     return dict(corr=np.corrcoef(a,b)[0,1],snr=snr,off=off,n=int(m.sum()),gain=g,ok=ok)
 if __name__=="__main__":
-    ref=build_ref(); np.save('resultados/casa1/ref_field.npy',ref)
+    ref=build_ref(); np.save('results/home1/ref_field.npy',ref)
     files=sys.argv[1:]
     for f in files:
         o=decode(f); s=score(o['img'],ref,o['vs'],o['rv'])

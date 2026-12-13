@@ -2,5 +2,58 @@
 __pycache__/
 *.o
 .venv/
+
+# Raw captures / recordings (private, large; kept only on the author's Mac)
 *.rec
 *.iq
+*.f32
+*.uv
+*.npy
+*.s8
+*.ram1
+*.ram2
+*.sweep
+*.scan1
+*.scan2
+*.r2m
+*.r2mb
+*.r4m
+*.f8
+*.f8on
+*.f8on2
+*.f8gain
+*.f8rec
+*.centro
+
+# Device secrets: never commit (defense in depth)
+*.p12
+*.pem
+*.key
+*wifi_key*
+
+# Private goggles backup (device dumps, firmware, serial numbers)
+goggles3-backup/device-info/
+goggles3-backup/files/
+goggles3-backup/firmware/
+goggles3-backup/logs/
+goggles3-backup/partitions/
+goggles3-backup/raw/
+goggles3-backup/MANIFEST.tsv
+goggles3-backup/SHA256SUMS
+goggles3-backup/scripts/upload_to_phpc2.sh
+goggles3-backup/analysis/*/fs/
+goggles3-backup/analysis/*/radio_logs/
+
+# Private: radio backup, vendor references, raw RAM dumps
+radio-backup-NONAME-*/
+references/
+s2_plain/
+meteor75prov2/
+
+# Raw capture / RAM-dump folders (private, large)
+results/home2/rec3/
+results/step7_fable/
+results/step7_iq/
+
+# Landing page build helpers (page lives in site/)
+site/node_modules/

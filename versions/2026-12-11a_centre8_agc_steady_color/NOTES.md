@@ -12,7 +12,7 @@ ganho automático (`--agc`), nível do burst firme, cor 130 %. Hook do rádio 13
 3. Parar: `touch /data/local/tmp/odji/fpvd.stop`, esperar 3 s, apagar o arquivo.
 
 ## Arquivos
-Fontes e binários copiados de `build/fstream`, `build/fpvd`, `build/hookx` neste estado. Detalhes: `resultados/casa2/placar.md`, seções (12) a (15).
+Fontes e binários copiados de `build/fstream`, `build/fpvd`, `build/hookx` neste estado. Detalhes: `results/home2/test-log.md`, seções (12) a (15).
 
 ## Falta
 Piscadas / perda de imagem às vezes; halo azul perto de luz forte; o rádio parou de ver o sinal depois de ~2 h parado (voltou com novo bringup).

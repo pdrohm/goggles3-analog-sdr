@@ -4,8 +4,8 @@
 
 | Version | Where | State |
 |---|---|---|
-| v0.1.0 | tag `v0.1.0`, `versoes/2026-12-11d_partida_automatica/` | released; on goggles as `/data/local/tmp/s2_sdr_fpvd.v01` |
-| v0.2.0 | tag `v0.2.0`, `versoes/2026-12-11e_v0.2_linha_a_linha/` | released, owner-approved ("Liso e bom"); on goggles as `.v02` |
+| v0.1.0 | tag `v0.1.0`, `versions/2026-12-11d_v0.1_autostart/` | released; on goggles as `/data/local/tmp/s2_sdr_fpvd.v01` |
+| v0.2.0 | tag `v0.2.0`, `versions/2026-12-11e_v0.2_row_by_row/` | released, owner-approved ("Liso e bom"); on goggles as `.v02` |
 | **v0.3 (candidate)** | `build/` in this repo (commit after `v0.2.0`), not tagged | **deployed and running on the goggles, owner test pending** |
 
 v0.3 = Fable ideas 3 + 4 + 5 (decoder only; radio hook unchanged):

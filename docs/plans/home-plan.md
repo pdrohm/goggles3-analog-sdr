@@ -1,6 +1,6 @@
 # Plano de casa: receptor analógico aberto no Goggles 3
 
-Data: 2026-12-10. Continua o `PLANO-ANALOGICO.md`. Meta: fazer igual à Visor.
+Data: 2026-12-10. Continua o `docs/plans/analog-plan.md`. Meta: fazer igual à Visor.
 "Sem TX" = dá para fazer sem transmissor. "Com TX" = precisa de um VTX analógico ligado.
 
 ## 1. Onde estamos
@@ -45,7 +45,7 @@ Data: 2026-12-10. Continua o `PLANO-ANALOGICO.md`. Meta: fazer igual à Visor.
 
 ### Fase 2 — Decodificador linha a linha (sai do modelo de "foto")
 **Meta:** decodificar em fluxo: cada linha sai pronta assim que chega, sem esperar a captura inteira.
-**Base:** `referencias/shramko-handoff/wip/stream-lanes/stream/cvbs_stream.c` (23,6–27,9 ns/amostra no A55;
+**Base:** `references/shramko-handoff/wip/stream-lanes/stream/cvbs_stream.c` (23,6–27,9 ns/amostra no A55;
 o limite do tempo real é 65). Ele mantém a contagem de linhas mesmo sem V-sync (resolve o "1 em 3 sem V-sync").
 **Tarefas (tudo sem TX, sem óculos):**
 1. `tools/iq_to_ph.py` nas capturas boas de `r4m/` → rodar no `cvbs_stream` em modo PAL. Ver se trava o H-sync.
@@ -151,7 +151,7 @@ por amplitude, perfil do build 38460. **É público: só com o OK do Pedro.** An
 
 ## 5. Primeiras 3 tarefas da próxima sessão (sem óculos, sem TX)
 
-1. Escrever `tools/gain_states.py` e rodar em todas as pastas de `resultados/passo7_iq/`. Saída: tabela
+1. Escrever `tools/gain_states.py` e rodar em todas as pastas de `results/step7_iq/`. Saída: tabela
    arquivo → rms, pico, rho, estado. Conferir se todo NOSIG = ganho baixo e todo RHO = ganho alto.
    Medir a duração de cada estado nos 3 `stream0*.bin`.
 2. No `paldec.py`: tentar tirar imagem de `r4m/p0c_4.iq` (ganho baixo) e `r4m/p0c_2.iq` (ganho alto) com os
@@ -168,9 +168,9 @@ por amplitude, perfil do build 38460. **É público: só com o OK do Pedro.** An
 **Onde estamos:**
 - Modo "foto" ao vivo no óculos: 6–7 imagens por segundo, com cor (`s2_sdr_fpvd --daemon --live 5800 --color --sat 300`; `--sat` é em %).
 - Modo novo "fluxo": o chip de rádio faz o FM e manda 1 byte por amostra (`demodf8`, em `build/hookx/`).
-  11,9 MB/s = 78 % do tempo real. Imagem conferida: campos inteiros limpos em sequência (`resultados/casa2/f8_crude2.png`).
+  11,9 MB/s = 78 % do tempo real. Imagem conferida: campos inteiros limpos em sequência (`results/home2/f8_crude2.png`).
 - O decodificador do óculos ainda NÃO lê o fluxo. Por isso o fluxo ainda não aparece na tela.
-- Medidas e detalhes: `resultados/casa2/placar.md`. Gravações: `resultados/casa2/rec3/` (privadas).
+- Medidas e detalhes: `results/home2/test-log.md`. Gravações: `results/home2/rec3/` (privadas).
 
 ### Passo 1 — Decodificador lê o fluxo (Mac, sem óculos)
 - Entrada nova no `build/fstream/fpv.c`: fase de 1 byte, 15,36 MSPS, 256 códigos = 2 pi, 1 antena.
@@ -213,7 +213,7 @@ por amplitude, perfil do build 38460. **É público: só com o OK do Pedro.** An
 
 - **Passo 1: FEITO.** O `fpv.c` lê o fluxo (`fpv_feed_ph8`). 91–96 % das linhas boas nas 6 gravações; os campos montam sozinhos pelo V-sync.
 - **Passo 2: FEITO na simulação, NÃO provado em cena real.** Cor causal: matiz <= 2 graus nas barras. A cena gravada não tem cor forte e o rádio estava em ganho alto.
-- **Passo 3: PREPARADO, não testado.** `build/fpvd/s2_sdr_fpvd --stream`. Detalhes e números em `resultados/casa2/placar.md` (fim).
+- **Passo 3: PREPARADO, não testado.** `build/fpvd/s2_sdr_fpvd --stream`. Detalhes e números em `results/home2/test-log.md` (fim).
 
 ### Teste do passo 3 no óculos (5 min, óculos + drone, pedir OK ao Pedro)
 1. Bringup com `build/hookx/s2_ap_bringup.py` (hook compilado com `HOOK_DEFS="-DHOOK_PRIO=0x1eu" ./build.sh`), `die_probe` no óculos.

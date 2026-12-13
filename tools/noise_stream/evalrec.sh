@@ -1,6 +1,6 @@
 #!/bin/bash
 S=$SCRATCH
-cd ~/Documents/Pedro/drone/build/fstream
+cd ~/Documents/Pedro/goggles3-analog-sdr/build/fstream
 FPV_F8H=1 FPV_STREAM=1 FPV_PH8=1 FPV_PHLIN=1 FPV_OFF=0 FPV_SF=$S/pr.sf FPV_ROWS=$S/pr.txt ./fpv_host x $1 | grep fields: | cut -c1-200; ../../tools/.venv/bin/python $S/score.py $S/pr.sf
 ../../tools/.venv/bin/python - <<PY
 import numpy as np

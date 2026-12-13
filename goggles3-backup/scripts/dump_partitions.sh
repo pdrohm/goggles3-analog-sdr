@@ -1,7 +1,7 @@
 #!/bin/bash
 # Read-only dump of every eMMC area via ADB. Only reads on the device (dd if=... to stdout).
 set -u
-B=~/Documents/Pedro/drone/goggles3-backup; P=$B/partitions; L=$B/logs/03_partitions.log
+B=~/Documents/Pedro/goggles3-analog-sdr/goggles3-backup; P=$B/partitions; L=$B/logs/03_partitions.log
 adb shell 'which sha256sum toybox busybox' >> $L 2>&1
 parts="mmcblk0boot0 mmcblk0boot1"
 for n in $(adb shell 'ls /dev/block/by-name/' | tr -d '\r'); do parts="$parts by-name/$n"; done

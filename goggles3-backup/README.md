@@ -19,9 +19,9 @@ Check the backup: `scripts/verify_backup.sh` → must say `ALL OK`.
 
 Enable ADB again (temporary, gone after power off; needs your OK each time):
 ```
-cd /tmp && ~/Documents/Pedro/drone/goggles3-backup/scripts/.venv/bin/python -I \
-  ~/Documents/Pedro/drone/goggles3-backup/scripts/duml_adb_enable.py --enable --i-approve \
-  --out ~/Documents/Pedro/drone/goggles3-backup/logs/enable_$(date +%s)
+cd /tmp && ~/Documents/Pedro/goggles3-analog-sdr/goggles3-backup/scripts/.venv/bin/python -I \
+  ~/Documents/Pedro/goggles3-analog-sdr/goggles3-backup/scripts/duml_adb_enable.py --enable --i-approve \
+  --out ~/Documents/Pedro/goggles3-analog-sdr/goggles3-backup/logs/enable_$(date +%s)
 ```
 
 ## What was done (all reads, except the one approved ADB enable)

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goggles 3 Analog</title>
+<meta name="description" content="Free, open-source mod that turns the DJI Goggles 3's own radio into a 5.8 GHz analog FPV receiver. No module, no extra hardware.">
+<link rel="canonical" href="https://pdrohm.github.io/goggles3-analog-sdr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Goggles 3 Analog">
+<meta property="og:title" content="Analog FPV, inside your DJI Goggles 3">
+<meta property="og:description" content="Free, open-source mod: the goggles' own radio becomes a 5.8 GHz analog receiver. No module, no extra antenna.">
+<meta property="og:image" content="https://pdrohm.github.io/goggles3-analog-sdr/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://pdrohm.github.io/goggles3-analog-sdr/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0e11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e11'/%3E%3Crect x='7' y='7' width='50' height='50' rx='10' fill='none' stroke='%23f2c200' stroke-width='5'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23f2c200'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap">
+<style>
+:root {
+  /* Layout: the hero is one wide goggles "screen" that scans and locks on F4 5800, the way the mod does.
+     Below it, left-aligned editorial rows alternate a real goggles capture with its text. */
+  --bg: #0a0e11;
+  --bg-2: #0f1519;
+  --panel: #141c21;
+  --line: #22303a;
+  --text: #e6edf1;
+  --muted: #8d9da8;
+  --accent: #f2c200;      /* the DJI menu focus yellow */
+  --accent-ink: #171300;
+  --osd: #f4f7f9;
+  --ok: #5cc489;
+  --no: #8d9da8;
+  --font-display: "Big Shoulders Display", "Oswald", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-osd: "Share Tech Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --step--1: clamp(0.84rem, 0.8rem + 0.15vw, 0.92rem);
+  --step-0: clamp(1.02rem, 0.98rem + 0.2vw, 1.12rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  --step-2: clamp(1.5rem, 1.25rem + 1.2vw, 2.2rem);
+  --step-3: clamp(2.3rem, 1.6rem + 3.2vw, 4.2rem);
+  --step-4: clamp(3.1rem, 1.6rem + 7vw, 7.6rem);
+  --wrap: 1180px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --radius: 16px;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-body); font-size: var(--step-0); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+code, .mono { font-family: var(--font-osd); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--accent); color: var(--accent-ink); padding: 10px 14px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ---------- nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(10, 14, 17, 0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-weight: 900; font-size: 1.35rem; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.brand-mark { width: 22px; height: 22px; border: 3px solid var(--accent); border-radius: 6px; display: grid; place-items: center; font-size: 0.8rem; color: var(--accent); line-height: 1; }
+.nav-links { display: flex; gap: 22px; margin-left: auto; }
+.nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.98rem; }
+.nav-links a:hover { color: var(--text); }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.lang button {
+  font: 600 0.8rem/1 var(--font-body); letter-spacing: 0.06em; color: var(--muted);
+  background: none; border: 0; border-radius: 999px; padding: 7px 11px; cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+@media (max-width: 760px) { .nav-links { display: none; } .lang { margin-left: auto; } }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+  font-weight: 600; font-size: 1.02rem; padding: 14px 22px; border-radius: 12px;
+  border: 1px solid var(--line); color: var(--text); background: var(--panel);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { border-color: #3a4b57; transform: translateY(-1px); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: #ffd21f; border-color: #ffd21f; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+/* ---------- hero ---------- */
+.hero { padding: clamp(40px, 7vw, 96px) 0 clamp(40px, 6vw, 72px); }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: end; }
+.hero h1 {
+  font-family: var(--font-display); font-weight: 900; font-size: var(--step-4);
+  line-height: 0.88; letter-spacing: 0.005em; text-transform: uppercase;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero-side { display: grid; gap: 22px; padding-bottom: 6px; }
+.lead { font-size: var(--step-1); line-height: 1.45; color: var(--text); max-width: 34ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.fine { color: var(--muted); font-size: var(--step--1); max-width: 44ch; }
+.fine a { color: var(--text); }
+@media (max-width: 900px) { .hero-top { grid-template-columns: 1fr; } }
+
+/* goggles screen */
+.screen-fig { margin: clamp(36px, 5vw, 64px) 0 0; }
+.screen {
+  position: relative; aspect-ratio: 16 / 9; border-radius: 26px; overflow: hidden; background: #000;
+  box-shadow: 0 0 0 1px var(--line), 0 0 0 12px #05080a, 0 0 0 13px var(--line), 0 50px 90px -40px rgba(0, 0, 0, 0.9);
+}
+.screen::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  border: 3px solid var(--accent); opacity: 0; transition: opacity 0.35s ease;
+}
+.screen.locked::after { opacity: 1; }
+.screen-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.05) contrast(1.04); }
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s ease; }
+.screen.scanning .snow { opacity: 0.94; transition: none; }
+.screen-fx {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+.osd { position: absolute; inset: 0; pointer-events: none; font-family: var(--font-osd); color: var(--osd); text-transform: uppercase; font-size: clamp(0.72rem, 0.5rem + 1vw, 1.3rem); letter-spacing: 0.06em; text-shadow: 0 0 2px #000, 0 1px 0 #000, 1px 0 0 #000, -1px 0 0 #000, 0 -1px 0 #000; }
+.osd span { position: absolute; white-space: nowrap; }
+.osd-tl { top: 5.5%; left: 4%; }
+.osd-tr { top: 5.5%; right: 4%; }
+.osd-c { top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 1.5em; letter-spacing: 0.12em; background: rgba(0, 0, 0, 0.72); padding: 0.25em 0.7em; }
+.osd-c:empty { display: none; }
+.osd-tl b { color: var(--accent); font-weight: 400; }
+.rescan {
+  position: absolute; right: 3.5%; bottom: 5%; z-index: 2;
+  font: 600 0.85rem/1 var(--font-body); color: var(--text);
+  background: rgba(10, 14, 17, 0.78); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px;
+  padding: 9px 14px 9px 12px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.rescan:hover { border-color: var(--accent); }
+.rescan svg { width: 15px; height: 15px; }
+.screen-fig figcaption { margin-top: 26px; color: var(--muted); font-size: var(--step--1); }
+.screen-fig figcaption::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e5484d; margin-right: 9px; vertical-align: 1px; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(36px, 5vw, 56px) 0 0; border-top: 1px solid var(--line); }
+.stat { padding: 22px 20px 0 0; }
+.stat + .stat { padding-left: 20px; border-left: 1px solid var(--line); }
+.stat dt { font-family: var(--font-display); font-weight: 900; font-size: var(--step-3); line-height: 1; font-variant-numeric: tabular-nums; }
+.stat dd { margin: 8px 0 0; color: var(--muted); font-size: var(--step--1); line-height: 1.4; max-width: 22ch; }
+@media (max-width: 760px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+  .stat:nth-child(n+3) { margin-top: 18px; }
+}
+
+/* ---------- sections ---------- */
+section { scroll-margin-top: 72px; }
+.band { padding: clamp(64px, 9vw, 120px) 0; border-top: 1px solid var(--line); }
+.band-alt { background: var(--bg-2); }
+.h2 { font-family: var(--font-display); font-weight: 900; font-size: var(--step-3); line-height: 0.95; text-transform: uppercase; letter-spacing: 0.01em; }
+.sub { color: var(--muted); font-size: var(--step-1); line-height: 1.45; max-width: 52ch; margin-top: 16px; }
+
+.feats { display: grid; gap: clamp(64px, 9vw, 120px); }
+.feat { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.feat.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.feat.flip > :first-child { order: 2; }
+.feat-text { display: grid; gap: 18px; align-content: center; }
+.feat-text p { color: #c3cfd6; max-width: 44ch; }
+.feat-text b { color: var(--text); font-weight: 600; }
+.chip { justify-self: start; font: 600 0.78rem/1 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(242, 194, 0, 0.45); border-radius: 999px; padding: 6px 10px; }
+.shot { margin: 0; border-radius: var(--radius); overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
+.shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 860px) { .feat { grid-template-columns: 1fr; } .feat.flip > :first-child { order: 0; } }
+
+/* band table */
+.table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); }
+.bands { width: 100%; border-collapse: collapse; font-family: var(--font-osd); font-variant-numeric: tabular-nums; font-size: 0.95rem; min-width: 560px; }
+.bands caption { caption-side: bottom; text-align: left; padding: 14px 18px; color: var(--muted); font-family: var(--font-body); font-size: var(--step--1); border-top: 1px solid var(--line); }
+.bands th, .bands td { padding: 10px 8px; text-align: center; }
+.bands thead th { color: var(--muted); font-weight: 400; font-size: 0.8rem; border-bottom: 1px solid var(--line); }
+.bands tbody th { text-align: left; padding-left: 18px; white-space: nowrap; font-weight: 400; color: var(--muted); }
+.bands tbody th b { color: var(--text); font-weight: 400; display: inline-block; width: 1.4em; }
+.bands tbody tr + tr > * { border-top: 1px solid rgba(34, 48, 58, 0.6); }
+.bands td { color: #c3cfd6; }
+.bands td.lock { position: relative; color: var(--accent-ink); }
+.bands td.lock span { background: var(--accent); border-radius: 6px; padding: 4px 7px; }
+.bands tbody tr:hover td:not(.lock) { color: var(--text); }
+
+/* video */
+.video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #000; margin-top: clamp(28px, 4vw, 44px); box-shadow: 0 0 0 1px var(--line); }
+.video-frame iframe, .video-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55; }
+.video-soon { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 20px; }
+.video-soon .osd-word { font-family: var(--font-osd); font-size: clamp(1.4rem, 1rem + 2.4vw, 2.8rem); letter-spacing: 0.14em; background: rgba(0, 0, 0, 0.8); padding: 0.2em 0.8em; color: var(--osd); }
+.video-soon p { color: var(--text); font-weight: 500; background: rgba(0, 0, 0, 0.6); padding: 4px 10px; border-radius: 6px; }
+
+/* safety */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(28px, 4vw, 48px); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; display: grid; gap: 10px; align-content: start; }
+.card h3 { font-size: var(--step-1); font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.card h3 svg { width: 22px; height: 22px; color: var(--accent); flex: none; }
+.card p { color: #c3cfd6; }
+.card code { font-size: 0.9em; color: var(--text); }
+@media (max-width: 860px) { .trio { grid-template-columns: 1fr; } }
+
+/* install */
+.steps { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: step; }
+.steps li { counter-increment: step; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px 26px; display: grid; gap: 10px; align-content: start; }
+.steps li::before { content: counter(step); font-family: var(--font-display); font-weight: 900; font-size: 3.4rem; line-height: 0.9; color: var(--accent); }
+.steps h3 { font-size: var(--step-1); font-weight: 600; }
+.steps p { color: #c3cfd6; }
+.steps b { color: var(--text); font-weight: 600; }
+.install-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
+.install-cta .fine { margin-left: 6px; }
+@media (max-width: 980px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+
+/* compat */
+.compat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(28px, 4vw, 48px); }
+.compat h3 { font-size: var(--step-1); font-weight: 600; margin-bottom: 6px; }
+.compat ul { list-style: none; padding: 0; margin: 0; display: grid; }
+.compat li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+.compat li::before { flex: none; width: 1.2em; font-weight: 600; }
+.yes li::before { content: "✓"; color: var(--ok); }
+.not li::before { content: "○"; color: var(--no); }
+.not li { color: #aab7bf; }
+@media (max-width: 760px) { .compat { grid-template-columns: 1fr; } }
+
+/* faq */
+.faq { margin-top: clamp(28px, 4vw, 48px); max-width: 820px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; position: relative; font-size: var(--step-1); font-weight: 600; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-family: var(--font-osd); font-size: 1.5rem; color: var(--accent); }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { padding: 0 0 22px; color: #c3cfd6; max-width: 62ch; }
+
+/* footer */
+.foot { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: var(--step--1); }
+.foot .wrap { display: grid; gap: 10px; }
+.foot a { color: var(--text); }
+.foot .brand { font-size: 1.2rem; color: var(--text); margin-bottom: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .snow, .screen::after { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Goggles 3 Analog"><span class="brand-mark" aria-hidden="true">A</span>Goggles 3 Analog</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#install" data-i18n="nav.install">Install</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="https://github.com/pdrohm/goggles3-analog-sdr">GitHub</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" id="lang-pt" data-lang="pt" aria-pressed="false">PT</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-top">
+      <h1 data-i18n="hero.h1"><em>Analog</em> FPV, inside your DJI Goggles&nbsp;3.</h1>
+      <div class="hero-side">
+        <p class="lead" data-i18n="hero.lead">A free, open-source mod that turns the goggles' own radio into a 5.8&nbsp;GHz analog receiver. No module, no extra antenna, no cable.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/pdrohm/goggles3-analog-sdr/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span data-i18n="hero.dl">Download v0.2</span>
+          </a>
+          <a class="btn" href="https://github.com/pdrohm/goggles3-analog-sdr">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            <span data-i18n="hero.gh">View on GitHub</span>
+          </a>
+        </div>
+        <p class="fine" data-i18n="hero.fine">v0.2 is the stable release. The <a href="https://github.com/pdrohm/goggles3-analog-sdr/blob/main/CHANGELOG.md">v0.4 beta</a> adds the analog / digital switch.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <figure class="screen-fig">
+        <div class="screen locked" id="screen">
+          <img class="screen-pic" src="img/hero.jpg" width="640" height="346" alt="" fetchpriority="high">
+          <canvas class="snow" id="snow" width="320" height="180" aria-hidden="true"></canvas>
+          <div class="screen-fx" aria-hidden="true"></div>
+          <div class="osd" aria-hidden="true">
+            <span class="osd-tl" id="osd-ch"><b>F4</b> 5800 MHZ</span>
+            <span class="osd-tr" id="osd-fps">32.3 FPS</span>
+            <span class="osd-c" id="osd-state"></span>
+          </div>
+          <button type="button" class="rescan" id="rescan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            <span data-i18n="screen.rescan">Scan again</span>
+          </button>
+        </div>
+        <figcaption data-i18n="screen.cap">Real capture from inside the goggles: band F, channel 4 (5800&nbsp;MHz), in color, 32.3 frames per second.</figcaption>
+      </figure>
+
+      <dl class="stats">
+        <div class="stat"><dt>~7&nbsp;ms</dt><dd data-i18n="stat.lat">from radio to screen, inside the goggles</dd></div>
+        <div class="stat"><dt>48</dt><dd data-i18n="stat.ch">channels in 6 bands, scanned for you</dd></div>
+        <div class="stat"><dt>~1&nbsp;min</dt><dd data-i18n="stat.boot">from power-on to analog video</dd></div>
+        <div class="stat"><dt>0</dt><dd data-i18n="stat.hw">extra hardware to buy</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <h2 class="sr" id="features-h" data-i18n="nav.features">Features</h2>
+      <div class="feats">
+
+        <article class="feat">
+          <figure class="shot"><img src="img/menu.jpg" width="1600" height="900" loading="lazy" data-i18n-alt="f1.alt" alt="The Analog page in the DJI Goggles 3 menu (goggles set to Portuguese): analog video, band F Fatshark, channel 4 at 5800 MHz, scan channels, close analog video."></figure>
+          <div class="feat-text">
+            <h2 class="h2" data-i18n="f1.h">It lives in the DJI menu</h2>
+            <p data-i18n="f1.p">A new <b>Analog</b> entry at the bottom of the side menu. Pick band and channel, run a scan or close the video, all with the goggles' own buttons. Your choice is saved for next time.</p>
+          </div>
+        </article>
+
+        <article class="feat flip">
+          <div class="table-wrap">
+            <table class="bands">
+              <caption data-i18n="f2.cap">The 48 channels it scans, in MHz. Highlighted: F4, the channel in the capture above.</caption>
+              <thead><tr><th scope="col"><span class="sr" data-i18n="f2.band">Band</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><b>A</b>Boscam A</th><td>5865</td><td>5845</td><td>5825</td><td>5805</td><td>5785</td><td>5765</td><td>5745</td><td>5725</td></tr>
+                <tr><th scope="row"><b>B</b>Boscam B</th><td>5733</td><td>5752</td><td>5771</td><td>5790</td><td>5809</td><td>5828</td><td>5847</td><td>5866</td></tr>
+                <tr><th scope="row"><b>E</b>Boscam E</th><td>5705</td><td>5685</td><td>5665</td><td>5645</td><td>5885</td><td>5905</td><td>5925</td><td>5945</td></tr>
+                <tr><th scope="row"><b>F</b>Fatshark</th><td>5740</td><td>5760</td><td>5780</td><td class="lock"><span>5800</span></td><td>5820</td><td>5840</td><td>5860</td><td>5880</td></tr>
+                <tr><th scope="row"><b>R</b>Raceband</th><td>5658</td><td>5695</td><td>5732</td><td>5769</td><td>5806</td><td>5843</td><td>5880</td><td>5917</td></tr>
+                <tr><th scope="row"><b>L</b>Lowband</th><td>5362</td><td>5399</td><td>5436</td><td>5473</td><td>5510</td><td>5547</td><td>5584</td><td>5621</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="feat-text">
+            <h2 class="h2" data-i18n="f2.h">Finds your quad on its own</h2>
+            <p data-i18n="f2.p">Scan checks bands A, B, E, F, R and L, then runs a 1&nbsp;MHz fine search to land on the exact channel.</p>
+          </div>
+        </article>
+
+        <article class="feat">
+          <figure class="shot"><img src="img/switch.jpg" width="1600" height="900" loading="lazy" data-i18n-alt="f3.alt" alt="Goggles screen while switching to analog: 'Ligando o analógico... aguarde uns 20 s' (turning analog on, wait about 20 s) over grey snow."></figure>
+          <div class="feat-text">
+            <span class="chip">v0.4 beta</span>
+            <h2 class="h2" data-i18n="f3.h">Analog or digital. Your call.</h2>
+            <p data-i18n="f3.p">Pick <b>Analog video</b> in the menu and analog comes on in about 15 seconds, no computer needed. Going back to digital restarts the goggles. At power-on, the goggles remember your last mode.</p>
+          </div>
+        </article>
+
+        <article class="feat flip">
+          <figure class="shot"><img src="img/nosignal.jpg" width="1600" height="900" loading="lazy" data-i18n-alt="f4.alt" alt="'SEM SINAL' (no signal) screen with analog snow."></figure>
+          <div class="feat-text">
+            <h2 class="h2" data-i18n="f4.h">Starts on its own. Fixes itself.</h2>
+            <p data-i18n="f4.p">Power on and analog is ready in about a minute. If the radio stops answering, a watchdog brings it back. Lose the signal and you get snow, like on any analog receiver.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="video" aria-labelledby="video-h">
+    <div class="wrap">
+      <h2 class="h2" id="video-h" data-i18n="v.h">See it fly</h2>
+      <p class="sub" data-i18n="v.p">A flight video is on the way. Watch the repository on GitHub to know when it is out.</p>
+      <!-- To add the video: put a YouTube id in data-youtube (for example data-youtube="dQw4w9WgXcQ"),
+           or a file path in data-mp4 (for example data-mp4="img/demo.mp4"). Nothing else to change. -->
+      <div class="video-frame" id="video-frame" data-youtube="" data-mp4="">
+        <canvas id="video-snow" width="480" height="270" aria-hidden="true"></canvas>
+        <div class="video-soon">
+          <span class="osd-word" data-i18n="v.osd">NO SIGNAL</span>
+          <p data-i18n="v.soon">Video coming soon</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="safety" aria-labelledby="safety-h">
+    <div class="wrap">
+      <h2 class="h2" id="safety-h" data-i18n="s.h">Safe by design</h2>
+      <div class="trio">
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg><span data-i18n="s1.h">RAM only</span></h3>
+          <p data-i18n="s1.p">Nothing is written to <code>/system</code>, <code>/vendor</code>, the bootloader or the radio firmware. The radio hook lives in RAM, so a power-off brings the radio back to stock.</p>
+        </div>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-8"/><path d="M8.5 8.5a5 5 0 0 1 7 0"/><path d="M5.6 5.6a9 9 0 0 1 12.8 0"/><circle cx="12" cy="11" r="1"/></svg><span data-i18n="s2.h">Receive only</span></h3>
+          <p data-i18n="s2.p">It listens on 5.8&nbsp;GHz and never transmits.</p>
+        </div>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span data-i18n="s3.h">Easy to undo</span></h3>
+          <p data-i18n="s3.p">Autostart only touches <code>/cache/upgrade_test</code> and <code>/data/local/tmp</code>. A DJI firmware update or a factory reset removes everything.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <h2 class="h2" id="install-h" data-i18n="i.h">Install in 4 steps</h2>
+      <ol class="steps">
+        <li><h3 data-i18n="i1.h">Check your firmware</h3><p data-i18n="i1.p">DJI Goggles 3 on firmware <b>01.00.1600</b>. On any other version the scripts do nothing.</p></li>
+        <li><h3 data-i18n="i2.h">Download</h3><p data-i18n="i2.p">Get the release zip and this repository from GitHub.</p></li>
+        <li><h3 data-i18n="i3.h">Connect and copy</h3><p data-i18n="i3.p">Plug the goggles into your computer by USB and follow the guide. About 10 minutes, one time.</p></li>
+        <li><h3 data-i18n="i4.h">Restart the goggles</h3><p data-i18n="i4.p">In about a minute, <b>Analog</b> shows up as the last item of the side menu.</p></li>
+      </ol>
+      <div class="install-cta">
+        <a class="btn btn-primary" href="https://github.com/pdrohm/goggles3-analog-sdr/blob/main/INSTALL.md">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h11l5 5v11H4z"/><path d="M14 4v6h6"/><path d="M8 14h8M8 18h5"/></svg>
+          <span data-i18n="i.guide">Open the install guide</span>
+        </a>
+        <a class="btn" href="https://github.com/pdrohm/goggles3-analog-sdr/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span data-i18n="hero.dl">Download v0.2</span>
+        </a>
+        <p class="fine" data-i18n="i.need">You need a Mac or Linux computer with adb and Python&nbsp;3. The guide has every command, ready to copy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="compat" aria-labelledby="compat-h">
+    <div class="wrap">
+      <h2 class="h2" id="compat-h" data-i18n="c.h">What works today</h2>
+      <div class="compat">
+        <div class="yes">
+          <h3 data-i18n="c.yes">Works</h3>
+          <ul>
+            <li data-i18n="c.y1">Color video from a PAL camera</li>
+            <li data-i18n="c.y2">Native Analog menu</li>
+            <li data-i18n="c.y3">Scan with a 1&nbsp;MHz fine search</li>
+            <li data-i18n="c.y4">Autostart at power-on</li>
+            <li data-i18n="c.y5">Radio watchdog</li>
+            <li data-i18n="c.y6">No-signal snow screen</li>
+            <li data-i18n="c.y7">Analog / digital switch (v0.4 beta)</li>
+          </ul>
+        </div>
+        <div class="not">
+          <h3 data-i18n="c.no">Not yet</h3>
+          <ul>
+            <li data-i18n="c.n1">Other firmware versions</li>
+            <li data-i18n="c.n2">Other goggles (Goggles 3 only)</li>
+            <li data-i18n="c.n3">NTSC from a live drone (works on recordings)</li>
+            <li data-i18n="c.n4">Full 50/60 fields per second (the radio gives ~33 today)</li>
+            <li data-i18n="c.n5">DVR recording</li>
+            <li data-i18n="c.n6">Back to digital without a restart</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 class="h2" id="faq-h" data-i18n="q.h">Questions</h2>
+      <div class="faq">
+        <details><summary data-i18n="q1.q">Do I need an analog module?</summary><p data-i18n="q1.a">No. The mod uses the radio and the antennas already inside the Goggles 3.</p></details>
+        <details><summary data-i18n="q2.q">How is the latency?</summary><p data-i18n="q2.a">From radio data to a ready screen, inside the goggles: about 7&nbsp;ms. With the radio and the display panel we estimate 15 to 30&nbsp;ms in total, plus your camera. A glass-to-glass test is still to do.</p></details>
+        <details><summary data-i18n="q3.q">Can I go back to stock?</summary><p data-i18n="q3.a">Yes. A DJI update or a factory reset removes the mod. The install guide also shows how to remove it by hand.</p></details>
+        <details><summary data-i18n="q4.q">Can it damage my goggles?</summary><p data-i18n="q4.a">It writes nothing to the system, the bootloader or the radio firmware, which keeps the risk low. So far it has been tested on one unit. It is still a hack, so use it at your own risk.</p></details>
+        <details><summary data-i18n="q5.q">Does it work on Goggles 2, N3 or Integra?</summary><p data-i18n="q5.a">Not today. It is built and tested for the Goggles 3 only.</p></details>
+        <details><summary data-i18n="q6.q">Is it free?</summary><p data-i18n="q6.a">Yes. Free and open source, under the AGPL-3.0 license.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="brand"><span class="brand-mark" aria-hidden="true">A</span>Goggles 3 Analog</span>
+    <p data-i18n="ft.credits">Built on the work of <a href="https://github.com/LAP87/OpenDJI">OpenDJI</a>, <a href="https://github.com/morrob955/OpenGoggles">OpenGoggles</a>, <a href="https://github.com/AndriiShramko/shramko-analog-fpv-link">shramko-analog-fpv-link</a> and <a href="https://github.com/grom-labs/toolya">toolya</a>. Thanks to their authors.</p>
+    <p data-i18n="ft.tm">DJI and Goggles are trademarks of DJI. This project is not affiliated with DJI. Use at your own risk.</p>
+    <p><a href="https://github.com/pdrohm/goggles3-analog-sdr/blob/main/LICENSE">AGPL-3.0</a> · <a href="https://github.com/pdrohm/goggles3-analog-sdr" data-i18n="ft.src">Source on GitHub</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- language ---------- */
+  var PT = {
+    "skip": "Pular para o conteúdo",
+    "nav.features": "Recursos",
+    "nav.install": "Instalar",
+    "nav.faq": "Dúvidas",
+    "hero.h1": "FPV <em>analógico</em> dentro do seu DJI Goggles&nbsp;3.",
+    "hero.lead": "Um mod grátis e de código aberto que transforma o rádio do próprio óculos em um receptor analógico de 5,8&nbsp;GHz. Sem módulo, sem antena extra, sem cabo.",
+    "hero.dl": "Baixar v0.2",
+    "hero.gh": "Ver no GitHub",
+    "hero.fine": "A v0.2 é a versão estável. A <a href=\"https://github.com/pdrohm/goggles3-analog-sdr/blob/main/CHANGELOG.md\">v0.4 beta</a> traz a troca analógico / digital.",
+    "screen.rescan": "Buscar de novo",
+    "screen.cap": "Captura real de dentro do óculos: banda F, canal 4 (5800&nbsp;MHz), com cor, 32,3 quadros por segundo.",
+    "stat.lat": "do rádio até a tela, dentro do óculos",
+    "stat.ch": "canais em 6 bandas, buscados para você",
+    "stat.boot": "do botão de ligar até o vídeo analógico",
+    "stat.hw": "hardware extra para comprar",
+    "f1.h": "Ele mora no menu da DJI",
+    "f1.p": "Uma linha nova, <b>Analog</b>, no fim do menu lateral. Escolha banda e canal, busque canais ou feche o vídeo, tudo com os botões do próprio óculos. A escolha fica salva para a próxima vez.",
+    "f1.alt": "A página Analog no menu do DJI Goggles 3: Vídeo analógico, Banda F Fatshark, Canal 4 5800 MHz, Buscar canais, Fechar vídeo analógico.",
+    "f2.h": "Acha o seu drone sozinho",
+    "f2.p": "A busca passa pelas bandas A, B, E, F, R e L e depois faz uma busca fina de 1&nbsp;MHz para cair no canal exato.",
+    "f2.cap": "Os 48 canais da busca, em MHz. Em destaque: F4, o canal da captura lá em cima.",
+    "f2.band": "Banda",
+    "f3.h": "Analógico ou digital. Você escolhe.",
+    "f3.p": "Escolha <b>Vídeo analógico</b> no menu e o analógico liga em uns 15 segundos, sem computador. Voltar ao digital reinicia o óculos. Ao ligar, o óculos lembra o último modo.",
+    "f3.alt": "Tela do óculos trocando para o analógico: 'Ligando o analógico... aguarde uns 20 s' sobre chuvisco cinza.",
+    "f4.h": "Liga sozinho. Se conserta sozinho.",
+    "f4.p": "Ligue o óculos e em cerca de um minuto o analógico está pronto. Se o rádio para de responder, um vigia liga ele de novo. Sem sinal, aparece o chuvisco, como em qualquer receptor analógico.",
+    "f4.alt": "Tela 'SEM SINAL' com chuvisco analógico.",
+    "v.h": "Veja voando",
+    "v.p": "Um vídeo de voo está chegando. Acompanhe o repositório no GitHub para saber quando sair.",
+    "v.osd": "SEM SINAL",
+    "v.soon": "Vídeo em breve",
+    "s.h": "Seguro de propósito",
+    "s1.h": "Só na RAM",
+    "s1.p": "Nada é gravado em <code>/system</code>, <code>/vendor</code>, na partida ou no firmware do rádio. O gancho do rádio fica só na RAM, então desligar o óculos volta o rádio ao original.",
+    "s2.h": "Só recebe",
+    "s2.p": "Ele escuta em 5,8&nbsp;GHz e nunca transmite.",
+    "s3.h": "Fácil de desfazer",
+    "s3.p": "A partida automática só mexe em <code>/cache/upgrade_test</code> e <code>/data/local/tmp</code>. Uma atualização da DJI ou um reset de fábrica apaga tudo.",
+    "i.h": "Instale em 4 passos",
+    "i1.h": "Confira o firmware",
+    "i1.p": "DJI Goggles 3 com firmware <b>01.00.1600</b>. Em outra versão os scripts não fazem nada.",
+    "i2.h": "Baixe",
+    "i2.p": "Baixe o zip da versão e este repositório no GitHub.",
+    "i3.h": "Conecte e copie",
+    "i3.p": "Ligue o óculos no computador pelo USB e siga o guia. Uns 10 minutos, uma vez só.",
+    "i4.h": "Reinicie o óculos",
+    "i4.p": "Em cerca de um minuto, <b>Analog</b> aparece no fim do menu lateral.",
+    "i.guide": "Abrir o guia de instalação",
+    "i.need": "Você precisa de um Mac ou Linux com adb e Python&nbsp;3. O guia tem todos os comandos, prontos para copiar.",
+    "c.h": "O que funciona hoje",
+    "c.yes": "Funciona",
+    "c.y1": "Vídeo com cor de câmera PAL",
+    "c.y2": "Menu Analog nativo",
+    "c.y3": "Busca com ajuste fino de 1&nbsp;MHz",
+    "c.y4": "Partida automática ao ligar",
+    "c.y5": "Vigia do rádio",
+    "c.y6": "Tela de chuvisco sem sinal",
+    "c.y7": "Troca analógico / digital (v0.4 beta)",
+    "c.no": "Ainda não",
+    "c.n1": "Outras versões de firmware",
+    "c.n2": "Outros óculos (só Goggles 3)",
+    "c.n3": "NTSC com drone ao vivo (funciona em gravações)",
+    "c.n4": "50/60 campos por segundo (o rádio entrega ~33 hoje)",
+    "c.n5": "Gravação (DVR)",
+    "c.n6": "Voltar ao digital sem reiniciar",
+    "q.h": "Dúvidas",
+    "q1.q": "Preciso de um módulo analógico?",
+    "q1.a": "Não. O mod usa o rádio e as antenas que já estão dentro do Goggles 3.",
+    "q2.q": "E o atraso (latência)?",
+    "q2.a": "Dos dados do rádio até a tela pronta, dentro do óculos: uns 7&nbsp;ms. Somando o rádio e o painel, a estimativa é de 15 a 30&nbsp;ms no total, mais a câmera. A medição de ponta a ponta ainda vai ser feita.",
+    "q3.q": "Dá para voltar ao original?",
+    "q3.a": "Dá. Uma atualização da DJI ou um reset de fábrica remove o mod. O guia de instalação também mostra como remover à mão.",
+    "q4.q": "Pode estragar meu óculos?",
+    "q4.a": "Ele não grava nada no sistema, na partida nem no firmware do rádio, o que deixa o risco baixo. Até agora foi testado em um óculos. Ainda é um hack, então use por sua conta e risco.",
+    "q5.q": "Funciona no Goggles 2, N3 ou Integra?",
+    "q5.a": "Hoje não. Ele foi feito e testado só para o Goggles 3.",
+    "q6.q": "É de graça?",
+    "q6.a": "É. Grátis e de código aberto, com licença AGPL-3.0.",
+    "ft.credits": "Feito sobre o trabalho de <a href=\"https://github.com/LAP87/OpenDJI\">OpenDJI</a>, <a href=\"https://github.com/morrob955/OpenGoggles\">OpenGoggles</a>, <a href=\"https://github.com/AndriiShramko/shramko-analog-fpv-link\">shramko-analog-fpv-link</a> e <a href=\"https://github.com/grom-labs/toolya\">toolya</a>. Obrigado aos autores.",
+    "ft.tm": "DJI e Goggles são marcas da DJI. Este projeto não tem ligação com a DJI. Use por sua conta e risco.",
+    "ft.src": "Código no GitHub"
+  };
+  var OSD = {
+    en: { scan: "SCANNING", fine: "FINE SCAN", color: "COLOR" },
+    pt: { scan: "BUSCANDO", fine: "BUSCA FINA", color: "COR" }
+  };
+  var lang = "en";
+
+  function setLang(next) {
+    lang = next === "pt" ? "pt" : "en";
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+      el.innerHTML = lang === "pt" && PT[k] ? PT[k] : el.dataset.en;
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-alt");
+      if (el.dataset.enAlt === undefined) el.dataset.enAlt = el.alt;
+      el.alt = lang === "pt" && PT[k] ? PT[k] : el.dataset.enAlt;
+    });
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    });
+    if (!scanning) showLocked();
+    try { localStorage.setItem("g3a-lang", lang); } catch (e) {}
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.dataset.lang); });
+  });
+
+  /* ---------- the hero screen: scan, fine search, lock ---------- */
+  var BANDS = [
+    ["A", [5865, 5845, 5825, 5805, 5785, 5765, 5745, 5725]],
+    ["B", [5733, 5752, 5771, 5790, 5809, 5828, 5847, 5866]],
+    ["E", [5705, 5685, 5665, 5645, 5885, 5905, 5925, 5945]],
+    ["F", [5740, 5760, 5780, 5800, 5820, 5840, 5860, 5880]],
+    ["R", [5658, 5695, 5732, 5769, 5806, 5843, 5880, 5917]],
+    ["L", [5362, 5399, 5436, 5473, 5510, 5547, 5584, 5621]]
+  ];
+  var screen = document.getElementById("screen");
+  var canvas = document.getElementById("snow");
+  var osdCh = document.getElementById("osd-ch");
+  var osdFps = document.getElementById("osd-fps");
+  var osdState = document.getElementById("osd-state");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var scanning = false, raf = 0;
+
+  /* The scan follows real elapsed time (not a chain of timers), so a throttled background tab
+     cannot stretch it: when the tab comes back, it jumps to where it should be. */
+  var STEPS = [], TOTAL = 0;
+  BANDS.forEach(function (b) {
+    b[1].forEach(function (f, i) { STEPS.push({ at: TOTAL, ch: b[0] + (i + 1), mhz: f, kind: "scan" }); TOTAL += 34; });
+  });
+  [5796, 5797, 5798, 5799, 5800].forEach(function (f) { STEPS.push({ at: TOTAL, ch: "F4", mhz: f, kind: "fine" }); TOTAL += 120; });
+  TOTAL += 160;
+
+  function noiseOn(cv) {
+    var ctx = cv.getContext("2d");
+    var img = ctx.createImageData(cv.width, cv.height);
+    var px = new Uint32Array(img.data.buffer);
+    var s = 0x9e3779b9;
+    return function draw() {
+      for (var i = 0; i < px.length; i++) {
+        s ^= s << 13; s ^= s >>> 17; s ^= s << 5;
+        var v = (s >>> 24) & 255;
+        px[i] = 0xff000000 | (v << 16) | (v << 8) | v;
+      }
+      ctx.putImageData(img, 0, 0);
+    };
+  }
+  var drawSnow = noiseOn(canvas);
+
+  function showLocked() {
+    osdCh.innerHTML = "<b>F4</b> 5800 MHZ";
+    osdFps.textContent = OSD[lang].color + "  32.3 FPS";
+    osdState.textContent = "";
+  }
+
+  function lock() {
+    scanning = false;
+    cancelAnimationFrame(raf);
+    screen.classList.remove("scanning");
+    screen.classList.add("locked");
+    showLocked();
+  }
+
+  function scan() {
+    if (reduce.matches) { lock(); return; }
+    cancelAnimationFrame(raf);
+    scanning = true;
+    screen.classList.remove("locked");
+    screen.classList.add("scanning");
+    osdFps.textContent = "";
+    var t0 = 0, shown = -1;
+    raf = requestAnimationFrame(function frame(now) {
+      if (!t0) t0 = now;
+      var t = now - t0;
+      if (t >= TOTAL) { lock(); return; }
+      var i = shown < 0 ? 0 : shown;
+      while (i + 1 < STEPS.length && STEPS[i + 1].at <= t) i++;
+      if (i !== shown) {
+        shown = i;
+        osdCh.innerHTML = "<b>" + STEPS[i].ch + "</b> " + STEPS[i].mhz + " MHZ";
+        osdState.textContent = OSD[lang][STEPS[i].kind];
+      }
+      drawSnow();
+      raf = requestAnimationFrame(frame);
+    });
+  }
+
+  /* Start only when someone can see it: a tab opened in the background scans when it is shown. */
+  function scanWhenVisible() {
+    if (!document.hidden) { scan(); return; }
+    document.addEventListener("visibilitychange", function once() {
+      if (document.hidden) return;
+      document.removeEventListener("visibilitychange", once);
+      scan();
+    });
+  }
+
+  document.getElementById("rescan").addEventListener("click", scan);
+
+  /* ---------- video slot ---------- */
+  var vf = document.getElementById("video-frame");
+  var yt = (vf.dataset.youtube || "").trim();
+  var mp4 = (vf.dataset.mp4 || "").trim();
+  if (yt) {
+    vf.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt) +
+      '" title="Goggles 3 Analog flight video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';
+  } else if (mp4) {
+    var v = document.createElement("video");
+    v.src = mp4; v.controls = true; v.playsInline = true; v.preload = "metadata";
+    vf.innerHTML = ""; vf.appendChild(v);
+  } else {
+    noiseOn(document.getElementById("video-snow"))();
+  }
+
+  /* ---------- start ---------- */
+  var saved = null;
+  try { saved = localStorage.getItem("g3a-lang"); } catch (e) {}
+  var nav = (navigator.language || "").toLowerCase();
+  setLang(saved || (nav.indexOf("pt") === 0 ? "pt" : "en"));
+  scanWhenVisible();
+})();
+</script>
+</body>
+</html>

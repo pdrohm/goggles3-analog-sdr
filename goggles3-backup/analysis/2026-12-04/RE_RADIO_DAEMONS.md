@@ -208,7 +208,7 @@ linked / no liveview mode). They are opened by `dji_media_server`, which did not
 ## Q2. Capture, scan, AMT and debug features
 
 Scope: static read only (strings, rabin2, llvm-objdump, xz-decoded `.gnu_debugdata` MiniDebugInfo symbol tables). No binary was run.
-Root `fs/` = `~/Documents/Pedro/drone/goggles3-backup/analysis/2026-12-04/fs`.
+Root `fs/` = `~/Documents/Pedro/goggles3-analog-sdr/goggles3-backup/analysis/2026-12-04/fs`.
 Work files: `/private/tmp/claude-501/s/020520739215/scratchpad/q2s/` (string dumps, disassembly, extracted symbol ELFs).
 
 ### 0. Short answer

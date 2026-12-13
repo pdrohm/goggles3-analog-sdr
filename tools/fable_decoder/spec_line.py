@@ -2,7 +2,7 @@ import sys, numpy as np
 sys.path.insert(0,'tools/fable_decoder'); import paldec as P, fd2
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from scipy import signal
-ref=np.load('resultados/casa1/ref_field.npy'); R=fd2.R
+ref=np.load('results/home1/ref_field.npy'); R=fd2.R
 files=[R+'r4m/p0c_1.iq',R+'r4m/p0c_3.iq',R+'r4m/p0c_2.iq',R+'r4m/p0c_4.iq']
 fr=110
 fig,ax=plt.subplots(len(files),2,figsize=(20,4*len(files)))
@@ -18,4 +18,4 @@ for j,f in enumerate(files):
         S=np.fft.fftshift(S,axes=0); f_=np.fft.fftshift(f_)
         ax[j,ln].imshow(10*np.log10(S+1e-6),aspect='auto',origin='lower',extent=[0,1100,f_[0],f_[-1]],vmin=10*np.log10(S.max())-35,vmax=10*np.log10(S.max()))
         ax[j,ln].set_title(f"{f.split('/')[-1]} lane{ln} field row {rows[k]} corr={s['corr']:.2f}")
-plt.tight_layout(); plt.savefig('resultados/casa1/spec_line.png',dpi=60)
+plt.tight_layout(); plt.savefig('results/home1/spec_line.png',dpi=60)

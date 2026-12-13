@@ -3,14 +3,14 @@
 Every item here was measured or read in code/config. Hardware/firmware for all items unless said otherwise:
 **Goggles 3 `e3t_zv902`, firmware 01.00.1600, build 38460, radio profile `za530_pro`, one unit.**
 Transmitter for RF items: one analog VTX, band F channel 4 (5800 MHz nominal), 25 mW, PAL camera.
-"placar (N)" = `resultados/casa2/placar.md` section N (pt-BR). Line numbers are for the files as committed on 2026-12-12.
+"placar (N)" = `results/home2/test-log.md` section N (pt-BR). Line numbers are for the files as committed on 2026-12-12.
 
 ## A. Device access and boot
 
 **F-01 Root ADB through DUML, temporary.** `goggles3-backup/scripts/duml_adb_enable.py --enable --i-approve`
 (toolya DUML `0x07/0x64`) gives `adb` root (`u:r:su:s0`, ADB serial `987654321ABCDEF`) until power-off.
 On USB I/O error: `clear_halt` endpoints `0x04`/`0x85` on interface 4. Wait for ≥ 4 USB interfaces and ~30 s of
-stable USB after power-on. Evidence: every session log; PLANO-ANALOGICO Fase A item 3.
+stable USB after power-on. Evidence: every session log; docs/plans/analog-plan.md Fase A item 3.
 
 **F-02 SELinux permissive in RAM by one guarded byte.** `busybox devmem 0x17B6648 32` reads `0x01000100`
 (`selinux_state`); `busybox devmem 0x17B6649 8 0x00` → `0x01000000`, `getenforce` = Permissive, lost at power-off.
@@ -50,11 +50,11 @@ own note). Evidence: placar (21), read-only study of the backup.
 **F-08 OpenDJI's hook works unchanged on build 38460.** OMC word `0x894` = `0004b95c 0000a625` (same as 32055),
 L1C `0x71047084` = `0a8009eb`, the 9 hook functions at the same addresses. Bring-up: hook `usb0bulk10 OPEN OK`,
 `2ca3:1020` at 5000 Mbps, PONG before and after `dji_sdrs_agent` restart. Evidence: `s2_plain/` (private dump),
-`resultados/passo5_bringup2.log`. Note: OpenDJI calls build 32055 "1400"; shramko calls it "1600" — the build
+`results/step5_bringup2.log`. Note: OpenDJI calls build 32055 "1400"; shramko calls it "1600" — the build
 number is the reliable id.
 
 **F-09 Hook blocks TX; O4 does not link while the hook runs.** Without the hook the O4 links normally.
-Evidence: PLANO-ANALOGICO passo 6.
+Evidence: docs/plans/analog-plan.md passo 6.
 
 **F-10 Bring-up must use the `za530_pro` stage dir** although `/cali/sdr/nvram/pigeon_current_type` reads `wa520`.
 Evidence: comment and code in `build/autostart/bringup_on.sh` (from OpenGoggles, "verified 2026-12-08").
@@ -242,7 +242,7 @@ LoadMenuDataSource(menuDef))`. Our page: class `DuThemedControlsLevel2Menu`, own
 `MxBindableMenuItemActionValue` made by `EwNewObjectIndirect`; row kind at +0x90 = 18 (action; 0 = label crashes in
 `MxBindableLabelMenuItem_InitializeWithData`). Menu owner at +0x30 (0 = closed; BACK does not call Dismiss).
 Icon via `EwLoadResource(&res, __vmt_ResourcesBitmap)`, `DuImageQuickBarWifiScreen`. Evidence: placar (20),
-`build/mods3x/mods/menu-inject/menu_inject.c`, `versoes/2026-12-11c_menu_nativo/`.
+`build/mods3x/mods/menu-inject/menu_inject.c`, `versions/2026-12-11c_native_menu/`.
 
 **F-46 Fake/static EW objects crash the garbage collector** (`EwReclaimMemory`): use real objects + `EwLockObject`.
 **F-47** Screen capture works only in-process (dmabuf copy, `ui-shot`); `/proc/<pid>/mem` cannot read dmabufs.
@@ -260,9 +260,9 @@ tested. **F-49** Restarting the modded UI many times < 30 s apart trips the load
 | "bw 5 moves the video 5 MHz lower" | placar (11) | Wrong, corrected in placar (12): the video is ~10 MHz low in both modes (F-12). |
 | "Radio-side delay 1–6 ms (estimate)" | placar (22) | Measured 6–9 ms (F-25). |
 | "Interlace offset ~0.4 rows" | Fable analysis idea 8 | Re-measured ~0.2 rows (F-37). |
-| "Hook proven only on 32055 = '1400'" vs shramko "1600" | PLANO-ANALOGICO | Naming conflict only; see F-08. |
-| README image `docs/sem_sinal.png` | `README.md` line 8 | File was missing; added in this handoff (copy of `versoes/2026-12-11d_partida_automatica/sem_sinal.png`). |
-| `resultados/casa2/cor_C_20_capturas.png`, `resultados/casa2/c2/c_canvas43.ppm` | `build/fstream/test.sh` regenerates them | The committed copies are v0.2-era outputs; running `test.sh` with v0.3 defaults rewrites them (working-folder copies are newer). |
+| "Hook proven only on 32055 = '1400'" vs shramko "1600" | docs/plans/analog-plan.md | Naming conflict only; see F-08. |
+| README image `docs/no_signal.png` | `README.md` line 8 | File was missing; added in this handoff (copy of `versions/2026-12-11d_v0.1_autostart/sem_sinal.png`). |
+| `results/home2/cor_C_20_capturas.png`, `results/home2/c2/c_canvas43.ppm` | `build/fstream/test.sh` regenerates them | The committed copies are v0.2-era outputs; running `test.sh` with v0.3 defaults rewrites them (working-folder copies are newer). |
 
 ## F. Astra offline follow-up (2026-12-12)
 

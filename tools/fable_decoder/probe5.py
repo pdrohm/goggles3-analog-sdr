@@ -1,6 +1,6 @@
 import sys,numpy as np
 from paldec import *
-R='~/Documents/Pedro/drone/resultados/passo7_iq/r4m/'
+R='~/Documents/Pedro/goggles3-analog-sdr/results/step7_iq/r4m/'
 for name in ('p0c_6','p0c_3'):
   lanes=load(R+name+'.iq')
   for li in (0,1):

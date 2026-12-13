@@ -1,6 +1,6 @@
 import sys,numpy as np
 from paldec import *
-R='~/Documents/Pedro/drone/resultados/passo7_iq/r4m/'
+R='~/Documents/Pedro/goggles3-analog-sdr/results/step7_iq/r4m/'
 name,row='p0c_6',125
 lanes=load(R+name+'.iq'); o=decode(R+name+'.iq',verbose=False)
 s=int(o['ph']+row*o['L'])

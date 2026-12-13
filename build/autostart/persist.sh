@@ -62,9 +62,14 @@ if [ -f $D/autostart-off ]; then log "autostart-off: nada ligado"; exit 0; fi
   fi
   sleep 15
 
+  # v0.4: modo da partida (odji/modo, escolhido no menu; sem o arquivo = analog).
+  MODO=$(cat $D/modo 2>/dev/null)
+  [ "$MODO" = digital ] || MODO=analog
+
   # 3a) Tela com mods. Volta à tela stock se morrer em 10 s.
   if [ -f $D/ui/libodji_loader.so ] && [ -f $D/ui/mods/mod_menu_inject.so ]; then
     rm -f $D/sdr-view-off $D/analog-on $D/overlay-on $D/video-stop $D/ui-shot-on
+    [ "$MODO" = digital ] && touch $D/video-stop $D/sdr-view-off   # digital: sem o vídeo analógico na tela
     setprop dji.glasses_service 0
     kill $(pidof dji_glasses) 2>/dev/null
     i=0; while pidof dji_glasses >/dev/null && [ $i -lt 50 ]; do sleep 0.1; i=$((i+1)); done
@@ -82,9 +87,14 @@ if [ -f $D/autostart-off ]; then log "autostart-off: nada ligado"; exit 0; fi
     log "mods ausentes: tela stock"
   fi
 
-  # 3b) Rádio: gancho na RAM do Sparrow2 + receptor.
+  # v0.4: ajudante da troca analógico / digital pelo menu.
+  [ -f $D/autostart/modo.sh ] && setsid sh $D/autostart/modo.sh </dev/null >/dev/null 2>&1 &
+
+  # 3b) Rádio: gancho na RAM do Sparrow2 + receptor (só no modo analog).
   sleep 5
-  if [ -f $D/autostart/bringup_on.sh ]; then
+  if [ "$MODO" = digital ]; then
+    log "modo digital: rádio stock (menu Analog > Vídeo analógico liga o analógico)"
+  elif [ -f $D/autostart/bringup_on.sh ]; then
     /system/bin/sh $D/autostart/bringup_on.sh
     log "bringup rc=$?"
   fi

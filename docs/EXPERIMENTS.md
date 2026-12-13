@@ -1,7 +1,7 @@
 # Experiments log
 
 Chronological. Each entry: goal → procedure/commands → expected vs actual → artifacts → how to reproduce.
-"WP" = working project `~/Documents/Pedro/drone/` (paths are the same in this repo unless marked *private*).
+"WP" = this folder, `~/Documents/Pedro/goggles3-analog-sdr/` (items marked *private* are in `.gitignore`).
 Private artifacts (recordings, dumps) are listed with checksums in `docs/ARTIFACTS.md`.
 Device steps were each approved by the owner at the time. **Do not re-run device steps without new approval.**
 
@@ -24,8 +24,8 @@ Common device prelude (all device experiments): goggles on + USB → `duml_adb_e
 ## 2026-12-09 — Phase A (Mac only) and first device steps
 
 - **E-01 shramko decoder on the Mac.** Built `cvbs_snap` (clang), ran on shramko's 5 NTSC recordings: `s8_1+s8_6`
-  240/240 lines, readable OSD (`resultados/s8.png`, `resultados/t.png`) = same as their README.
-- **E-02 shramko streaming decoder** (`referencias/shramko-handoff`, branch `wip/stream-lanes-handoff`, commit
+  240/240 lines, readable OSD (`results/s8.png`, `results/t.png`) = same as their README.
+- **E-02 shramko streaming decoder** (`references/shramko-handoff`, branch `wip/stream-lanes-handoff`, commit
   `accec39`): 29/29 tests pass; hard synthetic stream 125/125 frames right.
 - **E-03 Render optimisation patch** `patches/cvbs_stream-render-fir.patch` (`-DCVS_RENDER_FIR=1`): Mac 1.82 → 1.46
   ns/sample (−20 %), PSNR vs old 41.5–57.7 dB; on the goggles (A55 CPU2, 1.2 GHz) 26.6 → 23.6 ns/sample
@@ -37,17 +37,17 @@ Common device prelude (all device experiments): goggles on + USB → `duml_adb_e
   decrypted AP ITCM → `s2_plain/` (*private*). `0x894` = `0004b95c 0000a625`, L1C `0x71047084` = `0a8009eb`,
   9 hook functions at the same addresses → no port needed (F-08).
 - **E-06 Step 5: first hook bring-up** `ODJI_PRODUCT=e3t_zv902 python3 s2_ap_bringup.py` → OPEN OK, PONG
-  (`resultados/passo5_bringup2.log`; 1st try failed on an adb "Broken pipe" during LK). Scan 5650–5950 MHz
-  (`passo5_scan.log`): noise rms 2–4, Wi-Fi bursts 60–120. `ant 0a3b g3`: 4 live chains.
+  (`results/step5_bringup2.log`; 1st try failed on an adb "Broken pipe" during LK). Scan 5650–5950 MHz
+  (`step5_scan.log`): noise rms 2–4, Wi-Fi bursts 60–120. `ant 0a3b g3`: 4 live chains.
 - **E-07 Step 6: O4 drone** (digital) → not visible; noise equal drone on/off; with hook the O4 does not link (F-09).
 
 ## 2026-12-10 — Step 7 (friend's house, first real analog VTX: F4 5800 MHz, 25 mW, PAL)
 
 - **E-08 OpenDJI daemon** `s2_sdr_daemon --analog 5800 --frames 4 --ppm` → `ANALOG RX OK sig=-34dBm hsync=165 vsync=4
-  cvbs=1` but said NTSC; picture `resultados/passo7_a5800.png`: shapes visible, bad H-sync, noisy bottom half.
-  5795: −50 dBm, cvbs=0. Logs `resultados/passo7_*`.
-- **E-09 Raw captures at 4 m** (`resultados/passo7_iq/r4m/`, `raw/`, *private* `.iq`): new Python decoder
-  `tools/fable_decoder/paldec.py` → **clean PAL field 288/288** (`resultados/passo7_fable/r4m_field.png`).
+  cvbs=1` but said NTSC; picture `results/step7_a5800.png`: shapes visible, bad H-sync, noisy bottom half.
+  5795: −50 dBm, cvbs=0. Logs `results/step7_*`.
+- **E-09 Raw captures at 4 m** (`results/step7_iq/r4m/`, `raw/`, *private* `.iq`): new Python decoder
+  `tools/fable_decoder/paldec.py` → **clean PAL field 288/288** (`results/step7_fable/r4m_field.png`).
   Found: PAL (983.04 samples/line), SNR ~30 dB, carrier 2–3 MHz off-centre, filter cuts sync → amplitude dip used as
   H-sync. shramko `cvbs_snap` (NTSC only) and OpenDJI legacy decoder gave noise.
 - **E-10 Tune 2 MHz lower** (`tune 0a34`/`0a33`, `r2mb/`): sync locks but picture worse (snow near centre);
@@ -64,14 +64,14 @@ Common device prelude (all device experiments): goggles on + USB → `duml_adb_e
   125–500), both antennas change together → not antenna switching, not DMA timing; "RHO" = high-gain clipping.
 - **E-13 New streaming C decoder** `build/fstream/` (Hilbert half-band + decimate 2 + product + FIR + atan2):
   Mac 5–7 ns/sample (paldec.c 20). High-gain "fold" trick (sum the mirrored side) recovers clipped captures;
-  low gain: narrow filter + DC null gives a blurred picture. Results `resultados/casa1/`.
+  low gain: narrow filter + DC null gives a blurred picture. Results `results/home1/`.
 - **E-14 PAL burst exists** in the discriminator output (`burst_disc.py`): coherence lag-2 0.84 (F-32).
   `color_proto.py` locks but wrong colours at first. `sim_burst.py`: centred tuning or wider filter → stronger burst.
 
 ## 2026-12-10 — Home session 2 (Mac): colour; then device session (drone on)
 
 - **E-15 Colour in C** (`cfg.color=1`): synthetic bars hue error ≤ 3°, 6 real MID captures all pairs agree, 0 wrong
-  signs (`resultados/casa2/cor_C_20_capturas.png`). Key fixes: full-rate burst, crystal +38…44 Hz, inverted burst,
+  signs (`results/home2/cor_C_20_capturas.png`). Key fixes: full-rate burst, crystal +38…44 Hz, inverted burst,
   30 kHz high-pass, 5.4 MHz junk gate, 4-line average (F-32…F-34). Cost 7.5 vs 5.3 ns/sample (Mac).
 - **E-16 Regression/robust loop** `test.sh` + `robust.sh` (rounds 1–2): ASan/UBSan clean; `acq_consistent()` → drone
   off 1497 lines/1 false V-sync → 0/0; LOW 0.551 → 0.618.
@@ -83,7 +83,7 @@ Common device prelude (all device experiments): goggles on + USB → `duml_adb_e
   104 vs 31 ns (F-15).
 - **E-20 Device: `demodf8` v1–v4** (`CMD_IQ_DEMOD_F8`): 3.9 → 7.4 → 12.0 MB/s (1 task) → 12.28 (2 tasks, prio 27)
   → 11.9 MB/s prio 30/31, 85 laps in 10.7 s; content validated with the drone on: clean consecutive fields
-  (`resultados/casa2/f8_crude.png`, `f8_crude2.png`; recordings `rec3/f8on*/`). Did not help: bigger queue,
+  (`results/home2/f8_crude.png`, `f8_crude2.png`; recordings `rec3/f8on*/`). Did not help: bigger queue,
   16/64 KiB chunks, queue in SHARERAM or LK SRAM, priorities 26/27 and 30/31. Crashes: F-19. Snapshots of the
   hook: `s2_ap_hook.c.single`, `.prio26`, `.lkqueue`, `.queue733_crashed`.
   Reproduce: `cd build/hookx && HOOK_DEFS="-DHOOK_PRIO=0x1eu" ./build.sh`; on device after bring-up:
@@ -97,7 +97,7 @@ Common device prelude (all device experiments): goggles on + USB → `duml_adb_e
 - **E-22 Device: `--stream` live** (drone on, B&W): first 15–22 fields/s with the decoder reading only 44–75 %
   (A55 129 ns/sample B&W); after reader process + one-pass filters + `--ph-lin`: 27–34 fields/s, decode 84–92 %
   (`p3_stream_rapido.log`, `live_fluxo_pb_1.png`). Owner: "much smoother, still a lot of noise, no colour".
-- **E-23 Stream-noise analysis** (Mac, `tools/fluxo_ruido/`): noise = low-gain blocks (F-20); hook's 6-bit table is
+- **E-23 Stream-noise analysis** (Mac, `tools/noise_stream/`): noise = low-gain blocks (F-20); hook's 6-bit table is
   not the cause (`lowq.py`); antenna sum helps in high gain 0.84 → 0.92. Decoder fixes tried: impulse filter
   `ph_imp` (kept, OFF), click remover (rejected), stronger low-pass `FPV_POST=2` (rejected), black-level adoption
   (kept: bad pixels −0.3…−0.9 points).
@@ -124,7 +124,7 @@ Common device prelude (all device experiments): goggles on + USB → `duml_adb_e
 
 - **E-30 `bw 5` (20 MHz)** (owner: "do the tests you need"): recording 1.2 % bad pixels (vs 4.5) but live stops
   (F-26). Hook `ds` mode (1 sample of 2), `s2_usb3_ctl f8run … <file> <bw>`; daemon `--bw5` (do not use).
-  Tools `tools/fluxo_ruido/bw5hist.py`, `bw5to4.py`. Rearm watchdog in hook (`.before-rearm`), slot experiments.
+  Tools `tools/noise_stream/bw5hist.py`, `bw5to4.py`. Rearm watchdog in hook (`.before-rearm`), slot experiments.
 - **E-31 Centre sweep in `bw 4`** (nf `a28`…`a36`, recordings `rec3/centro/*.rec`): +20 dB at `a2c`–`a2e` (F-12).
   Live `--centre` (then 10 MHz): 50–55 fields/burst, 47–50 with colour (`st_live30.log`, `live_centro_1.png`).
 - **E-32 Saturation at centre** → gain 0 (`gain_g0.sh`, `gain_g5.sh`): 16000–17700 lines in every burst
@@ -133,21 +133,21 @@ Common device prelude (all device experiments): goggles on + USB → `duml_adb_e
 - **E-33 Raw I/Q at centre** (`streamraw … 4 1`; beware ±32768 junk samples at joins) → DC canceller (F-13);
   `--centre` set to 8 MHz (`a2e`); own AGC `--agc` (gain 3–6, peak 600–990 live; `st_live36.log`).
 - **E-34 Colour "strong-weak"** (`FPV_CDBG=1`, `a2e_b.rec`): burst amplitude filter fixed (F-35); `--sat 130`
-  (`st_live37.log`, `live_centro_5_cor_firme.png`). Snapshot `versoes/2026-12-11_centro8_agc_cor_firme/`.
+  (`st_live37.log`, `live_centro_5_cor_firme.png`). Snapshot `versions/2026-12-11a_centre8_agc_steady_color/`.
 - **E-35 Blinks**: `--stream-mib 64` (4.4 s commands) fewer restarts but slow AGC; real fix: clock-based gap
   (`fpv_rec_gap`) + keep old pixels in rows without data → `lost=0` (`st_live41.log`). Snapshot
-  `versoes/2026-12-11b_sem_piscar/`. Test on Mac: `FPV_GAP=start,cut,mode`.
+  `versions/2026-12-11b_no_flicker/`. Test on Mac: `FPV_GAP=start,cut,mode`.
 - **E-36 Channel scan** in stream mode: `echo 'search common' >> odji/analog.cmd` → `SCAN DONE: ch=47 hits=0`
   (drone off), `odji/scan-results.txt`; gain fixed 10 during scan. Later 1 MHz fine scan: hits F4 (not A4/B4).
 - **E-37 Overlay 5D menu** (`mod_analog_menu.so` + `mod_input_guard.so`, NDK 28): draws on G3 (`menu_g3_1.png`);
   real 5D keys untested.
 - **E-38 Native DJI menu** (`mod_menu_inject.so` port): "ODJI" → "Analog" row + native page; crashes found and
-  fixed (F-45, F-46); tested with injected keys + in-process screenshots. Snapshot `versoes/2026-12-11c_menu_nativo/`.
+  fixed (F-45, F-46); tested with injected keys + in-process screenshots. Snapshot `versions/2026-12-11c_native_menu/`.
 - **E-39 Autostart** (owner "sim"): `persist.sh` + `bringup_on.sh` on device; cold boot 425: all up ~55 s after
   `persist.sh`. Fixes: menu Owner thread (video back after BACK), decoder reset after 3 empty bursts, 6 MiB bursts and
-  −9/−6/−3 gain steps, "SEM SINAL" snow screen. **v0.1.0** = `versoes/2026-12-11d_partida_automatica/`.
+  −9/−6/−3 gain steps, "SEM SINAL" snow screen. **v0.1.0** = `versions/2026-12-11d_v0.1_autostart/`.
 - **E-40 v0.2** (row-band drawing, RAM canvas, view-mod copy, watchdog): see CHANGELOG; cold boot 429 test: receiver
-  frozen on purpose 20:33:32, video back 20:34:24 (52 s). **v0.2.0** = `versoes/2026-12-11e_v0.2_linha_a_linha/`,
+  frozen on purpose 20:33:32, video back 20:34:24 (52 s). **v0.2.0** = `versions/2026-12-11e_v0.2_row_by_row/`,
   tag `v0.2.0`.
 
 ## 2026-12-12 — Power-off check, deep analysis, v0.3
@@ -161,7 +161,7 @@ Common device prelude (all device experiments): goggles on + USB → `duml_adb_e
   `declick.py`; `interl.py`; `spec.py`, `rawpsd.py`, `wall*.py`, `crop*.py`, `mont.py`, `sf2png.py` helpers).
 - **E-44 Weak-signal bench, v0.2 vs v0.3 decoder** (Mac). Make noisy copies of the clean recording:
   ```sh
-  T=tools/an_2026-12-12; R=resultados/casa2/rec3/centro/f8rec_bw4_a2e.rec   # private input
+  T=tools/an_2026-12-12; R=results/home2/rec3/centro/f8rec_bw4_a2e.rec   # private input
   for c in 40 20 16 13 11 9 7 5 3; do python3 $T/mknoise.py $R /tmp/n$c.rec $c; done
   cd build/fstream
   L="FPV_STREAM=1 FPV_PH8=1 FPV_F8H=1 FPV_OFF=0 FPV_PHLIN=1 FPV_PHWIDE=1 FPV_PHHOLD=1 FPV_COLOR=1"

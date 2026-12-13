@@ -1,71 +1,82 @@
-# Goggles 3 analógico (v0.2)
+# Goggles 3 Analog
 
-Receptor de vídeo **analógico 5.8 GHz** dentro do **DJI Goggles 3**, usando o próprio rádio do óculos
-(Sparrow2). Sem receptor externo, sem módulo extra: o óculos recebe o drone analógico sozinho.
+**English** · [Português (Brasil)](README.pt-BR.md)
 
-*English below.*
+Analog **5.8 GHz FPV receiver inside the DJI Goggles 3**, using the goggles' own radio (Sparrow2).
+No external receiver, no module, no extra antenna: the goggles receive your analog quad by themselves.
 
-![SEM SINAL](docs/sem_sinal.png)
+**Website:** https://pdrohm.github.io/goggles3-analog-sdr/ · **Install:** [INSTALL.md](INSTALL.md) ·
+**Changes:** [CHANGELOG.md](CHANGELOG.md)
 
-## O que funciona na v0.2
+![The native Analog menu inside the DJI Goggles 3](site/img/menu.jpg)
 
-- Vídeo analógico NTSC/PAL **com cor** na tela do óculos. O rádio entrega ~33 campos/s; todos vão para a tela.
-- **Atraso baixo** (v0.2): a imagem vai para a tela linha a linha, ~7 ms dentro do óculos (v0.1: ~30 ms).
-- **Vigia do rádio** (v0.2): se o rádio para de responder, ele é ligado de novo sozinho (~1 minuto).
-- Linha **"Analog"** no menu lateral da DJI, com página própria: Vídeo analógico, Banda, Canal,
-  Buscar canais, Fechar vídeo.
-- **Busca automática** de banda e canal (bandas A, B, E, F, R, L), com busca fina de 1 MHz para achar o
-  canal certo.
-- **Partida automática**: liga o óculos e, em ~1 minuto, o modo analógico sobe sozinho, sem PC.
-- Controle de ganho rápido (sinal forte de perto) e tela **"SEM SINAL"** com chuvisco quando o sinal cai.
-- O vídeo pausa com o menu da DJI aberto e volta quando o menu fecha.
+## Versions
 
-Testado só no **Goggles 3, firmware 01.00.1600 (build 38460)**.
+| Version | State | Highlights |
+|---|---|---|
+| **v0.2** | stable, [release zip](https://github.com/pdrohm/goggles3-analog-sdr/releases/latest) | color video, ~7 ms drawing, radio watchdog |
+| v0.3 | beta, in `build/` | color that holds with a weak signal |
+| v0.4 | beta, in `versions/2026-12-12_v0.4_mode_switch/` | switch analog / digital from the menu, no computer |
 
-## Segurança
+## What works
 
-- **Nada é gravado em `/system`, `/vendor`, partida ou firmware do rádio.** O gancho do rádio fica só na
-  RAM; desligar o óculos volta o rádio ao original.
-- A partida automática grava só em `/cache/upgrade_test/` (3 arquivos) e `/data/local/tmp/`.
-  Uma atualização da DJI ou reset de fábrica apaga tudo.
-- Só recebe. Nunca transmite.
-- Use por sua conta e risco. Projeto independente, sem ligação com a DJI.
+- Analog video **in color** on the goggles screen (PAL camera tested live; NTSC tested on recordings only).
+  The radio delivers ~33 fields/s, and all of them are drawn.
+- **Low latency:** the picture is drawn row by row, ~7 ms inside the goggles from radio data to a ready screen.
+- **Native "Analog" entry** in the DJI side menu: analog video, band, channel, scan, close video.
+- **Automatic scan** of bands A, B, E, F, R and L, with a 1 MHz fine search to find the exact channel.
+- **Autostart:** power the goggles on and analog is ready in about a minute, no computer.
+- **Radio watchdog:** if the radio stops answering, it is started again (~1 minute).
+- Fast gain control (strong signal up close) and a **"SEM SINAL"** (no signal) snow screen.
+- The video pauses while the DJI menu is open and comes back when it closes.
+- **v0.4 beta:** turn analog on from the menu in ~15 s; going back to digital restarts the goggles; boot
+  remembers the last mode.
 
-## Como funciona (resumo)
+Tested only on **Goggles 3, firmware 01.00.1600 (build 38460)**. The scripts do nothing on any other build.
 
-1. `tools/` + `goggles3-backup/scripts/duml_adb_enable.py`: liga ADB root pelo USB (DUML).
-2. `build/hookx/`: gancho (Cortex-M7) carregado na RAM do Sparrow2 pelo Little Kernel; entrega o FM do
-   vídeo pelo USB 3.
-3. `build/fpvd/` + `build/fstream/`: receptor `s2_sdr_fpvd` (decodificador FM-CVBS com cor, sem libc).
-4. `build/mods3x/`: loader `LD_PRELOAD` na interface `dji_glasses` + mods (menu nativo, vídeo, teclas).
-5. `build/autostart/`: `persist.sh` (roda a cada partida pelo `upgrade_test load_cmd` stock) e
-   `bringup_on.sh` (liga o rádio e o receptor no próprio óculos).
+## Safety
 
-A versão pronta está em `versoes/2026-12-11e_v0.2_linha_a_linha/` (fontes + binários + `LEIA.md`).
-A v0.1 continua em `versoes/2026-12-11d_partida_automatica/`.
+- **Nothing is written to `/system`, `/vendor`, the bootloader or the radio firmware.** The radio hook lives in
+  RAM only; powering the goggles off brings the radio back to stock.
+- Autostart writes only to `/cache/upgrade_test/` (3 files) and `/data/local/tmp/`. A DJI update or a factory
+  reset removes everything.
+- Receive only. It never transmits.
+- Use at your own risk. Independent project, not affiliated with DJI.
 
-## Documentação e testes
+## How it works (short)
 
-- `resultados/casa2/placar.md`: diário completo de todos os testes (o que funcionou e o que não).
-- `PLANO-ANALOGICO.md`, `PLANO-CASA.md`: planos.
-- `goggles3-backup/docs/`: segurança, recuperação, análise do óculos.
-- `resultados/`: logs, imagens e medições dos testes. As gravações brutas (I/Q) não estão no repositório.
-- `versoes/`: cada versão que funcionou, com notas.
+1. `goggles3-backup/scripts/duml_adb_enable.py`: turns on root ADB over USB (DUML), until the next power-off.
+2. `build/hookx/`: hook (Cortex-M7) loaded into the Sparrow2 RAM through the Little Kernel; sends the FM video
+   samples over USB 3.
+3. `build/fpvd/` + `build/fstream/`: the `s2_sdr_fpvd` receiver (FM-CVBS decoder with color, no libc).
+4. `build/mods3x/`: `LD_PRELOAD` loader in DJI's `dji_glasses` UI, plus mods (native menu, video, keys).
+5. `build/autostart/`: `persist.sh` (runs at every boot through the stock `upgrade_test load_cmd`) and
+   `bringup_on.sh` (starts the radio and the receiver on the goggles).
 
-## Licença
+Full technical handoff: [AGENTS.md](AGENTS.md) and [docs/](docs/) (architecture, findings, experiments).
 
-AGPL-3.0-or-later (veja `LICENSE`). Partes vêm de projetos MIT/AGPL; veja `THIRD-PARTY.md`.
+## Repository layout
 
----
+| Path | What |
+|---|---|
+| `build/` | sources and binaries of every part (hook, receiver, UI mods, autostart) |
+| `versions/` | each version that worked, with sources, binaries and `NOTES.md` |
+| `docs/` | technical docs; `docs/plans/` has the original plans |
+| `results/` | logs, pictures and measurements of every test; `results/home2/test-log.md` is the full test diary |
+| `tools/` | offline analysis scripts |
+| `goggles3-backup/` | only the public-safe part of the goggles backup: safety rules, recovery notes, ADB script |
+| `site/` | the project website (GitHub Pages) |
 
-## English
+Raw I/Q recordings and the full device backup are not in the repository. Older lab notes (`NOTES.md`,
+`results/home2/test-log.md`, `docs/plans/`) are in Brazilian Portuguese; the `docs/` files are in English.
 
-Analog 5.8 GHz FPV receiver **inside DJI Goggles 3**, using the goggles' own Sparrow2 radio. No external
-receiver. v0.2: colour NTSC/PAL video (~33 fields/s from the radio, all drawn), drawn row by row
-(~7 ms inside the goggles), a watchdog that restarts a radio that stops answering, native "Analog" entry in the DJI side menu, automatic
-band/channel scan with 1 MHz fine search, boot autostart (no PC), fast gain control and a "SEM SINAL"
-(no signal) snow screen. Tested only on Goggles 3 firmware 01.00.1600 (build 38460).
+## Credits
 
-Nothing is written to `/system`, `/vendor`, the bootloader or the radio firmware; the radio hook lives in
-RAM only. Autostart writes 3 files to `/cache/upgrade_test/` and files in `/data/local/tmp/`. Receive
-only. Use at your own risk. Not affiliated with DJI. Docs are mostly in Brazilian Portuguese.
+Built on [OpenDJI](https://github.com/LAP87/OpenDJI), [OpenGoggles](https://github.com/morrob955/OpenGoggles),
+[shramko-analog-fpv-link](https://github.com/AndriiShramko/shramko-analog-fpv-link) and
+[toolya](https://github.com/grom-labs/toolya). See [THIRD-PARTY.md](THIRD-PARTY.md).
+
+## License
+
+AGPL-3.0-or-later (see [LICENSE](LICENSE)). Some parts come from MIT and AGPL projects; see
+[THIRD-PARTY.md](THIRD-PARTY.md).
