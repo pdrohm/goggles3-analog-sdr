@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Goggles 3 Analog</title>
-<meta name="description" content="Free, open-source mod that turns the DJI Goggles 3's own radio into a 5.8 GHz analog FPV receiver. No module, no extra hardware.">
+<meta name="description" content="Free, open-source mod that turns the DJI Goggles 3's own radio into a 5.8 GHz analog FPV receiver. No module, no extra hardware. Built on tinkerglass, with menus in English and Portuguese.">
 <link rel="canonical" href="https://pdrohm.github.io/goggles3-analog-sdr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Goggles 3 Analog">
@@ -286,18 +286,18 @@ section { scroll-margin-top: 72px; }
     <div class="wrap hero-top">
       <h1 data-i18n="hero.h1"><em>Analog</em> FPV, inside your DJI Goggles&nbsp;3.</h1>
       <div class="hero-side">
-        <p class="lead" data-i18n="hero.lead">A free, open-source mod that turns the goggles' own radio into a 5.8&nbsp;GHz analog receiver. No module, no extra antenna, no cable.</p>
+        <p class="lead" data-i18n="hero.lead">A free, open-source mod that turns the goggles' own radio into a 5.8&nbsp;GHz analog receiver. No module, no extra antenna, no cable. Menus in English and Portuguese.</p>
         <div class="cta">
           <a class="btn btn-primary" href="https://github.com/pdrohm/goggles3-analog-sdr/releases/latest">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-            <span data-i18n="hero.dl">Download v0.2</span>
+            <span data-i18n="hero.dl">Download v0.5</span>
           </a>
           <a class="btn" href="https://github.com/pdrohm/goggles3-analog-sdr">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
             <span data-i18n="hero.gh">View on GitHub</span>
           </a>
         </div>
-        <p class="fine" data-i18n="hero.fine">v0.2 is the stable release. The <a href="https://github.com/pdrohm/goggles3-analog-sdr/blob/main/CHANGELOG.md">v0.4 beta</a> adds the analog / digital switch.</p>
+        <p class="fine" data-i18n="hero.fine">v0.5 beta runs on <a href="https://github.com/tinkerglass-org/tinkerglass">tinkerglass</a>, with a 1-click installer. Older versions: <a href="https://github.com/pdrohm/goggles3-analog-sdr/blob/main/CHANGELOG.md">changelog</a>.</p>
       </div>
     </div>
 
@@ -317,13 +317,13 @@ section { scroll-margin-top: 72px; }
             <span data-i18n="screen.rescan">Scan again</span>
           </button>
         </div>
-        <figcaption data-i18n="screen.cap">Real capture from inside the goggles: band F, channel 4 (5800&nbsp;MHz), in color, 32.3 frames per second.</figcaption>
+        <figcaption data-i18n="screen.cap">Real capture from inside the goggles (v0.2): band F, channel 4 (5800&nbsp;MHz), in color.</figcaption>
       </figure>
 
       <dl class="stats">
-        <div class="stat"><dt>~7&nbsp;ms</dt><dd data-i18n="stat.lat">from radio to screen, inside the goggles</dd></div>
-        <div class="stat"><dt>48</dt><dd data-i18n="stat.ch">channels in 6 bands, scanned for you</dd></div>
-        <div class="stat"><dt>~1&nbsp;min</dt><dd data-i18n="stat.boot">from power-on to analog video</dd></div>
+        <div class="stat"><dt>4</dt><dd data-i18n="stat.ant">antennas combined for the analog picture</dd></div>
+        <div class="stat"><dt>1</dt><dd data-i18n="stat.click">double-click to install (Mac)</dd></div>
+        <div class="stat"><dt>2</dt><dd data-i18n="stat.lang">languages, following the goggles: EN and PT</dd></div>
         <div class="stat"><dt>0</dt><dd data-i18n="stat.hw">extra hardware to buy</dd></div>
       </dl>
     </div>
@@ -335,48 +335,35 @@ section { scroll-margin-top: 72px; }
       <div class="feats">
 
         <article class="feat">
-          <figure class="shot"><img src="img/menu.jpg" width="1600" height="900" loading="lazy" data-i18n-alt="f1.alt" alt="The Analog page in the DJI Goggles 3 menu (goggles set to Portuguese): analog video, band F Fatshark, channel 4 at 5800 MHz, scan channels, close analog video."></figure>
+          <figure class="shot"><img src="img/dvr.jpg" width="1600" height="900" loading="lazy" data-i18n-alt="f1.alt" alt="Analog PAL picture recorded by the goggles' DVR, with the flight controller OSD."></figure>
           <div class="feat-text">
-            <h2 class="h2" data-i18n="f1.h">It lives in the DJI menu</h2>
-            <p data-i18n="f1.p">A new <b>Analog</b> entry at the bottom of the side menu. Pick band and channel, run a scan or close the video, all with the goggles' own buttons. Your choice is saved for next time.</p>
+            <h2 class="h2" data-i18n="f1.h">Pick ANALOG, like any aircraft</h2>
+            <p data-i18n="f1.p">Open <b>Select Aircraft</b> and pick <b>ANALOG</b>, the last row. Analog comes on with no restart. Push the joystick up for the quick bar: band, channel and signal. You can record to the SD card, too.</p>
           </div>
         </article>
 
         <article class="feat flip">
-          <div class="table-wrap">
-            <table class="bands">
-              <caption data-i18n="f2.cap">The 48 channels the scan checks, in MHz. Highlighted: F4, the channel in the capture above. In the menu you can also pick band L (Lowband) by hand.</caption>
-              <thead><tr><th scope="col"><span class="sr" data-i18n="f2.band">Band</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead>
-              <tbody>
-                <tr><th scope="row"><b>A</b>Boscam A</th><td>5865</td><td>5845</td><td>5825</td><td>5805</td><td>5785</td><td>5765</td><td>5745</td><td>5725</td></tr>
-                <tr><th scope="row"><b>B</b>Boscam B</th><td>5733</td><td>5752</td><td>5771</td><td>5790</td><td>5809</td><td>5828</td><td>5847</td><td>5866</td></tr>
-                <tr><th scope="row"><b>E</b>Boscam E</th><td>5705</td><td>5685</td><td>5665</td><td>5645</td><td>5885</td><td>5905</td><td>5925</td><td>5945</td></tr>
-                <tr><th scope="row"><b>F</b>Fatshark</th><td>5740</td><td>5760</td><td>5780</td><td class="lock"><span>5800</span></td><td>5820</td><td>5840</td><td>5860</td><td>5880</td></tr>
-                <tr><th scope="row"><b>R</b>Raceband</th><td>5658</td><td>5695</td><td>5732</td><td>5769</td><td>5806</td><td>5843</td><td>5880</td><td>5917</td></tr>
-                <tr><th scope="row"><b>H</b></th><td>5653</td><td>5703</td><td>5753</td><td>5803</td><td>5853</td><td>5903</td><td>5953</td><td>6003</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <figure class="shot"><img src="img/channels.jpg" width="1600" height="900" loading="lazy" data-i18n-alt="f2.alt" alt="The analog channels page in the console: B4 at 5790 MHz with video, and the list of all channels."></figure>
           <div class="feat-text">
             <h2 class="h2" data-i18n="f2.h">Finds your quad on its own</h2>
-            <p data-i18n="f2.p">Scan checks bands A, B, E, F, R and H, then runs a 1&nbsp;MHz fine search to land on the exact channel.</p>
+            <p data-i18n="f2.p">The first time, it searches the band and lists the channels that have video. Pick yours. It is saved for next time.</p>
           </div>
         </article>
 
         <article class="feat">
-          <figure class="shot"><img src="img/switch.jpg" width="1600" height="900" loading="lazy" data-i18n-alt="f3.alt" alt="Goggles screen while switching to analog: 'Ligando o analógico... aguarde uns 20 s' (turning analog on, wait about 20 s) over grey snow."></figure>
+          <figure class="shot"><img src="img/analog-settings.jpg" width="1600" height="900" loading="lazy" data-i18n-alt="f3.alt" alt="Analog FPV settings in the console: band and channel, bandwidth, antennas, picture shape, reception HUD."></figure>
           <div class="feat-text">
-            <span class="chip">v0.4 beta</span>
+            <span class="chip">v0.5 beta</span>
             <h2 class="h2" data-i18n="f3.h">Analog or digital. Your call.</h2>
-            <p data-i18n="f3.p">Pick <b>Analog video</b> in the menu and analog comes on in about 15 seconds, no computer needed. Going back to digital restarts the goggles. The goggles always start in digital, with the Analog menu ready.</p>
+            <p data-i18n="f3.p">Pick your O4 aircraft in <b>Select Aircraft</b> to go back to digital, with no restart. Analog is refused while an O4 aircraft is armed. The goggles always start in digital. Settings are in <b>More &gt; tinkerglass</b>.</p>
           </div>
         </article>
 
         <article class="feat flip">
-          <figure class="shot"><img src="img/nosignal.jpg" width="1600" height="900" loading="lazy" data-i18n-alt="f4.alt" alt="'SEM SINAL' (no signal) screen with analog snow."></figure>
+          <figure class="shot"><img src="img/console-pt.jpg" width="1600" height="900" loading="lazy" data-i18n-alt="f4.alt" alt="The tinkerglass console home page in Portuguese."></figure>
           <div class="feat-text">
-            <h2 class="h2" data-i18n="f4.h">Starts on its own. Fixes itself.</h2>
-            <p data-i18n="f4.p">Power on and analog is ready in about a minute. If the radio stops answering, a watchdog brings it back. Lose the signal and you get snow, like on any analog receiver.</p>
+            <h2 class="h2" data-i18n="f4.h">Speaks your language</h2>
+            <p data-i18n="f4.p">The menus follow the goggles' language (Settings &gt; About): Portuguese when the goggles are in Portuguese, English for the rest. Switch it and the menus change at once.</p>
           </div>
         </article>
 
@@ -386,11 +373,11 @@ section { scroll-margin-top: 72px; }
 
   <section class="band band-alt" id="video" aria-labelledby="video-h">
     <div class="wrap">
-      <h2 class="h2" id="video-h" data-i18n="v.h">See it fly</h2>
-      <p class="sub" data-i18n="v.p">A flight video is on the way. Watch the repository on GitHub to know when it is out.</p>
+      <h2 class="h2" id="video-h" data-i18n="v.h">See it work</h2>
+      <p class="sub" data-i18n="v.p">Recorded by the goggles themselves: a PAL analog camera on B4 (5790&nbsp;MHz), indoors. A flight video is on the way. More photos in the <a href="https://github.com/pdrohm/goggles3-analog-sdr/blob/main/docs/gallery/README.md">gallery</a>.</p>
       <!-- To add the video: put a YouTube id in data-youtube (for example data-youtube="dQw4w9WgXcQ"),
            or a file path in data-mp4 (for example data-mp4="img/demo.mp4"). Nothing else to change. -->
-      <div class="video-frame" id="video-frame" data-youtube="" data-mp4="">
+      <div class="video-frame" id="video-frame" data-youtube="" data-mp4="img/dvr-pal-indoor.mp4">
         <canvas id="video-snow" width="480" height="270" aria-hidden="true"></canvas>
         <div class="video-soon">
           <span class="osd-word" data-i18n="v.osd">NO SIGNAL</span>
@@ -400,13 +387,20 @@ section { scroll-margin-top: 72px; }
     </div>
   </section>
 
-  <section class="band" id="safety" aria-labelledby="safety-h">
+  <section class="band" id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <h2 class="h2" id="why-h" data-i18n="w.h">Open for every pilot</h2>
+      <p class="sub" data-i18n="w.p">FPV should not depend on how much money you have. If you already own an analog quad and a Goggles&nbsp;3, you should not need to buy another receiver. The code, the tests and the notes are all open, so serious pilots and hobbyists can use them, learn from them and make them better. My changes also go to <a href="https://github.com/tinkerglass-org/tinkerglass">tinkerglass</a>, so every Goggles&nbsp;3 pilot gets them.</p>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="safety" aria-labelledby="safety-h">
     <div class="wrap">
       <h2 class="h2" id="safety-h" data-i18n="s.h">Safe by design</h2>
       <div class="trio">
         <div class="card">
-          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg><span data-i18n="s1.h">RAM only</span></h3>
-          <p data-i18n="s1.p">Nothing is written to <code>/system</code>, <code>/vendor</code>, the bootloader or the radio firmware. The radio hook lives in RAM, so a power-off brings the radio back to stock.</p>
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg><span data-i18n="s1.h">Stock system untouched</span></h3>
+          <p data-i18n="s1.p">Nothing is written to <code>/system</code>, <code>/vendor</code>, the bootloader or the radio firmware on flash. Going back to O4 reloads DJI's own radio firmware.</p>
         </div>
         <div class="card">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20v-8"/><path d="M8.5 8.5a5 5 0 0 1 7 0"/><path d="M5.6 5.6a9 9 0 0 1 12.8 0"/><circle cx="12" cy="11" r="1"/></svg><span data-i18n="s2.h">Receive only</span></h3>
@@ -414,20 +408,20 @@ section { scroll-margin-top: 72px; }
         </div>
         <div class="card">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span data-i18n="s3.h">Easy to undo</span></h3>
-          <p data-i18n="s3.p">Autostart only touches <code>/cache/upgrade_test</code> and <code>/data/local/tmp</code>. A DJI firmware update or a factory reset removes everything.</p>
+          <p data-i18n="s3.p">Files live in <code>/data/local/tmp</code>; autostart uses <code>/cache/upgrade_test</code>. <code>./uninstall.sh</code>, a DJI firmware update or a factory reset removes everything.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band band-alt" id="install" aria-labelledby="install-h">
+  <section class="band" id="install" aria-labelledby="install-h">
     <div class="wrap">
       <h2 class="h2" id="install-h" data-i18n="i.h">Install in 4 steps</h2>
       <ol class="steps">
         <li><h3 data-i18n="i1.h">Check your firmware</h3><p data-i18n="i1.p">DJI Goggles 3 on firmware <b>01.00.1600</b>. On any other version the scripts do nothing.</p></li>
-        <li><h3 data-i18n="i2.h">Download</h3><p data-i18n="i2.p">Get the release zip and this repository from GitHub.</p></li>
-        <li><h3 data-i18n="i3.h">Connect and copy</h3><p data-i18n="i3.p">Plug the goggles into your computer by USB and follow the guide. About 10 minutes, one time.</p></li>
-        <li><h3 data-i18n="i4.h">Restart the goggles</h3><p data-i18n="i4.p">In about a minute, <b>Analog</b> shows up as the last item of the side menu.</p></li>
+        <li><h3 data-i18n="i2.h">Download</h3><p data-i18n="i2.p">Get the latest release zip from GitHub and unzip it.</p></li>
+        <li><h3 data-i18n="i3.h">Connect and install</h3><p data-i18n="i3.p">Plug the goggles in by USB. Mac: double-click <b>Install.command</b>. Linux: run <code>./install-easy.sh</code>. Wait for <b>DONE</b>.</p></li>
+        <li><h3 data-i18n="i4.h">Restart the goggles</h3><p data-i18n="i4.p">Power them off and on. <b>ANALOG</b> is now the last row of <b>Select Aircraft</b>.</p></li>
       </ol>
       <div class="install-cta">
         <a class="btn btn-primary" href="https://github.com/pdrohm/goggles3-analog-sdr/blob/main/INSTALL.md">
@@ -436,27 +430,27 @@ section { scroll-margin-top: 72px; }
         </a>
         <a class="btn" href="https://github.com/pdrohm/goggles3-analog-sdr/releases/latest">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          <span data-i18n="hero.dl">Download v0.2</span>
+          <span data-i18n="hero.dl">Download v0.5</span>
         </a>
-        <p class="fine" data-i18n="i.need">You need a Mac or Linux computer with adb and Python&nbsp;3. The guide has every command, ready to copy.</p>
+        <p class="fine" data-i18n="i.need">You need a Mac or Linux computer with uv or Python&nbsp;3. The installer gets adb by itself. Windows is not supported yet.</p>
       </div>
     </div>
   </section>
 
-  <section class="band" id="compat" aria-labelledby="compat-h">
+  <section class="band band-alt" id="compat" aria-labelledby="compat-h">
     <div class="wrap">
       <h2 class="h2" id="compat-h" data-i18n="c.h">What works today</h2>
       <div class="compat">
         <div class="yes">
           <h3 data-i18n="c.yes">Works</h3>
           <ul>
-            <li data-i18n="c.y1">Color video from a PAL camera</li>
-            <li data-i18n="c.y2">Native Analog menu</li>
-            <li data-i18n="c.y3">Scan with a 1&nbsp;MHz fine search</li>
-            <li data-i18n="c.y4">Autostart at power-on</li>
-            <li data-i18n="c.y5">Radio watchdog</li>
-            <li data-i18n="c.y6">No-signal snow screen</li>
-            <li data-i18n="c.y7">Analog / digital switch (v0.4 beta)</li>
+            <li data-i18n="c.y1">Color video from a live PAL camera</li>
+            <li data-i18n="c.y2">ANALOG in Select Aircraft</li>
+            <li data-i18n="c.y3">Band search that lists active channels</li>
+            <li data-i18n="c.y4">Recording to the SD card (tested with PAL)</li>
+            <li data-i18n="c.y5">Back to digital with no restart</li>
+            <li data-i18n="c.y6">Menus in English and Portuguese</li>
+            <li data-i18n="c.y7">Autostart at power-on</li>
           </ul>
         </div>
         <div class="not">
@@ -464,25 +458,25 @@ section { scroll-margin-top: 72px; }
           <ul>
             <li data-i18n="c.n1">Other firmware versions</li>
             <li data-i18n="c.n2">Other goggles (Goggles 3 only)</li>
-            <li data-i18n="c.n3">NTSC from a live drone (works on recordings)</li>
-            <li data-i18n="c.n4">Full 50/60 fields per second (the radio gives ~33 today)</li>
-            <li data-i18n="c.n5">DVR recording</li>
-            <li data-i18n="c.n6">Back to digital without a restart</li>
+            <li data-i18n="c.n3">NTSC with a live camera (not tested by me yet)</li>
+            <li data-i18n="c.n4">Range and latency numbers (test flights coming)</li>
+            <li data-i18n="c.n5">Windows installer</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band band-alt" id="faq" aria-labelledby="faq-h">
+  <section class="band" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <h2 class="h2" id="faq-h" data-i18n="q.h">Questions</h2>
       <div class="faq">
         <details><summary data-i18n="q1.q">Do I need an analog module?</summary><p data-i18n="q1.a">No. The mod uses the radio and the antennas already inside the Goggles 3.</p></details>
-        <details><summary data-i18n="q2.q">How is the latency?</summary><p data-i18n="q2.a">From radio data to a ready screen, inside the goggles: about 7&nbsp;ms. With the radio and the display panel we estimate 15 to 30&nbsp;ms in total, plus your camera. A glass-to-glass test is still to do.</p></details>
-        <details><summary data-i18n="q3.q">Can I go back to stock?</summary><p data-i18n="q3.a">Yes. A DJI update or a factory reset removes the mod. The install guide also shows how to remove it by hand.</p></details>
-        <details><summary data-i18n="q4.q">Can it damage my goggles?</summary><p data-i18n="q4.a">It writes nothing to the system, the bootloader or the radio firmware, which keeps the risk low. So far it has been tested on one unit. It is still a hack, so use it at your own risk.</p></details>
+        <details><summary data-i18n="q2.q">How is the latency?</summary><p data-i18n="q2.a">Not measured on v0.5 yet. A glass-to-glass test is planned, and the numbers will be posted here.</p></details>
+        <details><summary data-i18n="q3.q">Can I go back to stock?</summary><p data-i18n="q3.a">Yes. Run <code>./uninstall.sh</code> from the release folder. A DJI update or a factory reset also removes the mod.</p></details>
+        <details><summary data-i18n="q4.q">Can it damage my goggles?</summary><p data-i18n="q4.a">It writes nothing to the system, the bootloader or the radio firmware on flash, which keeps the risk low. This package has been tested on one unit. It is still a hack, so use it at your own risk.</p></details>
         <details><summary data-i18n="q5.q">Does it work on Goggles 2, N3 or Integra?</summary><p data-i18n="q5.a">Not today. It is built and tested for the Goggles 3 only.</p></details>
+        <details><summary data-i18n="q7.q">What is tinkerglass?</summary><p data-i18n="q7.a">An open platform for mods on the Goggles&nbsp;3. Its Analog FPV mod (by MacieGx) is the receiver in v0.5. This package adds Portuguese menus, a measurement log and a 1-click installer. You can also install the official tinkerglass at <a href="https://tinkerglass.org/app">tinkerglass.org/app</a> (English only).</p></details>
         <details><summary data-i18n="q6.q">Is it free?</summary><p data-i18n="q6.a">Yes. Free and open source, under the AGPL-3.0 license.</p></details>
       </div>
     </div>
@@ -492,7 +486,7 @@ section { scroll-margin-top: 72px; }
 <footer class="foot">
   <div class="wrap">
     <span class="brand"><span class="brand-mark" aria-hidden="true">A</span>Goggles 3 Analog</span>
-    <p data-i18n="ft.credits">Built on the work of <a href="https://github.com/LAP87/OpenDJI">OpenDJI</a>, <a href="https://github.com/morrob955/OpenGoggles">OpenGoggles</a>, <a href="https://github.com/AndriiShramko/shramko-analog-fpv-link">shramko-analog-fpv-link</a> and <a href="https://github.com/grom-labs/toolya">toolya</a>. Thanks to their authors.</p>
+    <p data-i18n="ft.credits">The analog receiver is <a href="https://github.com/tinkerglass-org/tinkerglass">tinkerglass</a> (Analog FPV by MacieGx). Built on the work of <a href="https://github.com/LAP87/OpenDJI">OpenDJI</a>, <a href="https://github.com/morrob955/OpenGoggles">OpenGoggles</a>, <a href="https://github.com/AndriiShramko/shramko-analog-fpv-link">shramko-analog-fpv-link</a> and <a href="https://github.com/grom-labs/toolya">toolya</a>. Thanks to their authors.</p>
     <p data-i18n="ft.tm">DJI and Goggles are trademarks of DJI. This project is not affiliated with DJI. Use at your own risk.</p>
     <p><a href="https://github.com/pdrohm/goggles3-analog-sdr/blob/main/LICENSE">AGPL-3.0</a> · <a href="https://github.com/pdrohm/goggles3-analog-sdr" data-i18n="ft.src">Source on GitHub</a></p>
   </div>
@@ -509,81 +503,83 @@ section { scroll-margin-top: 72px; }
     "nav.install": "Instalar",
     "nav.faq": "Dúvidas",
     "hero.h1": "FPV <em>analógico</em> dentro do seu DJI Goggles&nbsp;3.",
-    "hero.lead": "Um mod grátis e de código aberto que transforma o rádio do próprio óculos em um receptor analógico de 5,8&nbsp;GHz. Sem módulo, sem antena extra, sem cabo.",
-    "hero.dl": "Baixar v0.2",
+    "hero.lead": "Um mod grátis e de código aberto que transforma o rádio do próprio óculos em um receptor analógico de 5,8&nbsp;GHz. Sem módulo, sem antena extra, sem cabo. Menus em português e inglês.",
+    "hero.dl": "Baixar v0.5",
     "hero.gh": "Ver no GitHub",
-    "hero.fine": "A v0.2 é a versão estável. A <a href=\"https://github.com/pdrohm/goggles3-analog-sdr/blob/main/CHANGELOG.md\">v0.4 beta</a> traz a troca analógico / digital.",
+    "hero.fine": "A v0.5 beta roda no <a href=\"https://github.com/tinkerglass-org/tinkerglass\">tinkerglass</a>, com instalador de 1 clique. Versões antigas: <a href=\"https://github.com/pdrohm/goggles3-analog-sdr/blob/main/CHANGELOG.md\">histórico</a>.",
     "screen.rescan": "Buscar de novo",
-    "screen.cap": "Captura real de dentro do óculos: banda F, canal 4 (5800&nbsp;MHz), com cor, 32,3 quadros por segundo.",
-    "stat.lat": "do rádio até a tela, dentro do óculos",
-    "stat.ch": "canais em 6 bandas, buscados para você",
-    "stat.boot": "do botão de ligar até o vídeo analógico",
+    "screen.cap": "Captura real de dentro do óculos (v0.2): banda F, canal 4 (5800&nbsp;MHz), com cor.",
+    "stat.ant": "antenas somadas para a imagem analógica",
+    "stat.click": "clique duplo para instalar (Mac)",
+    "stat.lang": "idiomas, seguindo o óculos: PT e EN",
     "stat.hw": "hardware extra para comprar",
-    "f1.h": "Ele mora no menu da DJI",
-    "f1.p": "Uma linha nova, <b>Analog</b>, no fim do menu lateral. Escolha banda e canal, busque canais ou feche o vídeo, tudo com os botões do próprio óculos. A escolha fica salva para a próxima vez.",
-    "f1.alt": "A página Analog no menu do DJI Goggles 3: Vídeo analógico, Banda F Fatshark, Canal 4 5800 MHz, Buscar canais, Fechar vídeo analógico.",
+    "f1.h": "Escolha ANALOG, como qualquer drone",
+    "f1.p": "Abra <b>Select Aircraft</b> e escolha <b>ANALOG</b>, a última linha. O analógico liga sem reiniciar. Joystick para cima abre a barra rápida: banda, canal e sinal. Dá para gravar no cartão SD também.",
+    "f1.alt": "Imagem analógica PAL gravada pelo DVR do óculos, com o OSD da controladora.",
     "f2.h": "Acha o seu drone sozinho",
-    "f2.p": "A busca passa pelas bandas A, B, E, F, R e H e depois faz uma busca fina de 1&nbsp;MHz para cair no canal exato.",
-    "f2.cap": "Os 48 canais que a busca confere, em MHz. Em destaque: F4, o canal da captura lá em cima. No menu você também pode escolher a banda L (Lowband) à mão.",
-    "f2.band": "Banda",
+    "f2.p": "Na primeira vez, ele busca na banda e lista os canais que têm vídeo. Escolha o seu. Fica salvo para a próxima vez.",
+    "f2.alt": "A página de canais analógicos no console: B4 em 5790 MHz com vídeo, e a lista de todos os canais.",
     "f3.h": "Analógico ou digital. Você escolhe.",
-    "f3.p": "Escolha <b>Vídeo analógico</b> no menu e o analógico liga em uns 15 segundos, sem computador. Voltar ao digital reinicia o óculos. O óculos sempre liga no digital, com o menu Analog pronto.",
-    "f3.alt": "Tela do óculos trocando para o analógico: 'Ligando o analógico... aguarde uns 20 s' sobre chuvisco cinza.",
-    "f4.h": "Liga sozinho. Se conserta sozinho.",
-    "f4.p": "Ligue o óculos e em cerca de um minuto o analógico está pronto. Se o rádio para de responder, um vigia liga ele de novo. Sem sinal, aparece o chuvisco, como em qualquer receptor analógico.",
-    "f4.alt": "Tela 'SEM SINAL' com chuvisco analógico.",
-    "v.h": "Veja voando",
-    "v.p": "Um vídeo de voo está chegando. Acompanhe o repositório no GitHub para saber quando sair.",
+    "f3.p": "Escolha o seu drone O4 em <b>Select Aircraft</b> para voltar ao digital, sem reiniciar. O analógico é recusado com um drone O4 armado. O óculos sempre liga no digital. Os ajustes ficam em <b>Mais &gt; tinkerglass</b>.",
+    "f3.alt": "Ajustes do FPV analógico no console: banda e canal, largura de banda, antenas, formato da imagem, HUD de recepção.",
+    "f4.h": "Fala a sua língua",
+    "f4.p": "Os menus seguem o idioma do óculos (Configurações &gt; Sobre): português quando o óculos está em português, inglês para o resto. Trocou o idioma, os menus mudam na hora.",
+    "f4.alt": "A tela inicial do console do tinkerglass em português.",
+    "v.h": "Veja funcionando",
+    "v.p": "Gravado pelo próprio óculos: câmera analógica PAL no B4 (5790&nbsp;MHz), dentro de casa. Um vídeo de voo está chegando. Mais fotos na <a href=\"https://github.com/pdrohm/goggles3-analog-sdr/blob/main/docs/gallery/README.md#português\">galeria</a>.",
+    "w.h": "Aberto para todo piloto",
+    "w.p": "FPV não deveria depender de quanto dinheiro você tem. Se você já tem um drone analógico e um Goggles&nbsp;3, não deveria precisar comprar outro receptor. O código, os testes e as anotações são abertos, para pilotos sérios e quem voa por hobby usarem, aprenderem e melhorarem. As minhas melhorias também vão para o <a href=\"https://github.com/tinkerglass-org/tinkerglass\">tinkerglass</a>, para todo piloto de Goggles&nbsp;3 receber.",
     "v.osd": "SEM SINAL",
     "v.soon": "Vídeo em breve",
     "s.h": "Seguro de propósito",
-    "s1.h": "Só na RAM",
-    "s1.p": "Nada é gravado em <code>/system</code>, <code>/vendor</code>, na partida ou no firmware do rádio. O gancho do rádio fica só na RAM, então desligar o óculos volta o rádio ao original.",
+    "s1.h": "Sistema original intacto",
+    "s1.p": "Nada é gravado em <code>/system</code>, <code>/vendor</code>, na partida ou no firmware do rádio na memória. Voltar ao O4 carrega de novo o firmware de rádio da própria DJI.",
     "s2.h": "Só recebe",
     "s2.p": "Ele escuta em 5,8&nbsp;GHz e nunca transmite.",
     "s3.h": "Fácil de desfazer",
-    "s3.p": "A partida automática só mexe em <code>/cache/upgrade_test</code> e <code>/data/local/tmp</code>. Uma atualização da DJI ou um reset de fábrica apaga tudo.",
+    "s3.p": "Os arquivos ficam em <code>/data/local/tmp</code>; a partida automática usa <code>/cache/upgrade_test</code>. O <code>./uninstall.sh</code>, uma atualização da DJI ou um reset de fábrica apaga tudo.",
     "i.h": "Instale em 4 passos",
     "i1.h": "Confira o firmware",
     "i1.p": "DJI Goggles 3 com firmware <b>01.00.1600</b>. Em outra versão os scripts não fazem nada.",
     "i2.h": "Baixe",
-    "i2.p": "Baixe o zip da versão e este repositório no GitHub.",
-    "i3.h": "Conecte e copie",
-    "i3.p": "Ligue o óculos no computador pelo USB e siga o guia. Uns 10 minutos, uma vez só.",
+    "i2.p": "Baixe o zip da última versão no GitHub e descompacte.",
+    "i3.h": "Conecte e instale",
+    "i3.p": "Ligue o óculos pelo USB. Mac: clique duas vezes em <b>Install.command</b>. Linux: rode <code>./install-easy.sh</code>. Espere aparecer <b>PRONTO</b>.",
     "i4.h": "Reinicie o óculos",
-    "i4.p": "Em cerca de um minuto, <b>Analog</b> aparece no fim do menu lateral.",
+    "i4.p": "Desligue e ligue o óculos. <b>ANALOG</b> agora é a última linha de <b>Select Aircraft</b>.",
     "i.guide": "Abrir o guia de instalação",
-    "i.need": "Você precisa de um Mac ou Linux com adb e Python&nbsp;3. O guia tem todos os comandos, prontos para copiar.",
+    "i.need": "Você precisa de um Mac ou Linux com uv ou Python&nbsp;3. O instalador baixa o adb sozinho. Windows ainda não funciona.",
     "c.h": "O que funciona hoje",
     "c.yes": "Funciona",
-    "c.y1": "Vídeo com cor de câmera PAL",
-    "c.y2": "Menu Analog nativo",
-    "c.y3": "Busca com ajuste fino de 1&nbsp;MHz",
-    "c.y4": "Partida automática ao ligar",
-    "c.y5": "Vigia do rádio",
-    "c.y6": "Tela de chuvisco sem sinal",
-    "c.y7": "Troca analógico / digital (v0.4 beta)",
+    "c.y1": "Vídeo com cor de câmera PAL ao vivo",
+    "c.y2": "ANALOG em Select Aircraft",
+    "c.y3": "Busca que lista os canais ativos",
+    "c.y4": "Gravação no cartão SD (testada em PAL)",
+    "c.y5": "Volta ao digital sem reiniciar",
+    "c.y6": "Menus em português e inglês",
+    "c.y7": "Partida automática ao ligar",
     "c.no": "Ainda não",
     "c.n1": "Outras versões de firmware",
     "c.n2": "Outros óculos (só Goggles 3)",
-    "c.n3": "NTSC com drone ao vivo (funciona em gravações)",
-    "c.n4": "50/60 campos por segundo (o rádio entrega ~33 hoje)",
-    "c.n5": "Gravação (DVR)",
-    "c.n6": "Voltar ao digital sem reiniciar",
+    "c.n3": "NTSC com câmera ao vivo (ainda não testei)",
+    "c.n4": "Números de alcance e atraso (voos de teste chegando)",
+    "c.n5": "Instalador para Windows",
     "q.h": "Dúvidas",
     "q1.q": "Preciso de um módulo analógico?",
     "q1.a": "Não. O mod usa o rádio e as antenas que já estão dentro do Goggles 3.",
     "q2.q": "E o atraso (latência)?",
-    "q2.a": "Dos dados do rádio até a tela pronta, dentro do óculos: uns 7&nbsp;ms. Somando o rádio e o painel, a estimativa é de 15 a 30&nbsp;ms no total, mais a câmera. A medição de ponta a ponta ainda vai ser feita.",
+    "q2.a": "Ainda não foi medido na v0.5. Um teste de ponta a ponta está planejado, e os números vão sair aqui.",
     "q3.q": "Dá para voltar ao original?",
-    "q3.a": "Dá. Uma atualização da DJI ou um reset de fábrica remove o mod. O guia de instalação também mostra como remover à mão.",
+    "q3.a": "Dá. Rode <code>./uninstall.sh</code> na pasta da versão. Uma atualização da DJI ou um reset de fábrica também remove o mod.",
     "q4.q": "Pode estragar meu óculos?",
-    "q4.a": "Ele não grava nada no sistema, na partida nem no firmware do rádio, o que deixa o risco baixo. Até agora foi testado em um óculos. Ainda é um hack, então use por sua conta e risco.",
+    "q4.a": "Ele não grava nada no sistema, na partida nem no firmware do rádio na memória, o que deixa o risco baixo. Este pacote foi testado em um óculos. Ainda é um hack, então use por sua conta e risco.",
+    "q7.q": "O que é o tinkerglass?",
+    "q7.a": "Uma plataforma aberta de mods para o Goggles&nbsp;3. O mod Analog FPV dela (do MacieGx) é o receptor da v0.5. Este pacote junta menus em português, um registro de medição e um instalador de 1 clique. Você também pode instalar o tinkerglass oficial em <a href=\"https://tinkerglass.org/app\">tinkerglass.org/app</a> (só em inglês).",
     "q5.q": "Funciona no Goggles 2, N3 ou Integra?",
     "q5.a": "Hoje não. Ele foi feito e testado só para o Goggles 3.",
     "q6.q": "É de graça?",
     "q6.a": "É. Grátis e de código aberto, com licença AGPL-3.0.",
-    "ft.credits": "Feito sobre o trabalho de <a href=\"https://github.com/LAP87/OpenDJI\">OpenDJI</a>, <a href=\"https://github.com/morrob955/OpenGoggles\">OpenGoggles</a>, <a href=\"https://github.com/AndriiShramko/shramko-analog-fpv-link\">shramko-analog-fpv-link</a> e <a href=\"https://github.com/grom-labs/toolya\">toolya</a>. Obrigado aos autores.",
+    "ft.credits": "O receptor analógico é o <a href=\"https://github.com/tinkerglass-org/tinkerglass\">tinkerglass</a> (Analog FPV do MacieGx). Feito sobre o trabalho de <a href=\"https://github.com/LAP87/OpenDJI\">OpenDJI</a>, <a href=\"https://github.com/morrob955/OpenGoggles\">OpenGoggles</a>, <a href=\"https://github.com/AndriiShramko/shramko-analog-fpv-link\">shramko-analog-fpv-link</a> e <a href=\"https://github.com/grom-labs/toolya\">toolya</a>. Obrigado aos autores.",
     "ft.tm": "DJI e Goggles são marcas da DJI. Este projeto não tem ligação com a DJI. Use por sua conta e risco.",
     "ft.src": "Código no GitHub"
   };
