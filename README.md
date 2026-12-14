@@ -8,16 +8,19 @@ No external receiver, no module, no extra antenna: the goggles receive your anal
 **Website:** https://pdrohm.github.io/goggles3-analog-sdr/ · **Install:** [INSTALL.md](INSTALL.md) ·
 **Changes:** [CHANGELOG.md](CHANGELOG.md)
 
-![The native Analog menu inside the DJI Goggles 3](site/img/menu.jpg)
+![Analog PAL video recorded by the DJI Goggles 3](docs/gallery/dvr-pal-indoor.gif)
+
+**Photos and videos:** [docs/gallery](docs/gallery/README.md), from the first noise to colour video and the
+Portuguese console. The goal: make FPV, and the knowledge behind it, open to every pilot, serious or hobby.
 
 ## Versions
 
 | Version | State | Highlights |
 |---|---|---|
-| **v0.2** | stable, [release zip](https://github.com/pdrohm/goggles3-analog-sdr/releases/latest) | color video, ~7 ms drawing, radio watchdog |
+| v0.2 | stable, [release zip](https://github.com/pdrohm/goggles3-analog-sdr/releases/tag/v0.2.0) | color video, ~7 ms drawing, radio watchdog |
 | v0.3 | beta, in `build/` | color that holds with a weak signal |
 | v0.4 | beta, in `versions/2026-12-12_v0.4_mode_switch/` | switch analog / digital from the menu, no computer |
-| v0.5 | beta, not tested on the goggles yet | the tinkerglass platform: ANALOG in Select Aircraft, four antennas, quick bar, O4-armed guard |
+| **v0.5** | beta, tested on the goggles, [release zip](https://github.com/pdrohm/goggles3-analog-sdr/releases/latest) | the tinkerglass platform: ANALOG in Select Aircraft, four antennas, quick bar, O4-armed guard |
 
 ## What works
 

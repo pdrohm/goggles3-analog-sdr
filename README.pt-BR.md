@@ -8,15 +8,19 @@ Sem receptor externo, sem módulo, sem antena extra: o óculos recebe o seu dron
 **Site:** https://pdrohm.github.io/goggles3-analog-sdr/ · **Instalar:** [INSTALL.md](INSTALL.md#português) ·
 **Mudanças:** [CHANGELOG.md](CHANGELOG.md)
 
-![O menu Analog nativo dentro do DJI Goggles 3](site/img/menu.jpg)
+![Vídeo analógico PAL gravado pelo DJI Goggles 3](docs/gallery/dvr-pal-indoor.gif)
+
+**Fotos e vídeos:** [docs/gallery](docs/gallery/README.md#português), do primeiro ruído até o vídeo com cor e o console
+em português. A ideia: abrir o FPV, e o conhecimento por trás dele, para todo piloto, sério ou de hobby.
 
 ## Versões
 
 | Versão | Estado | Destaques |
 |---|---|---|
-| **v0.2** | estável, [zip da versão](https://github.com/pdrohm/goggles3-analog-sdr/releases/latest) | vídeo com cor, desenho em ~7 ms, vigia do rádio |
+| v0.2 | estável, [zip da versão](https://github.com/pdrohm/goggles3-analog-sdr/releases/tag/v0.2.0) | vídeo com cor, desenho em ~7 ms, vigia do rádio |
 | v0.3 | beta, em `build/` | cor que aguenta sinal fraco |
 | v0.4 | beta, em `versions/2026-12-12_v0.4_mode_switch/` | troca analógico / digital pelo menu, sem computador |
+| **v0.5** | beta, testada no óculos, [zip da versão](https://github.com/pdrohm/goggles3-analog-sdr/releases/latest) | a plataforma tinkerglass: ANALOG em Select Aircraft, quatro antenas, barra rápida, menus em português |
 
 ## O que funciona
 
