@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Goggles 3 Analog installer. Run it on a Mac or Linux computer, with the goggles on and connected by USB.
-#   ./install.sh [--lang en|pt]
-# --lang: language of the goggles' menus (file odji/tg/config/lang). Without it: keep the language that is there,
-# else take it from this computer's locale (pt_* or a Brazil region such as en_BR -> pt, else en).
+#   ./install.sh [--lang auto|en|pt]
+# --lang: language of the tinkerglass menus (file odji/tg/config/lang). auto follows the goggles' own language
+# (Settings > About). Without --lang: keep the choice that is there, else auto.
 # Only for DJI Goggles 3, firmware 01.00.1600 (build 38460). Writes only to /data/local/tmp and
 # /cache/upgrade_test on the goggles. Nothing in /system, /vendor, the bootloader or the radio firmware.
 set -euo pipefail
@@ -17,25 +17,18 @@ TMP=${TMPDIR:-/tmp}
 say() { printf '\n== %s\n' "$*"; }
 die() { printf '\nERROR: %s\n' "$*" >&2; exit 1; }
 usage() { sed -n '2,7p' install.sh | sed 's/^# \{0,1\}//'; }
-# pt when this computer's locale is Portuguese, else en. macOS: the system locale; else LC_ALL / LC_MESSAGES / LANG.
-host_lang() {
-  local l=""
-  command -v defaults >/dev/null 2>&1 && l=$(defaults read -g AppleLocale 2>/dev/null || true)
-  [ -n "$l" ] || l=${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}
-  case $l in pt|pt_*|pt-*|pt.*|*_BR|*_BR.*|*-BR) echo pt;; *) echo en;; esac
-}
 lmd5() { if command -v md5sum >/dev/null 2>&1; then md5sum "$1" | cut -d' ' -f1; else md5 -q "$1"; fi; }
 
 GLANG=""
 while [ $# -gt 0 ]; do
   case $1 in
-    --lang) [ $# -ge 2 ] || die "--lang needs en or pt"; GLANG=$2; shift 2;;
+    --lang) [ $# -ge 2 ] || die "--lang needs auto, en or pt"; GLANG=$2; shift 2;;
     --lang=*) GLANG=${1#--lang=}; shift;;
     -h|--help) usage; exit 0;;
     *) die "unknown option: $1 (see ./install.sh --help)";;
   esac
 done
-case $GLANG in ""|en|pt) ;; *) die "--lang must be en or pt, not '$GLANG'";; esac
+case $GLANG in ""|auto|en|pt) ;; *) die "--lang must be auto, en or pt, not '$GLANG'";; esac
 
 # adb that Install.command / install-easy.sh downloaded next to this script
 [ -x platform-tools/adb ] && ! command -v adb >/dev/null 2>&1 && PATH="$PWD/platform-tools:$PATH"
@@ -120,13 +113,13 @@ echo "$OUT" | grep -q ALLOK || die "files in place: $OUT"
 echo "all files ok ($DIR)"
 
 say "Language"
-# The menus read odji/tg/config/lang (en or pt). --lang wins; else a valid file stays; else this computer's locale.
+# The menus read odji/tg/config/lang (auto, en or pt). --lang wins; else a valid file stays; else auto.
 CFG=$D/tg/config
 if [ -n "$GLANG" ]; then
   L=$GLANG; WHY="--lang"
 else
   L=$(A shell "cat $CFG/lang 2>/dev/null; true" | tr -d '\r\n\t ')
-  case $L in en|pt) WHY="kept";; *) L=$(host_lang); WHY="from this computer";; esac
+  case $L in auto|en|pt) WHY="kept";; *) L=auto; WHY="follows the goggles";; esac
 fi
 [ "$WHY" = kept ] || A shell "mkdir -p $CFG && printf %s $L > $CFG/lang.new && mv -f $CFG/lang.new $CFG/lang && sync"
 [ "$(A shell cat $CFG/lang | tr -d '\r\n\t ')" = "$L" ] || die "could not write the language file $CFG/lang"

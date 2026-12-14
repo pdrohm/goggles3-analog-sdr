@@ -40,10 +40,10 @@ INSTALL, THE EASY WAY (Mac or Linux)
      Pick your O4 aircraft to go back to digital.
   It finds adb, or downloads it from Google into platform-tools/ here. It turns on root ADB over USB when needed
   (needs uv or Python 3: https://docs.astral.sh/uv/ or https://www.python.org/downloads/). Then it runs install.sh.
-  Menus language: from this computer (Portuguese or English). To pick one:   ./install-easy.sh --lang pt   (or en)
+  Menus language: follows the goggles (Portuguese, else English). To fix one:   ./install-easy.sh --lang pt   (or en, auto)
   Linux: the first time it may ask to add a USB rule for the goggles (with sudo).
 
-INSTALL BY HAND: with adb and Python 3 installed, run   ./install.sh   (options: --lang en|pt)
+INSTALL BY HAND: with adb and Python 3 installed, run   ./install.sh   (options: --lang auto|en|pt)
 REMOVE:   ./uninstall.sh   (a DJI update or a factory reset also removes everything)
 
 WINDOWS: not supported yet. Turning on ADB needs the libusb/WinUSB driver on the goggles' USB interface 4
@@ -60,10 +60,10 @@ INSTALAR, DO JEITO FÁCIL (Mac ou Linux)
      Escolha seu drone O4 para voltar ao digital.
   Ele acha o adb, ou baixa do Google para a pasta platform-tools/ aqui. Ele liga o ADB root pelo USB quando precisa
   (precisa do uv ou do Python 3: https://docs.astral.sh/uv/ ou https://www.python.org/downloads/). Depois roda o install.sh.
-  Idioma dos menus: o deste computador (português ou inglês). Para escolher:   ./install-easy.sh --lang pt   (ou en)
+  Idioma dos menus: segue o óculos (português, senão inglês). Para fixar:   ./install-easy.sh --lang pt   (ou en, auto)
   Linux: na primeira vez ele pode pedir para adicionar uma regra de USB para o óculos (com sudo).
 
-INSTALAR NA MÃO: com adb e Python 3 instalados, rode   ./install.sh   (opções: --lang en|pt)
+INSTALAR NA MÃO: com adb e Python 3 instalados, rode   ./install.sh   (opções: --lang auto|en|pt)
 REMOVER:  ./uninstall.sh   (uma atualização da DJI ou um reset de fábrica também apaga tudo)
 
 WINDOWS: ainda não funciona. Ligar o ADB precisa do driver libusb/WinUSB na interface USB 4 do óculos

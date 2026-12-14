@@ -83,10 +83,9 @@ check "install after a broken folder was removed" '[ $rc = 0 ] || { echo "$out" 
 
 # 3) language file odji/tg/config/lang
 LF=$D/tg/config/lang
-check "lang: first install takes the Mac locale (pt_BR -> pt)" '[ "$(cat "$LF")" = pt ]'
-export FAKE_LOCALE=en_US
-out=$(cd "$REL" && ./install.sh 2>&1); rc=$?
-check "lang: no --lang keeps the file there (pt, locale en_US)" '[ $rc = 0 ] && [ "$(cat "$LF")" = pt ] && echo "$out" | grep -q "language: pt (kept)"'
+check "lang: first install follows the goggles (auto)" '[ "$(cat "$LF")" = auto ]'
+printf pt > "$LF"; out=$(cd "$REL" && ./install.sh 2>&1); rc=$?
+check "lang: no --lang keeps the file there (pt)" '[ $rc = 0 ] && [ "$(cat "$LF")" = pt ] && echo "$out" | grep -q "language: pt (kept)"'
 out=$(cd "$REL" && ./install.sh --lang en 2>&1); rc=$?
 check "lang: --lang en" '[ $rc = 0 ] && [ "$(cat "$LF")" = en ]'
 out=$(cd "$REL" && ./install.sh --lang=pt 2>&1); rc=$?
@@ -95,15 +94,13 @@ out=$(cd "$REL" && ./install.sh --lang fr 2>&1); rc=$?
 check "lang: --lang fr refused, file unchanged" '[ $rc != 0 ] && [ "$(cat "$LF")" = pt ]'
 out=$(cd "$REL" && ./install.sh --lang 2>&1); rc=$?
 check "lang: --lang without a value refused" '[ $rc != 0 ]'
-rm -f "$LF"; out=$(cd "$REL" && FAKE_LOCALE='' LC_ALL='' LC_MESSAGES='' LANG=pt_PT.UTF-8 ./install.sh 2>&1); rc=$?
-check "lang: no Mac locale, LANG=pt_PT.UTF-8 -> pt" '[ $rc = 0 ] && [ "$(cat "$LF")" = pt ]'
-rm -f "$LF"; out=$(cd "$REL" && FAKE_LOCALE='' LC_ALL='' LC_MESSAGES='' LANG=C ./install.sh 2>&1); rc=$?
-check "lang: no Mac locale, LANG=C -> en" '[ $rc = 0 ] && [ "$(cat "$LF")" = en ]'
-rm -f "$LF"; out=$(cd "$REL" && FAKE_LOCALE=en_BR ./install.sh 2>&1); rc=$?
-check "lang: Mac locale en_BR (Brazil region) -> pt" '[ $rc = 0 ] && [ "$(cat "$LF")" = pt ]'
-printf 'xx' > "$LF"; out=$(cd "$REL" && FAKE_LOCALE=pt_BR ./install.sh 2>&1); rc=$?
-check "lang: a bad file is replaced from the locale" '[ $rc = 0 ] && [ "$(cat "$LF")" = pt ]'
-check "lang: the file holds only the code (no newline)" '[ "$(wc -c < "$LF" | tr -d " ")" = 2 ]'
+out=$(cd "$REL" && ./install.sh --lang auto 2>&1); rc=$?
+check "lang: --lang auto" '[ $rc = 0 ] && [ "$(cat "$LF")" = auto ]'
+out=$(cd "$REL" && FAKE_LOCALE=en_US ./install.sh 2>&1); rc=$?
+check "lang: auto is kept, whatever the computer's locale" '[ $rc = 0 ] && [ "$(cat "$LF")" = auto ]'
+printf 'xx' > "$LF"; out=$(cd "$REL" && ./install.sh 2>&1); rc=$?
+check "lang: a bad file becomes auto" '[ $rc = 0 ] && [ "$(cat "$LF")" = auto ]'
+check "lang: the file holds only the code (no newline)" '[ "$(wc -c < "$LF" | tr -d " ")" = 4 ]'
 
 # 4) easy installer, on a copy of the release: adb is off and the DJI USB device is there -> ADB on -> install.sh
 if [ -x "$REL/install-easy.sh" ] && [ "$(uname -s)" = Darwin ]; then

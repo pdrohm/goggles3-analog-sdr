@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Goggles 3 Analog: easy installer for macOS and Linux (Install.command runs this on a double-click).
-#   ./install-easy.sh [--lang en|pt]
+#   ./install-easy.sh [--lang auto|en|pt]
 # It finds adb (or downloads Google's platform-tools into ./platform-tools), turns on root ADB over USB when
 # needed (tools/duml_adb_enable.py, through uv or a local Python venv), waits for the goggles, then runs
 # ./install.sh with the same options. Nothing else is installed on this computer.
@@ -25,7 +25,7 @@ for a in "$@"; do
   case $a in --lang=*) ML=${a#--lang=};; esac
   prev=$a
 done
-case $ML in pt) ;; *) ML=en;; esac
+case $ML in pt|en) ;; *) ML=$(host_lang);; esac
 
 t() { if [ "$ML" = pt ]; then printf '%s\n' "$2"; else printf '%s\n' "$1"; fi; }
 step() { printf '\n>> %s\n' "$(t "$1" "$2")"; }

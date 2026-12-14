@@ -149,96 +149,59 @@ Not sent	Não enviado
 Tuned, not saved	Sintonizado, não salvo
 Radio not restored	Rádio não restaurado
 Settings	Configurações
-The goggles' console (More → tinkerglass): Home, a page per installed mod with its switches, settings and status, and the logs.	O console do óculos (Mais > tinkerglass): Início, uma página para cada mod instalado com as opções, configurações e status, e os logs.
 The installed mods: their switches, settings, status and logs	Os mods instalados: opções, configurações, status e logs
 Link	Link
-Serves the control interfaces of the tinkerglass USB mode: status, settings, files and app starts for the web app and PC apps, without ADB.	Atende as interfaces de controle do modo USB do tinkerglass: status, configurações, arquivos e apps para o app web e apps de PC, sem ADB.
 Menu	Menu
-Adds mod entries to the goggles' More menu and starts their apps.	Coloca os mods no menu Mais do óculos e abre os apps deles.
 Display	Tela
-Counts the UI's frames for the health check, lets apps hide the UI plane and keep the buttons while they show their own picture, takes screenshots, opens the console when the joystick is pushed left on the home screen, can turn off the double tap that opens Real View.	Conta os quadros da interface para o teste de saúde, deixa apps esconderem a interface e usarem os botões enquanto mostram a própria imagem, tira capturas de tela, abre o console com o joystick para a esquerda na tela inicial e pode desligar o toque duplo que abre a Real View.
 Status icons	Ícones de status
 all	todos
 active	ativos
-The status pills mods declare, on the goggles' screen next to DJI's own readouts. all: every pill, coloured when on and muted grey when off. active: only those that are on. off: none.	Os ícones de status dos mods, na tela do óculos ao lado dos da DJI. todos: cada ícone, colorido quando ligado e cinza quando desligado. ativos: só os ligados. desligado: nenhum.
 Double tap opens Real View	Toque duplo abre a Real View
-DJI's double tap on the goggles opens the front cameras' Real View. Off: a double tap no longer opens it; one while Real View is open still closes it.	O toque duplo da DJI no óculos abre a Real View das câmeras da frente. Desligado: o toque duplo não abre mais; com a Real View aberta, ele ainda fecha.
 Joystick left opens tinkerglass	Joystick para a esquerda abre o tinkerglass
-On the home screen, push the joystick left to open this console. Left in DJI's menus, panels and dialogs stays DJI's.	Na tela inicial, empurre o joystick para a esquerda para abrir este console. Nos menus, painéis e diálogos da DJI, a esquerda continua da DJI.
 Hub	Hub
-Owns the hardware that has room for one user and shares it with mods: the head IMU (more to come).	Controla o hardware que aceita só um usuário e divide com os mods: o sensor de movimento da cabeça (mais no futuro).
 Analog FPV	FPV analógico
-Analog 5.8 GHz video, received by the goggles' own radio.	Vídeo analógico de 5.8 GHz, recebido pelo próprio rádio do óculos.
-Analog video without a receiver module: the goggles' own O4 radio receives it. All four antennas are combined on the goggles (maximum-ratio combining), so the picture holds up better on a weak link; the 20 MHz bandwidth gives more colour and less grain. A band search lists the active channels. ANALOG is one more aircraft in the stock Select Aircraft menu; recording, the Album and switching back to O4 work as usual. Push the joystick up for a quick bar with band, channel and signal. Beta: Goggles 3 with firmware 01.00.1600 only.	Vídeo analógico sem módulo receptor: o próprio rádio O4 do óculos recebe. As quatro antenas são combinadas no óculos (combinação por razão máxima), então a imagem aguenta melhor um sinal fraco; a banda de 20 MHz dá mais cor e menos chuvisco. A busca na banda lista os canais ativos. ANALOG é mais uma aeronave no menu Selecionar Aeronave; gravação, Álbum e voltar para o O4 funcionam normalmente. Empurre o joystick para cima para a barra rápida com banda, canal e sinal. Beta: só Goggles 3 com firmware 01.00.1600.
 Bandwidth	Largura de banda
-20 MHz keeps more colour and less grain on a weak link. 10 MHz leaves the radio more spare time. The picture starts again within a second.	20 MHz mantém mais cor e menos chuvisco com sinal fraco. 10 MHz deixa o rádio mais livre. A imagem volta em até um segundo.
 Antennas	Antenas
 Best one	A melhor
 Two combined	Duas combinadas
 All four	As quatro
-All four antennas combined on the goggles, the best two, or the best one alone. Simulated: about 6 dB less noise with four equal antennas (3 dB with two), nothing lost when some are weak. The picture starts again within a second.	As quatro antenas combinadas no óculos, as duas melhores, ou só a melhor. Em simulação: cerca de 6 dB menos ruído com quatro antenas iguais (3 dB com duas), sem perda quando algumas estão fracas. A imagem volta em até um segundo.
 Picture shape	Formato da imagem
-16:9 fills the whole width, for a camera that sends 16:9 and looks squeezed in 4:3. The picture starts again a second or two later.	16:9 ocupa toda a largura, para câmera que envia 16:9 e fica apertada em 4:3. A imagem volta em um ou dois segundos.
 Reception HUD	HUD de recepção
 Right	Direita
 Left	Esquerda
-Antennas, channel and signal level beside the analog picture. Each antenna in use has bars for its level; green, amber and red say how good the picture is. It hides under DJI's menus and the quick bar, takes no button, and is in recordings.	Antenas, canal e nível de sinal ao lado da imagem analógica. Cada antena em uso tem barras com o nível; verde, amarelo e vermelho mostram a qualidade da imagem. Some sob os menus da DJI e a barra rápida, não usa botão e aparece nas gravações.
 HUD size	Tamanho do HUD
 Small	Pequeno
 Medium	Médio
 Large	Grande
 Extra large	Extra grande
-The reception HUD's size.	O tamanho do HUD de recepção.
 Click filter	Filtro de cliques
 Single samples	Amostras isoladas
 Phase impulses	Impulsos de fase
-White and black dots of a weak signal. Single samples: a sample of frequency far from both neighbours is replaced. Phase impulses: a sample of phase thrown off and back goes midway; on recordings of a weak link about 2.5 dB better. Applies at once.	Pontos brancos e pretos de sinal fraco. Amostras isoladas: troca a amostra de frequência longe das duas vizinhas. Impulsos de fase: a amostra de fase que pula e volta vai para o meio; em gravações de sinal fraco, cerca de 2.5 dB melhor. Vale na hora.
 Channel filter	Filtro de canal
-All four antennas: a 6 MHz low-pass on the combined signal before its phase is taken. On recordings of a weak link about 1 dB less noise, the finest detail a little softer. Applies at once.	As quatro antenas: um passa-baixa de 6 MHz no sinal combinado antes de tirar a fase. Em gravações de sinal fraco, cerca de 1 dB menos ruído, com os detalhes finos um pouco mais suaves. Vale na hora.
 Steady black level	Nível de preto estável
-Each line takes the smoothed black level instead of its own: fewer bright and dark stripes on a weak link. Applies at once.	Cada linha usa o nível de preto suavizado em vez do próprio: menos listras claras e escuras com sinal fraco. Vale na hora.
 Sync flywheel	Volante de sincronismo
-Line and field syncs are taken only where the camera's timing puts them; in noise the picture keeps its place instead of tearing or jumping. Off: any sync pulse is taken. Applies at once.	Os sincronismos de linha e de campo só valem onde o tempo da câmera os coloca; com ruído a imagem fica no lugar em vez de rasgar ou pular. Desligado: vale qualquer pulso de sincronismo. Vale na hora.
 Hold lost lines	Segurar linhas perdidas
-Lines with nothing of the picture left (the signal gone for a moment) show the frame before's, for up to two frames. Applies at once.	Linhas sem nada da imagem (o sinal sumiu por um momento) mostram as do quadro anterior, por até dois quadros. Vale na hora.
 Temporal filter	Filtro temporal
-Mixes still parts of the picture with the frame before: less grain. Applies at once.	Mistura as partes paradas da imagem com o quadro anterior: menos chuvisco. Vale na hora.
 Search on open	Buscar ao abrir
-In analog mode, opening the channel list searches the band by itself when the last search is old or found no video. Never while a picture is on air, and a search stops the picture. In O4 mode only the very first entry searches.	No modo analógico, abrir a lista de canais busca a banda sozinho quando a última busca é antiga ou não achou vídeo. Nunca com imagem no ar, e a busca para a imagem. No modo O4, só a primeira entrada busca.
 Tune the analog radio, search the band	Sintonizar o rádio analógico, buscar a banda
 Analog quick bar	Barra rápida analógica
 Band and channel at the foot of the picture	Banda e canal na parte de baixo da imagem
 In Select Aircraft, pick ANALOG	Em Selecionar Aeronave, escolha ANALOG
 Aircraft List	Lista de aeronaves
-Hide aircraft you don't fly from the goggles' Select Aircraft list.	Esconda da lista Selecionar Aeronave as aeronaves que você não usa.
-Each aircraft in the list has a switch (More → tinkerglass → Mods → Aircraft List); switch it off and the row is no longer shown. Only the list changes: the goggles still pair with and switch to every aircraft, from the remote controller too, and the aircraft the list marks as selected stays in it even when it is switched off (while Analog is on, ANALOG is the one marked; with every aircraft off, the selected one stays). Rows other mods add, like Analog's ANALOG, stay too. Changes apply the next time the list opens.	Cada aeronave da lista tem uma opção (Mais > tinkerglass > Mods > Lista de aeronaves); desligue e a linha some. Só a lista muda: o óculos ainda pareia e troca para qualquer aeronave, pelo controle também, e a aeronave marcada como selecionada fica na lista mesmo desligada (com o Analógico ligado, ANALOG é a marcada; com todas desligadas, a selecionada fica). Linhas de outros mods, como a ANALOG, também ficam. As mudanças valem na próxima vez que a lista abrir.
-DJI's list names this row DJI Avata; it is the aircraft type the firmware calls DJI Neo 3.	A lista da DJI chama esta linha de DJI Avata; é o tipo de aeronave que o firmware chama de DJI Neo 3.
 Background	Fundo
-A calm background for the home screen, drawn on the goggles, or your own picture.	Um fundo calmo para a tela inicial, desenhado no óculos, ou a sua própria imagem.
-Choose the home screen background on the goggles (More → tinkerglass → Mods → Background): the tinkerglass mark on contour lines, Aurora, Stars or Contours, all dark and quiet behind the menus, shipped as pictures with the mod; your own picture (pick it in the app, it is converted to a 1920×1080 JPEG in the browser); or DJI's. The stock pictures stay untouched.	Escolha o fundo da tela inicial no óculos (Mais > tinkerglass > Mods > Fundo): a marca do tinkerglass sobre curvas de nível, Aurora, Estrelas ou Curvas, todos escuros e calmos atrás dos menus, enviados como imagens com o mod; a sua própria imagem (escolha no app, ela vira um JPEG de 1920×1080 no navegador); ou o da DJI. As imagens originais não mudam.
 Aurora	Aurora
 Stars	Estrelas
 Contours	Curvas
 My picture	Minha imagem
 DJI picture	Imagem da DJI
-Shows at once. My picture: the one you upload in the app (DJI's while there is none).	Aparece na hora. Minha imagem: a que você envia pelo app (a da DJI enquanto não houver).
 Background picture	Imagem de fundo
-Any picture; it is scaled to 1920×1080 in the browser. Uploading chooses My picture as the background.	Qualquer imagem; ela é ajustada para 1920×1080 no navegador. Enviar escolhe Minha imagem como fundo.
 OSD Fonts	Fontes do OSD
-Choose the typefaces of the OSD: the flight controller's overlay (Betaflight / INAV) and the goggles' own readouts.	Escolha as fontes do OSD: a sobreposição da controladora (Betaflight / INAV) e as leituras do próprio óculos.
 Your own typeface (.dpf)	Sua própria fonte (.dpf)
-Made in the app from a TTF; font=uploaded serves it, the symbols still come from icons.	Feita no app a partir de um TTF; font=uploaded usa ela, e os símbolos continuam vindo dos ícones.
 Your own goggles OSD typeface (.ofa)	Sua própria fonte do OSD do óculos (.ofa)
-Made in the app from a TTF (or by gen_ofa.py); goggles_font=uploaded serves it. One atlas holds all four OSD sizes.	Feita no app a partir de um TTF (ou pelo gen_ofa.py); goggles_font=uploaded usa ela. Um atlas tem os quatro tamanhos do OSD.
 Overlay typeface	Fonte da sobreposição
-auto = the canvas's own set (Betaflight's art on the BF canvas, INAV's on the INAV canvas).	auto = o conjunto da própria tela (a arte do Betaflight na tela BF, a do INAV na tela INAV).
 Overlay symbols	Símbolos da sobreposição
-auto = the canvas's own symbols; dji = DJI's own art with your typeface (nothing of it is stored).	auto = os símbolos da própria tela; dji = a arte da DJI com a sua fonte (nada disso é gravado).
 Goggles OSD typeface	Fonte do OSD do óculos
-The goggles' own readouts (voltage, battery, timer, bitrate). dji = DJI's own typeface, nothing served. A change reloads the goggles' UI (about a second).	As leituras do próprio óculos (tensão, bateria, tempo, bitrate). dji = a fonte da DJI, nada substituído. Uma mudança recarrega a interface do óculos (cerca de um segundo).
 Sounds	Sons
-Choose how the goggles' button clicks sound (soft clicks, chimes, bubbles, wood or a quiet tick) and how loud the buzzer is.	Escolha o som dos cliques dos botões do óculos (clique suave, sino, bolha, madeira ou um tique baixo) e o volume do buzzer.
-Replaces the navigation clicks (move, select, back) and the connected chime with designed buzzer patterns. Warnings, recording and every other sound keep their stock pattern. A volume slider makes the sounds quieter or up to about twice as loud; with Apply to all sounds on (the default) the volume and Off cover every buzzer sound, warnings included. Turn it off to keep warnings at the stock volume and never silent. A new choice or volume applies at once and plays once as a preview.	Troca os cliques de navegação (mover, selecionar, voltar) e o som de conectado por padrões de buzzer novos. Avisos, gravação e os outros sons ficam como os originais. Um controle de volume deixa os sons mais baixos ou até cerca de duas vezes mais altos; com Aplicar a todos os sons ligado (o padrão), o volume e o Desligado valem para todos os sons do buzzer, avisos também. Desligue para manter os avisos no volume original e nunca mudos. Uma escolha ou volume novo vale na hora e toca uma vez como prévia.
 Melody / Mute	Melodia / Mudo
 Original	Original
 Soft click	Clique suave
@@ -246,14 +209,10 @@ Chime	Sino
 Bubble	Bolha
 Wood	Madeira
 Tick	Tique
-The melody of the move, select and back clicks and the connected chime. Off mutes them, and with Apply to all sounds on every other sound too, warnings included.	A melodia dos cliques de mover, selecionar e voltar e do som de conectado. Desligado deixa eles mudos e, com Aplicar a todos os sons ligado, todos os outros sons também, avisos incluídos.
 Buzzer volume	Volume do buzzer
-Loudness of the button clicks, and with Apply to all sounds on of every buzzer sound (100 % = as designed; Original at 100 % is exactly stock).	Volume dos cliques dos botões e, com Aplicar a todos os sons ligado, de todos os sons do buzzer (100 % = como foi feito; Original em 100 % é igual ao de fábrica).
 Apply to all sounds	Aplicar a todos os sons
-On: the volume and Mute (Off) also cover warnings, recording and every other buzzer sound. Off: those keep the stock volume and always sound.	Ligado: o volume e o Mudo (Desligado) valem também para avisos, gravação e todos os outros sons do buzzer. Desligado: esses ficam no volume original e sempre tocam.
 Band and channel	Banda e canal
 DEVICES & VIEWERS	APARELHOS E ESPECTADORES
-Two independent parts. The overlay a Betaflight or INAV flight shows is drawn by the goggles from four bitmap font atlases (MxDisplayPortBF/INAV HD/Auto): the mod serves its own sheets in their place, and takes the typeface (the ASCII cells) and the symbols (units, batteries, arrows, artificial horizon) from independent sources: INAV's HD character set, Betaflight's MAX7456 fonts (betaflight, clarity, default, bold, digital, large, vision), a hyperlegible TTF, or your own font converted in the app - and, for the symbols, DJI's own art. 'auto' keeps each canvas in its own set. The goggles' own OSD text (the voltage, battery, timer and bitrate readouts) is drawn from four font faces: the mod serves their glyphs from an atlas - INAV's 24x36 set, Atkinson Hyperlegible or your own font - with DJI's spacing, and DJI's icons stay. The rest of the UI is not touched, and nothing is written to disk, so switching back to DJI's is exact.	Duas partes separadas. A sobreposição de um voo com Betaflight ou INAV é desenhada pelo óculos a partir de quatro atlas de fonte (MxDisplayPortBF/INAV HD/Auto): o mod coloca as próprias folhas no lugar delas, com a fonte (as letras ASCII) e os símbolos (unidades, baterias, setas, horizonte artificial) de fontes separadas: o conjunto HD do INAV, as fontes MAX7456 do Betaflight (betaflight, clarity, default, bold, digital, large, vision), um TTF bem legível ou a sua própria fonte convertida no app, e, para os símbolos, a arte da própria DJI. 'auto' deixa cada tela no seu conjunto. O texto do OSD do próprio óculos (tensão, bateria, tempo e bitrate) usa quatro fontes: o mod serve as letras de um atlas (o conjunto 24x36 do INAV, Atkinson Hyperlegible ou a sua própria fonte) com o espaçamento da DJI, e os ícones da DJI ficam. O resto da interface não muda e nada é gravado, então voltar para a da DJI é exato.
 # with video	# com vídeo
 # found	# achados
 about # s	cerca de # s

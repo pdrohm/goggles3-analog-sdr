@@ -34,9 +34,10 @@ which checks the firmware, copies the files, checks every copy and turns on the 
 older version in place. On Linux, the first time, it can ask to add a udev rule (with `sudo`) so that your user
 can open the goggles' USB.
 
-**Language of the menus:** English or Portuguese, from your computer's language. To pick one:
-`./install-easy.sh --lang pt` (or `--lang en`; `./install.sh` takes the same option). An install without
-`--lang` keeps the language that is already on the goggles.
+**Language of the menus:** the tinkerglass menus follow the goggles' own language (Settings > About):
+Portuguese when the goggles are in Portuguese, English for any other language. To fix one:
+`./install-easy.sh --lang pt` (or `--lang en`, or `--lang auto` to follow the goggles again; `./install.sh` takes
+the same option). An install without `--lang` keeps the choice that is already on the goggles.
 
 **Windows:** not supported yet. Turning on ADB needs the libusb/WinUSB driver on the goggles' USB interface 4
 (installed by hand with Zadig), and `install.sh` needs a bash shell. This is not tested. Use a Mac or Linux.
@@ -44,7 +45,7 @@ can open the goggles' USB.
 ### Install by hand (with your own adb and Python)
 
 With `adb` (macOS: `brew install android-platform-tools`) and Python 3 installed, open a terminal in the
-unzipped folder and run `./install.sh` (option: `--lang en|pt`).
+unzipped folder and run `./install.sh` (option: `--lang auto|en|pt`).
 
 ### Analog or digital
 
@@ -137,9 +138,10 @@ não aparece no `adb`, ele liga o ADB root pelo USB (até desligar o óculos) co
 os arquivos, confere cada cópia e liga a partida automática. Ele também atualiza uma versão antiga. No Linux, na
 primeira vez, ele pode pedir para adicionar uma regra do udev (com `sudo`) para o seu usuário abrir o USB do óculos.
 
-**Idioma dos menus:** português ou inglês, pelo idioma do computador. Para escolher:
-`./install-easy.sh --lang pt` (ou `--lang en`; o `./install.sh` aceita a mesma opção). Uma instalação sem
-`--lang` mantém o idioma que já está no óculos.
+**Idioma dos menus:** os menus do tinkerglass seguem o idioma do próprio óculos (Configurações > Sobre):
+português quando o óculos está em português, inglês para qualquer outro idioma. Para fixar um:
+`./install-easy.sh --lang pt` (ou `--lang en`, ou `--lang auto` para voltar a seguir o óculos; o `./install.sh`
+aceita a mesma opção). Uma instalação sem `--lang` mantém a escolha que já está no óculos.
 
 **Windows:** ainda não funciona. Ligar o ADB precisa do driver libusb/WinUSB na interface USB 4 do óculos
 (instalado na mão com o Zadig), e o `install.sh` precisa de um shell bash. Isso não foi testado. Use Mac ou Linux.
@@ -147,7 +149,7 @@ primeira vez, ele pode pedir para adicionar uma regra do udev (com `sudo`) para 
 ### Instalar na mão (com seu adb e Python)
 
 Com o `adb` (no macOS: `brew install android-platform-tools`) e o Python 3 instalados, abra um terminal na pasta
-descompactada e rode `./install.sh` (opção: `--lang en|pt`).
+descompactada e rode `./install.sh` (opção: `--lang auto|en|pt`).
 
 ### Analógico ou digital
 
