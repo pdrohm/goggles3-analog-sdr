@@ -1,0 +1,248 @@
+diff --git a/device/lib/ui/draw.c b/device/lib/ui/draw.c
+index 3a6f413..675fc1a 100644
+--- a/device/lib/ui/draw.c
++++ b/device/lib/ui/draw.c
+@@ -3,11 +3,13 @@
+  * rectangles, text and console panes. Pure CPU on the BGRA canvas.
+  * SPDX-License-Identifier: AGPL-3.0-or-later
+  */
++#include <ctype.h>
+ #include <math.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+ 
++#include "tgc.h"
+ #include "ui_internal.h"
+ 
+ /* ---- palette (the app's dark theme) ------------------------------------ */
+@@ -23,6 +25,106 @@
+ #define C_DANGER     0xffff6b6bu
+ #define C_FAIL       0xffe5534bu   /* the pill of a note that reports a failure */
+ 
++/* ---- translation ------------------------------------------------------- */
++/* goggles3-analog patch: the console in Portuguese. TR_PT (tr_pt.inc, made from lang/pt.tsv at build time) pairs an
++ * English string with its translation, sorted by strcmp. A string with numbers also matches its template, where each
++ * run of digits is a '#' ("Up 2h 5m" -> "Up #h #m"); the numbers go back in, in order. The language is the first line
++ * of config/lang ("pt" or "en"; $TG_LANG on the host), read once per process. */
++#include "tr_pt.inc"
++
++static int tr_lang = -1;
++
++static int tr_on(void) {
++    if (tr_lang >= 0) return tr_lang;
++    char v[8] = { 0 };
++    const char *e = getenv("TG_LANG");
++    if (e) snprintf(v, sizeof v, "%s", e);
++    else {
++        char p[TGC_PATH_MAX];
++        tgc_join(p, sizeof p, TG_PATH_CONFIG, "lang");
++        FILE *f = fopen(p, "r");
++        if (f) {
++            if (!fgets(v, sizeof v, f)) v[0] = 0;
++            fclose(f);
++        }
++    }
++    tr_lang = !strncmp(v, "pt", 2);
++    return tr_lang;
++}
++
++static const char *tr_find(const char *s) {
++    size_t lo = 0, hi = sizeof TR_PT / sizeof TR_PT[0];
++    while (lo < hi) {
++        size_t mid = (lo + hi) / 2;
++        int c = strcmp(s, TR_PT[mid][0]);
++        if (!c) return TR_PT[mid][1];
++        if (c < 0) hi = mid;
++        else lo = mid + 1;
++    }
++    return NULL;
++}
++
++static char *tr_ring(void) {
++    static __thread char ring[8][256];
++    static __thread unsigned ri;
++    return ring[ri++ & 7];
++}
++
++static const char *tr_one(const char *s) {
++    const char *t = tr_find(s);
++    if (t) return t;
++    if (!strpbrk(s, "0123456789") || strlen(s) > 200) return s;
++    char key[208], num[8][24];
++    int nn = 0;
++    size_t k = 0;
++    for (const char *p = s; *p;) {
++        if (isdigit((unsigned char)*p)) {
++            if (nn == 8) return s;
++            size_t j = 0;
++            while (isdigit((unsigned char)*p)) {
++                if (j < sizeof num[0] - 1) num[nn][j++] = *p;
++                p++;
++            }
++            num[nn++][j] = 0;
++            key[k++] = '#';
++        } else key[k++] = *p++;
++    }
++    key[k] = 0;
++    if (!(t = tr_find(key))) return s;
++    char *o = tr_ring();
++    size_t m = 0;
++    int ni = 0;
++    for (const char *p = t; *p && m < 255; p++) {
++        if (*p == '#' && ni < nn) for (const char *q = num[ni++]; *q && m < 255; q++) o[m++] = *q;
++        else o[m++] = *p;
++    }
++    o[m] = 0;
++    return o;
++}
++
++/* Parts joined by "  ·  " (a status line, a hint) are translated one by one. */
++const char *tg_ui_tr(const char *s) {
++    static const char SEP[] = "  ·  ";
++    if (!s || !*s || !tr_on()) return s;
++    const char *t = tr_find(s);
++    if (t) return t;
++    if (!strstr(s, SEP) || strlen(s) > 255) return tr_one(s);
++    char part[256], out[256];
++    size_t m = 0;
++    for (const char *p = s; p;) {
++        const char *e = strstr(p, SEP);
++        size_t n = e ? (size_t)(e - p) : strlen(p);
++        memcpy(part, p, n);
++        part[n] = 0;
++        m += (size_t)snprintf(out + m, sizeof out - m, "%s%s", tr_one(part), e ? SEP : "");
++        if (m >= sizeof out) return s;
++        p = e ? e + sizeof SEP - 1 : NULL;
++    }
++    char *o = tr_ring();
++    memcpy(o, out, m + 1);
++    return o;
++}
++
+ /* ---- fonts ------------------------------------------------------------- */
+ 
+ static const char *const FONT_FILES[TG_FONT_COUNT] = { "body.tgf", "strong.tgf", "small.tgf", "title.tgf", "mono.tgf" };
+@@ -186,7 +288,7 @@ int tg_ui_line_height(tg_ui *ui, int font) {
+     return font >= 0 && font < TG_FONT_COUNT ? ui->font[font].line_h : 0;
+ }
+ 
+-int tg_ui_text_width(tg_ui *ui, int font, const char *s) {
++static int width_raw(tg_ui *ui, int font, const char *s) {
+     if (font < 0 || font >= TG_FONT_COUNT || !s) return 0;
+     int w = 0;
+     glyph_t g;
+@@ -194,7 +296,7 @@ int tg_ui_text_width(tg_ui *ui, int font, const char *s) {
+     return w;
+ }
+ 
+-int tg_ui_text(tg_ui *ui, int font, int x, int y, const char *s, uint32_t argb) {
++static int text_raw(tg_ui *ui, int font, int x, int y, const char *s, uint32_t argb) {
+     if (font < 0 || font >= TG_FONT_COUNT || !s) return 0;
+     const ui_font *f = &ui->font[font];
+     int pen = x;
+@@ -218,8 +320,15 @@ int tg_ui_text(tg_ui *ui, int font, int x, int y, const char *s, uint32_t argb)
+     return pen - x;
+ }
+ 
++int tg_ui_text_width(tg_ui *ui, int font, const char *s) { return width_raw(ui, font, tg_ui_tr(s)); }
++
++int tg_ui_text(tg_ui *ui, int font, int x, int y, const char *s, uint32_t argb) {
++    return text_raw(ui, font, x, y, tg_ui_tr(s), argb);
++}
++
+ /* text cut to max_w with "…" */
+ static int text_fit(tg_ui *ui, int font, int x, int y, const char *s, int max_w, uint32_t argb) {
++    s = tg_ui_tr(s);
+     if (!s || !*s || max_w <= 0) return 0;
+     int ellipsis = tg_ui_text_width(ui, font, "…"), w = 0;
+     const char *p = s, *fit = s;
+@@ -229,7 +338,7 @@ static int text_fit(tg_ui *ui, int font, int x, int y, const char *s, int max_w,
+         if (w > max_w) break;
+         if (w <= max_w - ellipsis) fit = p;
+     }
+-    if (w <= max_w) return tg_ui_text(ui, font, x, y, s, argb);
++    if (w <= max_w) return text_raw(ui, font, x, y, s, argb);
+     if (ellipsis > max_w) return 0;
+     char buf[256];
+     size_t n = (size_t)(fit - s);
+@@ -239,7 +348,7 @@ static int text_fit(tg_ui *ui, int font, int x, int y, const char *s, int max_w,
+     }
+     memcpy(buf, s, n);
+     memcpy(buf + n, "…", sizeof "…");
+-    return tg_ui_text(ui, font, x, y, buf, argb);
++    return text_raw(ui, font, x, y, buf, argb);
+ }
+ 
+ /* ---- screens ----------------------------------------------------------- */
+@@ -1014,7 +1123,7 @@ static int wrap_lines(tg_ui *ui, int font, const char *text, int max_w, char out
+             memcpy(buf, p, (size_t)take);
+             buf[take] = 0;
+             char *sp = strrchr(buf, ' ');
+-            if (tg_ui_text_width(ui, font, buf) <= max_w) break;
++            if (width_raw(ui, font, buf) <= max_w) break;
+             if (!sp) { if (take > 1) take--; else break; continue; }
+             take = (int)(sp - buf);
+             if (take <= 0) break;
+@@ -1030,6 +1139,8 @@ static int wrap_lines(tg_ui *ui, int font, const char *text, int max_w, char out
+ }
+ 
+ int tg_ui_dialog(tg_ui *ui, const char *title, const char *text, const char *ok, const char *alt, int danger) {
++    char ttext[512];
++    if (text) { snprintf(ttext, sizeof ttext, "%s", tg_ui_tr(text)); text = ttext; }
+     pb c = cbox(ui);
+     int w = 720, h = 410, x = c.x + (c.w - w) / 2, y = c.y + (c.h - h) / 2;
+     pb box = { x, y, w, h };
+@@ -1048,7 +1159,7 @@ int tg_ui_dialog(tg_ui *ui, const char *title, const char *text, const char *ok,
+             char lines[3][160];
+             int nl = 0;
+             wrap_lines(ui, TG_FONT_BODY, text, w - 80, lines, &nl);
+-            for (int i = 0; i < nl; i++) tg_ui_text(ui, TG_FONT_BODY, x + 40, y + 92 + i * 48, lines[i], C_MUTED);
++            for (int i = 0; i < nl; i++) text_raw(ui, TG_FONT_BODY, x + 40, y + 92 + i * 48, lines[i], C_MUTED);
+         }
+         int bw = (w - 3 * 28) / 2, by = y + h - 40 - 84, bh = 84;
+         int bxx[2] = { x + 28, x + 28 + bw + 28 };
+@@ -1088,7 +1199,7 @@ static int fit_bytes(tg_ui *ui, int font, const char *text, int len, int max_w)
+         while (cut > lo && ((unsigned char)text[cut] & 0xc0) == 0x80) cut--;
+         memcpy(buf, text, (size_t)cut);
+         buf[cut] = 0;
+-        if (cut > lo && tg_ui_text_width(ui, font, buf) <= max_w) lo = cut;
++        if (cut > lo && width_raw(ui, font, buf) <= max_w) lo = cut;
+         else hi = mid - 1;
+     }
+     if (lo) return lo;
+@@ -1157,7 +1268,7 @@ int tg_ui_detail(tg_ui *ui, const char *title, const char *text, int level) {
+             int k = len[first + i] < 255 ? len[first + i] : 255;
+             memcpy(buf, text + start[first + i], (size_t)k);
+             buf[k] = 0;
+-            tg_ui_text(ui, TG_FONT_MONO, x + pad, top + i * lh, buf, 0xffc9d4d5u);
++            text_raw(ui, TG_FONT_MONO, x + pad, top + i * lh, buf, 0xffc9d4d5u);
+         }
+         char hint[96];
+         if (n > vis) snprintf(hint, sizeof hint, "UP DOWN  scroll   ·   OK  close   ·   %d-%d of %d", first + 1,
+diff --git a/device/lib/ui/font/gen_font.py b/device/lib/ui/font/gen_font.py
+index babfebd..455a4f5 100644
+--- a/device/lib/ui/font/gen_font.py
++++ b/device/lib/ui/font/gen_font.py
+@@ -23,6 +23,8 @@ FACES = {"regular": ("AtkinsonHyperlegible-Regular.ttf", None), "bold": ("Atkins
+ FONTS = {"body": ("regular", 34), "strong": ("bold", 34), "small": ("regular", 26), "title": ("bold", 52),
+          "mono": ("mono", 26)}
+ EXTRA = "·…–—‹›°×"
++# goggles3-analog patch: the Portuguese console (lang/pt.tsv)
++EXTRA += "áàâãéêíóôõúüçÁÀÂÃÉÊÍÓÔÕÚÇ"
+ CHARS = [chr(c) for c in range(32, 127)] + list(EXTRA)
+ 
+ 
+diff --git a/device/lib/ui/tg_ui.h b/device/lib/ui/tg_ui.h
+index 98023de..728d44c 100644
+--- a/device/lib/ui/tg_ui.h
++++ b/device/lib/ui/tg_ui.h
+@@ -72,6 +72,8 @@ void tg_ui_outline(tg_ui *ui, int x, int y, int w, int h, int radius, int width,
+  * Returns the advance width. */
+ int tg_ui_text(tg_ui *ui, int font, int x, int y, const char *s, uint32_t argb);
+ int tg_ui_text_width(tg_ui *ui, int font, const char *s);
++/* The console language's text for an English string (the string itself when there is none). */
++const char *tg_ui_tr(const char *s);
+ int tg_ui_line_height(tg_ui *ui, int font);
+ 
+ /* ---- the two-pane screen ------------------------------------------------ */

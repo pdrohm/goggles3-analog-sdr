@@ -17,6 +17,7 @@ No external receiver, no module, no extra antenna: the goggles receive your anal
 | **v0.2** | stable, [release zip](https://github.com/pdrohm/goggles3-analog-sdr/releases/latest) | color video, ~7 ms drawing, radio watchdog |
 | v0.3 | beta, in `build/` | color that holds with a weak signal |
 | v0.4 | beta, in `versions/2026-12-12_v0.4_mode_switch/` | switch analog / digital from the menu, no computer |
+| v0.5 | beta, not tested on the goggles yet | the tinkerglass platform: ANALOG in Select Aircraft, four antennas, quick bar, O4-armed guard |
 
 ## What works
 
@@ -29,8 +30,8 @@ No external receiver, no module, no extra antenna: the goggles receive your anal
 - **Radio watchdog:** if the radio stops answering, it is started again (~1 minute).
 - Fast gain control (strong signal up close) and a **"SEM SINAL"** (no signal) snow screen.
 - The video pauses while the DJI menu is open and comes back when it closes.
-- **v0.4 beta:** turn analog on from the menu in ~15 s; going back to digital restarts the goggles; boot
-  remembers the last mode.
+- **v0.4 beta:** turn analog on from the menu in ~15 s; going back to digital restarts the goggles. The
+  goggles always start in digital, with the Analog menu ready.
 
 Tested only on **Goggles 3, firmware 01.00.1600 (build 38460)**. The scripts do nothing on any other build.
 
@@ -72,7 +73,8 @@ Raw I/Q recordings and the full device backup are not in the repository. Older l
 
 ## Credits
 
-Built on [OpenDJI](https://github.com/LAP87/OpenDJI), [OpenGoggles](https://github.com/morrob955/OpenGoggles),
+Since v0.5 the analog receiver, its menus and its safety checks are
+[tinkerglass](https://github.com/tinkerglass-org/tinkerglass) (Analog FPV by MacieGx). Built on [OpenDJI](https://github.com/LAP87/OpenDJI), [OpenGoggles](https://github.com/morrob955/OpenGoggles),
 [shramko-analog-fpv-link](https://github.com/AndriiShramko/shramko-analog-fpv-link) and
 [toolya](https://github.com/grom-labs/toolya). See [THIRD-PARTY.md](THIRD-PARTY.md).
 

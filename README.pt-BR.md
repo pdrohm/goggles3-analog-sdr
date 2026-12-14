@@ -30,8 +30,8 @@ Sem receptor externo, sem módulo, sem antena extra: o óculos recebe o seu dron
 - **Vigia do rádio:** se o rádio para de responder, ele é ligado de novo (~1 minuto).
 - Controle de ganho rápido (sinal forte de perto) e tela **"SEM SINAL"** com chuvisco.
 - O vídeo pausa com o menu da DJI aberto e volta quando o menu fecha.
-- **v0.4 beta:** liga o analógico pelo menu em ~15 s; voltar ao digital reinicia o óculos; a partida lembra o
-  último modo.
+- **v0.4 beta:** liga o analógico pelo menu em ~15 s; voltar ao digital reinicia o óculos. O óculos
+  sempre liga no digital, com o menu Analog pronto.
 
 Testado só no **Goggles 3, firmware 01.00.1600 (build 38460)**. Em outro build os scripts não fazem nada.
 
@@ -73,7 +73,8 @@ As gravações brutas (I/Q) e o backup completo do óculos não estão no reposi
 
 ## Créditos
 
-Feito sobre o [OpenDJI](https://github.com/LAP87/OpenDJI), o [OpenGoggles](https://github.com/morrob955/OpenGoggles),
+Desde a v0.5 o receptor analógico, os menus e as travas de segurança são o
+[tinkerglass](https://github.com/tinkerglass-org/tinkerglass) (Analog FPV, do MacieGx). Feito sobre o [OpenDJI](https://github.com/LAP87/OpenDJI), o [OpenGoggles](https://github.com/morrob955/OpenGoggles),
 o [shramko-analog-fpv-link](https://github.com/AndriiShramko/shramko-analog-fpv-link) e o
 [toolya](https://github.com/grom-labs/toolya). Veja o [THIRD-PARTY.md](THIRD-PARTY.md).
 

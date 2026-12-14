@@ -2,7 +2,7 @@
 
 [English](#english) · [Português](#português)
 
-> **Only DJI Goggles 3 on firmware 01.00.1600 (build 38460).** On any other device or firmware the scripts exit
+> **Only DJI Goggles 3 on firmware 01.00.1600 (build 38460).** On any other device or firmware the scripts stop
 > and do nothing. Receive only. It writes only to `/cache/upgrade_test` and `/data/local/tmp`. Use at your own
 > risk. Not affiliated with DJI.
 
@@ -10,163 +10,180 @@
 
 ## English
 
-This guide installs **v0.2 (stable)** from the release zip. It takes about 10 minutes, one time.
-
 ### You need
 
 - DJI Goggles 3 on firmware **01.00.1600**.
-- A USB-C cable and a Mac or Linux computer (tested on macOS).
-- `adb` (Android platform-tools). macOS: `brew install android-platform-tools`.
-- Python 3.
-- The release zip `goggles3-analog-v0.2.0.zip` from
-  [Releases](https://github.com/pdrohm/goggles3-analog-sdr/releases/latest), unzipped.
+- A USB-C **data** cable and a Mac or Linux computer (tested on macOS). Windows: see below.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) or [Python 3](https://www.python.org/downloads/).
+  The installer gets `adb` by itself.
 
-### 1. Turn on root ADB
+### Install (the easy way)
 
-Power the goggles on and connect them to the computer by USB. Then:
+1. Download the latest `goggles3-analog-v*.zip` from
+   [Releases](https://github.com/pdrohm/goggles3-analog-sdr/releases/latest) and unzip it.
+2. Turn the goggles on and connect them to the computer by USB. Wait for the normal screen.
+3. **Mac:** double-click `Install.command`. The first time, macOS may say it cannot check the developer: open
+   **System Settings > Privacy & Security**, click **Open Anyway**, then double-click `Install.command` again.
+   **Linux:** open a terminal in the unzipped folder and run `./install-easy.sh`.
+4. Wait for **DONE**, then power the goggles off and on.
 
-```sh
-git clone https://github.com/pdrohm/goggles3-analog-sdr.git
-cd goggles3-analog-sdr
-python3 -m venv .venv
-.venv/bin/pip install pyusb libusb-package
-.venv/bin/python -I goggles3-backup/scripts/duml_adb_enable.py --enable --i-approve --out /tmp/g3_adb
-adb devices
-```
+What it does: it finds `adb`, or downloads Google's platform-tools into `platform-tools/` in the same folder. If
+the goggles are not in `adb`, it turns on root ADB over USB (until the next power-off) with
+`tools/duml_adb_enable.py` (through `uv`, or a local Python venv in `python-venv/`). Then it runs `./install.sh`,
+which checks the firmware, copies the files, checks every copy and turns on the autostart. It also updates an
+older version in place. On Linux, the first time, it can ask to add a udev rule (with `sudo`) so that your user
+can open the goggles' USB.
 
-The script prints `USB torn down ... (expected)`, then `adb devices` lists the goggles.
-Root ADB lasts **until the next power-off**. Repeat this step any time you need adb again.
+**Language of the menus:** English or Portuguese, from your computer's language. To pick one:
+`./install-easy.sh --lang pt` (or `--lang en`; `./install.sh` takes the same option). An install without
+`--lang` keeps the language that is already on the goggles.
 
-### 2. Copy the files
+**Windows:** not supported yet. Turning on ADB needs the libusb/WinUSB driver on the goggles' USB interface 4
+(installed by hand with Zadig), and `install.sh` needs a bash shell. This is not tested. Use a Mac or Linux.
 
-In the unzipped `goggles3-analog-v0.2.0` folder:
+### Install by hand (with your own adb and Python)
 
-```sh
-adb shell mkdir -p /data/local/tmp/odji/ui/mods /data/local/tmp/odji/autostart /cache/upgrade_test
-adb push s2_sdr_fpvd s2_usb3_ctl die_probe /data/local/tmp/
-adb push s2_ap_hook_g3.bin /data/local/tmp/s2_ap_hook.bin
-adb push libodji_loader.so /data/local/tmp/odji/ui/
-adb push mod_display_hook.so mod_input_guard.so mod_menu_inject.so mod_sdr_view.so /data/local/tmp/odji/ui/mods/
-adb push bringup_on.sh watchdog.sh /data/local/tmp/odji/autostart/
-adb push persist.sh /cache/upgrade_test/persist.sh
-adb shell chmod 755 /data/local/tmp/s2_sdr_fpvd /data/local/tmp/s2_usb3_ctl /data/local/tmp/die_probe /cache/upgrade_test/persist.sh
-```
+With `adb` (macOS: `brew install android-platform-tools`) and Python 3 installed, open a terminal in the
+unzipped folder and run `./install.sh` (option: `--lang en|pt`).
 
-Do **not** copy `mod_analog_menu.so` into `mods/`. It is an older menu, and the loader loads every file in that
-folder.
+### Analog or digital
 
-### 3. Turn on the autostart
+v0.5:
 
-```sh
-adb shell 'C=/cache/upgrade_test; CMD="/system/bin/sh $C/persist.sh # upgrade_test"; printf "%s" "$CMD" > $C/UP_INFO_BLK_UP_TEST_SAVED_CMD; printf "upgrade_tag:client_saved_cmd_size\nvalue:0x%x\n" ${#CMD} > $C/upgrade_info; sync'
-```
+- **Select Aircraft > ANALOG** (the last row): analog comes on, no restart. The first time it searches the band
+  and lists the active channels: pick yours.
+- Joystick up over the analog picture: the quick bar (band, channel, signal).
+- **Select Aircraft >** your O4 aircraft: back to digital, no restart.
+- Analog is refused while an O4 aircraft is armed.
+- At power-on the goggles always start in digital. Settings: **More > tinkerglass**.
 
-At each power-on the stock `upgrade_test` tool runs this saved command, and `persist.sh` saves it again for the
-next boot (idea from [OpenGoggles](https://github.com/morrob955/OpenGoggles)).
+v0.4:
 
-### 4. Restart the goggles
+- **Analog video** in the Analog menu: analog comes on in about 15 seconds, no restart.
+- **Back to digital (restarts)** > **Yes**: the goggles restart in digital mode.
+- At power-on the goggles always start in digital, with the Analog menu ready.
 
-Power the goggles off and on. After about a minute, **Analog** is the last item of the side menu, and the video
-starts on 5800 MHz (F4). Pick your band and channel in **Analog**, or use **Scan channels**.
+### Remove
 
-### Turn it off or remove it
+In the same folder: `./uninstall.sh`, then power the goggles off and on. A DJI firmware update or a factory
+reset also removes everything.
 
-You need root ADB again (step 1) for these.
-
-- Pause the autostart and keep the files: `adb shell touch /data/local/tmp/odji/autostart-off`
-- Remove everything:
-
-  ```sh
-  adb shell rm -f /cache/upgrade_test/persist.sh /cache/upgrade_test/UP_INFO_BLK_UP_TEST_SAVED_CMD
-  adb shell ': > /cache/upgrade_test/upgrade_info'
-  adb shell rm -rf /data/local/tmp/odji /data/local/tmp/s2_sdr_fpvd /data/local/tmp/s2_usb3_ctl /data/local/tmp/die_probe /data/local/tmp/s2_ap_hook.bin
-  ```
-
-  Then power the goggles off and on.
-
-A DJI firmware update or a factory reset also removes everything.
+To pause the autostart and keep the files: `adb shell touch /data/local/tmp/odji/autostart-off`
+(needs root ADB: run `./install.sh` again to undo, or see the manual steps).
 
 ### If something goes wrong
 
-- **`adb devices` is empty:** root ADB ends at power-off. Do step 1 again.
-- **No Analog in the menu:** do step 1, then read the log:
-  `adb shell cat /data/local/tmp/odji/autostart.log`
+- **"could not turn on ADB":** close DJI Assistant if it is open, unplug, plug again, wait for the normal screen
+  and run the installer again. The details are in `$TMPDIR/g3a-easy.log` (Mac) or `/tmp/g3a-easy.log` (Linux).
+- **No ANALOG in Select Aircraft after the restart:** run these (with root ADB on) and look at the last lines:
+  `adb shell cat /data/local/tmp/odji/autostart.log` and `adb shell tail -50 /data/local/tmp/odji/tg/log/tinkerglass.log`
 - **"SEM SINAL" (no signal) on screen:** check the channel of your VTX, or run **Scan channels**.
-- **The video stops after a long time:** the watchdog restarts the radio in about a minute.
+- **The video stops after a long time:** the watchdog starts the radio again in about a minute.
 
-### Beta versions (v0.3, v0.4)
+### Manual install (what `install.sh` does)
 
-There is no zip for them yet. The files are in `versions/2026-12-12_v0.4_mode_switch/` (notes in `NOTES.md`, in
-Portuguese) and `build/`. They are for testers who already run v0.2. See [CHANGELOG.md](CHANGELOG.md).
+Root ADB: in the unzipped folder,
+
+```sh
+python3 -m venv /tmp/g3a-venv && /tmp/g3a-venv/bin/pip install pyusb libusb-package
+/tmp/g3a-venv/bin/python -I tools/duml_adb_enable.py --enable --i-approve --out /tmp/g3a_adb
+adb devices
+```
+
+Then copy the version folder, check it, link it and turn on the autostart (v0.5):
+
+```sh
+T=/data/local/tmp; D=$T/odji; V=$D/tg/vendor; S=$T/g3a-stage; DIR=$(cat tg/dir)
+adb shell "mkdir -p $S $V $D/tg/data/analog /cache/upgrade_test"
+adb push "tg/$DIR" tg/files persist.sh $S/
+adb shell "cd $S/$DIR && while read -r m sum p; do [ \"\$(sha256sum \$p | cut -d' ' -f1)\" = \$sum ] || echo BAD \$p; \
+  chmod \$m \$p; done < $S/files"          # prints nothing when every file is good
+adb shell "set -e; mv $S/$DIR $V/$DIR; cp $S/files $V/$DIR/.files; ln -sfn $DIR $V/current; \
+  cp -f $S/persist.sh /cache/upgrade_test/persist.sh; chmod 755 /cache/upgrade_test/persist.sh; rm -rf $S; sync"
+adb shell 'C=/cache/upgrade_test; CMD="/system/bin/sh $C/persist.sh # upgrade_test"; printf "%s" "$CMD" > $C/UP_INFO_BLK_UP_TEST_SAVED_CMD; printf "upgrade_tag:client_saved_cmd_size\nvalue:0x%x\n" ${#CMD} > $C/upgrade_info; sync'
+```
+
+Language of the menus (`en` or `pt`, no newline): `adb shell "printf pt > $D/tg/config/lang"`.
+
+Files are renamed into place (not written over) because, on an update, the running UI has the mods loaded.
+At each power-on the stock `upgrade_test` tool runs the saved command, and `persist.sh` saves it again for the
+next boot (idea from [OpenGoggles](https://github.com/morrob955/OpenGoggles)).
 
 ---
 
 ## Português
 
-Este guia instala a **v0.2 (estável)** pelo zip da versão. Leva uns 10 minutos, uma vez só.
-
 ### Você precisa de
 
 - DJI Goggles 3 com firmware **01.00.1600**.
-- Um cabo USB-C e um computador Mac ou Linux (testado no macOS).
-- `adb` (Android platform-tools). No macOS: `brew install android-platform-tools`.
-- Python 3.
-- O zip `goggles3-analog-v0.2.0.zip` de
-  [Releases](https://github.com/pdrohm/goggles3-analog-sdr/releases/latest), descompactado.
+- Um cabo USB-C **de dados** e um computador Mac ou Linux (testado no macOS). Windows: veja abaixo.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) ou [Python 3](https://www.python.org/downloads/).
+  O instalador pega o `adb` sozinho.
 
-### 1. Ligar o ADB root
+### Instalar (do jeito fácil)
 
-Ligue o óculos e conecte no computador pelo USB. Depois:
+1. Baixe o `goggles3-analog-v*.zip` mais novo em
+   [Releases](https://github.com/pdrohm/goggles3-analog-sdr/releases/latest) e descompacte.
+2. Ligue o óculos e conecte no computador pelo USB. Espere a tela normal.
+3. **Mac:** clique duas vezes em `Install.command`. Na primeira vez o macOS pode dizer que não consegue verificar
+   o desenvolvedor: abra **Ajustes do Sistema > Privacidade e Segurança**, clique em **Abrir Mesmo Assim** e clique
+   duas vezes em `Install.command` de novo.
+   **Linux:** abra um terminal na pasta descompactada e rode `./install-easy.sh`.
+4. Espere o **PRONTO** e depois desligue e ligue o óculos.
 
-```sh
-git clone https://github.com/pdrohm/goggles3-analog-sdr.git
-cd goggles3-analog-sdr
-python3 -m venv .venv
-.venv/bin/pip install pyusb libusb-package
-.venv/bin/python -I goggles3-backup/scripts/duml_adb_enable.py --enable --i-approve --out /tmp/g3_adb
-adb devices
-```
+O que ele faz: acha o `adb`, ou baixa o platform-tools do Google para `platform-tools/` na mesma pasta. Se o óculos
+não aparece no `adb`, ele liga o ADB root pelo USB (até desligar o óculos) com o `tools/duml_adb_enable.py` (pelo
+`uv`, ou por um venv local do Python em `python-venv/`). Depois roda o `./install.sh`, que confere o firmware, copia
+os arquivos, confere cada cópia e liga a partida automática. Ele também atualiza uma versão antiga. No Linux, na
+primeira vez, ele pode pedir para adicionar uma regra do udev (com `sudo`) para o seu usuário abrir o USB do óculos.
 
-O script mostra `USB torn down ... (expected)` e depois o `adb devices` lista o óculos.
-O ADB root dura **até desligar o óculos**. Repita este passo sempre que precisar do adb de novo.
+**Idioma dos menus:** português ou inglês, pelo idioma do computador. Para escolher:
+`./install-easy.sh --lang pt` (ou `--lang en`; o `./install.sh` aceita a mesma opção). Uma instalação sem
+`--lang` mantém o idioma que já está no óculos.
 
-### 2. Copiar os arquivos
+**Windows:** ainda não funciona. Ligar o ADB precisa do driver libusb/WinUSB na interface USB 4 do óculos
+(instalado na mão com o Zadig), e o `install.sh` precisa de um shell bash. Isso não foi testado. Use Mac ou Linux.
 
-Dentro da pasta descompactada `goggles3-analog-v0.2.0`, rode os comandos do
-[passo 2 em inglês](#2-copy-the-files) (são os mesmos).
+### Instalar na mão (com seu adb e Python)
 
-**Não** copie o `mod_analog_menu.so` para `mods/`. É um menu antigo, e o carregador abre todo arquivo dessa pasta.
+Com o `adb` (no macOS: `brew install android-platform-tools`) e o Python 3 instalados, abra um terminal na pasta
+descompactada e rode `./install.sh` (opção: `--lang en|pt`).
 
-### 3. Ligar a partida automática
+### Analógico ou digital
 
-Rode o comando do [passo 3 em inglês](#3-turn-on-the-autostart). A cada partida, o programa original
-`upgrade_test` roda o comando salvo, e o `persist.sh` salva de novo para a próxima vez (ideia do
-[OpenGoggles](https://github.com/morrob955/OpenGoggles)).
+v0.5:
 
-### 4. Reiniciar o óculos
+- **Select Aircraft > ANALOG** (a última linha): o analógico liga, sem reiniciar. Na primeira vez ele busca a banda
+  e lista os canais ativos: escolha o seu.
+- Joystick para cima sobre a imagem analógica: a barra rápida (banda, canal, sinal).
+- **Select Aircraft >** seu drone O4: volta ao digital, sem reiniciar.
+- O analógico é recusado com um drone O4 armado.
+- Ao ligar, o óculos sempre começa no digital. Ajustes: **More > tinkerglass**.
 
-Desligue e ligue o óculos. Em cerca de um minuto, **Analog** aparece no fim do menu lateral, e o vídeo começa em
-5800 MHz (F4). Escolha banda e canal em **Analog**, ou use **Buscar canais**.
+v0.4:
 
-### Desligar ou remover
+- **Vídeo analógico** no menu Analog: o analógico liga em uns 15 segundos, sem reiniciar.
+- **Voltar ao digital (reinicia)** > **Sim**: o óculos reinicia no digital.
+- Ao ligar, o óculos sempre começa no digital, com o menu Analog pronto.
 
-Para isso você precisa do ADB root de novo (passo 1).
+### Remover
 
-- Pausar a partida e manter os arquivos: `adb shell touch /data/local/tmp/odji/autostart-off`
-- Remover tudo: rode os comandos de [remoção em inglês](#turn-it-off-or-remove-it) e depois desligue e ligue o
-  óculos.
+Na mesma pasta: `./uninstall.sh`, depois desligue e ligue o óculos. Uma atualização da DJI ou um reset de
+fábrica também apaga tudo.
 
-Uma atualização da DJI ou um reset de fábrica também apaga tudo.
+Para pausar a partida e manter os arquivos: `adb shell touch /data/local/tmp/odji/autostart-off`
+(precisa do ADB root: rode o `./install.sh` de novo para desfazer).
 
 ### Se algo der errado
 
-- **`adb devices` vazio:** o ADB root acaba ao desligar. Faça o passo 1 de novo.
-- **Analog não aparece no menu:** faça o passo 1 e leia o log:
-  `adb shell cat /data/local/tmp/odji/autostart.log`
+- **"não deu para ligar o ADB" / "could not turn on ADB":** feche o DJI Assistant se estiver aberto, desconecte,
+  conecte de novo, espere a tela normal e rode o instalador de novo. Os detalhes ficam em `$TMPDIR/g3a-easy.log` (Mac)
+  ou `/tmp/g3a-easy.log` (Linux).
+- **ANALOG não aparece em Select Aircraft depois de reiniciar:** rode isto (com o ADB root ligado) e veja as últimas
+  linhas: `adb shell cat /data/local/tmp/odji/autostart.log` e `adb shell tail -50 /data/local/tmp/odji/tg/log/tinkerglass.log`
 - **"SEM SINAL" na tela:** confira o canal do seu VTX, ou use **Buscar canais**.
 - **O vídeo para depois de muito tempo:** o vigia liga o rádio de novo em cerca de um minuto.
 
-### Versões beta (v0.3, v0.4)
+### Instalação manual
 
-Ainda não têm zip. Os arquivos estão em `versions/2026-12-12_v0.4_mode_switch/` (notas no `NOTES.md`) e em
-`build/`. São para quem já usa a v0.2 e quer testar. Veja o [CHANGELOG.md](CHANGELOG.md).
+Os comandos estão na [parte em inglês](#manual-install-what-installsh-does) (são os mesmos).
