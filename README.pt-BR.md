@@ -8,15 +8,19 @@ Sem receptor externo, sem módulo, sem antena extra: o óculos recebe o seu dron
 **Site:** https://pdrohm.github.io/goggles3-analog-sdr/ · **Instalar:** [INSTALL.md](INSTALL.md#português) ·
 **Mudanças:** [CHANGELOG.md](CHANGELOG.md)
 
-![O menu Analog nativo dentro do DJI Goggles 3](site/img/menu.jpg)
+![Vídeo analógico PAL gravado pelo DJI Goggles 3](docs/gallery/dvr-pal-indoor.gif)
+
+**Fotos e vídeos:** [docs/gallery](docs/gallery/README.md#português), do primeiro ruído até o vídeo com cor e o console
+em português. A ideia: abrir o FPV, e o conhecimento por trás dele, para todo piloto, sério ou de hobby.
 
 ## Versões
 
 | Versão | Estado | Destaques |
 |---|---|---|
-| **v0.2** | estável, [zip da versão](https://github.com/pdrohm/goggles3-analog-sdr/releases/latest) | vídeo com cor, desenho em ~7 ms, vigia do rádio |
+| v0.2 | estável, [zip da versão](https://github.com/pdrohm/goggles3-analog-sdr/releases/tag/v0.2.0) | vídeo com cor, desenho em ~7 ms, vigia do rádio |
 | v0.3 | beta, em `build/` | cor que aguenta sinal fraco |
 | v0.4 | beta, em `versions/2026-12-12_v0.4_mode_switch/` | troca analógico / digital pelo menu, sem computador |
+| **v0.5** | beta, testada no óculos, [zip da versão](https://github.com/pdrohm/goggles3-analog-sdr/releases/latest) | a plataforma tinkerglass: ANALOG em Select Aircraft, quatro antenas, barra rápida, menus em português |
 
 ## O que funciona
 
@@ -30,8 +34,8 @@ Sem receptor externo, sem módulo, sem antena extra: o óculos recebe o seu dron
 - **Vigia do rádio:** se o rádio para de responder, ele é ligado de novo (~1 minuto).
 - Controle de ganho rápido (sinal forte de perto) e tela **"SEM SINAL"** com chuvisco.
 - O vídeo pausa com o menu da DJI aberto e volta quando o menu fecha.
-- **v0.4 beta:** liga o analógico pelo menu em ~15 s; voltar ao digital reinicia o óculos; a partida lembra o
-  último modo.
+- **v0.4 beta:** liga o analógico pelo menu em ~15 s; voltar ao digital reinicia o óculos. O óculos
+  sempre liga no digital, com o menu Analog pronto.
 
 Testado só no **Goggles 3, firmware 01.00.1600 (build 38460)**. Em outro build os scripts não fazem nada.
 
@@ -73,7 +77,8 @@ As gravações brutas (I/Q) e o backup completo do óculos não estão no reposi
 
 ## Créditos
 
-Feito sobre o [OpenDJI](https://github.com/LAP87/OpenDJI), o [OpenGoggles](https://github.com/morrob955/OpenGoggles),
+Desde a v0.5 o receptor analógico, os menus e as travas de segurança são o
+[tinkerglass](https://github.com/tinkerglass-org/tinkerglass) (Analog FPV, do MacieGx). Feito sobre o [OpenDJI](https://github.com/LAP87/OpenDJI), o [OpenGoggles](https://github.com/morrob955/OpenGoggles),
 o [shramko-analog-fpv-link](https://github.com/AndriiShramko/shramko-analog-fpv-link) e o
 [toolya](https://github.com/grom-labs/toolya). Veja o [THIRD-PARTY.md](THIRD-PARTY.md).
 

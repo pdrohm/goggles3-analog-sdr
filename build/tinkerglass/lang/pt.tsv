@@ -1,0 +1,219 @@
+# Portuguese (pt-BR) text of the tinkerglass console. English <TAB> Portuguese.
+# A run of digits in a string on screen matches a '#' here ("Up 2h 5m" -> "Up #h #m").
+# Lines that start with '#' are comments. Keep each Portuguese text about as short as the English one.
+Up #d #h	Ligado há #d #h
+Up #h #m	Ligado há #h #m
+Up #m	Ligado há #m
+Data #% used	Dados: #% usado
+not set	não definido
+the default	o padrão
+set	definido
+on	ligado
+off	desligado
+ON	LIG
+OFF	DESL
+On	Ligado
+Off	Desligado
+STATUS	STATUS
+# more mods	mais # mods
+# more mod	mais # mod
+No mod reports a status	Nenhum mod informa status
+a PC or phone	um PC ou celular
+a device	um aparelho
+watching	assistindo
+RECENT ERRORS	ERROS RECENTES
+No errors in the log	Nenhum erro no log
+No mods	Nenhum mod
+Reboot	Reiniciar
+Reboot the goggles?	Reiniciar o óculos?
+The mods start again after the reboot.	Os mods iniciam de novo depois de reiniciar.
+Reboot now	Reiniciar agora
+Power off	Desligar
+Power off the goggles?	Desligar o óculos?
+The goggles turn off until you press the power button.	O óculos desliga até você apertar o botão de ligar.
+Power off now	Desligar agora
+Stop until reboot	Parar até reiniciar
+Stop tinkerglass?	Parar o tinkerglass?
+The mods stop now and start again after the next reboot. Settings stay.	Os mods param agora e voltam no próximo reinício. As configurações ficam.
+Stop	Parar
+Turn off permanently	Desativar de vez
+Turn off tinkerglass?	Desativar o tinkerglass?
+It stays off after reboots, until you turn it on from the PC.	Ele fica desativado após reiniciar, até você ativar pelo PC.
+Turn off	Desativar
+After applying	Depois de aplicar
+Starting…	Iniciando…
+Stopping…	Parando…
+Status	Status
+edited	editado
+live	ao vivo
+SET IN THE WEB APP	DEFINIDO NO APP WEB
+Apply changes	Aplicar mudanças
+No unsaved changes	Nenhuma mudança pendente
+All levels	Todos os níveis
+Warnings + errors	Avisos + erros
+Errors	Erros
+All logs	Todos os logs
+All mods	Todos os mods
+No lines	Nenhuma linha
+Home	Início
+Mods	Mods
+Logs	Logs
+System	Sistema
+Not started	Não iniciado
+Runs after applying	Roda depois de aplicar
+Not applied	Não aplicado
+Applied	Aplicado
+Not saved	Não salvo
+Log	Log
+Level	Nível
+Mod	Mod
+Error	Erro
+Warning	Aviso
+Info	Info
+Cancel	Cancelar
+Not powered off	Não desligou
+Not rebooted	Não reiniciou
+Off at power-on, not stopped	Desativado ao ligar, não parado
+Not turned off	Não desativado
+Not stopped	Não parado
+no settings file in the installed version	sem arquivo de configuração na versão instalada
+Rebooting…	Reiniciando…
+Powering off…	Desligando…
+Stopping mods…	Parando os mods…
+Turning off…	Desativando…
+The switch that keeps tinkerglass off at power-on could not be set.	Não foi possível gravar a opção que deixa o tinkerglass desativado ao ligar.
+Applying…	Aplicando…
+LIVE	AO VIVO
+···  # more	···  mais #
+# of #	# de #
+#-# of #	#-# de #
+# devices	# aparelhos
+# device	# aparelho
+# watching	# assistindo
+# more	mais #
+# more  ·  no video	mais #  ·  sem vídeo
+# with video  ·  # found	# com vídeo  ·  # achados
+# MHz	# MHz
+# dB	# dB
+# dBm	# dBm
+Open	Abrir
+Switch	Alternar
+Change	Mudar
+List	Lista
+Adjust	Ajustar
+Step	Passo
+Run	Iniciar
+Apply	Aplicar
+Show the line	Ver a linha
+Scroll	Rolar
+Filters	Filtros
+Lines	Linhas
+Categories	Categorias
+Close	Fechar
+Choose	Escolher
+Pick	Selecionar
+Apply & leave	Aplicar e sair
+Stop	Parar
+Search	Buscar
+SEARCH	BUSCAR
+Scan	Buscar
+BAND	BANDA
+CHANNEL	CANAL
+FREQUENCY	FREQUÊNCIA
+OK TO TUNE	OK PARA SINTONIZAR
+SIGNAL	SINAL
+OK?	OK?
+Armed	Armado
+Failed	Falhou
+Range	Faixa
+Common bands	Bandas comuns
+All channels	Todos os canais
+Searching	Buscando
+Stops the picture	Para a imagem
+Search again	Buscar de novo
+CHANNELS	CANAIS
+No video found	Nenhum vídeo achado
+No channels yet	Nenhum canal ainda
+Not in the last search	Não estava na última busca
+Video	Vídeo
+No video	Sem vídeo
+on air	no ar
+last	último
+Analog	Analógico
+Mode	Modo
+Channel	Canal
+Analog channels	Canais analógicos
+Refused: O4 armed	Recusado: O4 armado
+On air: OK again	No ar: OK de novo
+Not sent	Não enviado
+Tuned, not saved	Sintonizado, não salvo
+Radio not restored	Rádio não restaurado
+Settings	Configurações
+The installed mods: their switches, settings, status and logs	Os mods instalados: opções, configurações, status e logs
+Link	Link
+Menu	Menu
+Display	Tela
+Status icons	Ícones de status
+all	todos
+active	ativos
+Double tap opens Real View	Toque duplo abre a Real View
+Joystick left opens tinkerglass	Joystick para a esquerda abre o tinkerglass
+Hub	Hub
+Analog FPV	FPV analógico
+Bandwidth	Largura de banda
+Antennas	Antenas
+Best one	A melhor
+Two combined	Duas combinadas
+All four	As quatro
+Picture shape	Formato da imagem
+Reception HUD	HUD de recepção
+Right	Direita
+Left	Esquerda
+HUD size	Tamanho do HUD
+Small	Pequeno
+Medium	Médio
+Large	Grande
+Extra large	Extra grande
+Click filter	Filtro de cliques
+Single samples	Amostras isoladas
+Phase impulses	Impulsos de fase
+Channel filter	Filtro de canal
+Steady black level	Nível de preto estável
+Sync flywheel	Volante de sincronismo
+Hold lost lines	Segurar linhas perdidas
+Temporal filter	Filtro temporal
+Search on open	Buscar ao abrir
+Tune the analog radio, search the band	Sintonizar o rádio analógico, buscar a banda
+Analog quick bar	Barra rápida analógica
+Band and channel at the foot of the picture	Banda e canal na parte de baixo da imagem
+In Select Aircraft, pick ANALOG	Em Selecionar Aeronave, escolha ANALOG
+Aircraft List	Lista de aeronaves
+Background	Fundo
+Aurora	Aurora
+Stars	Estrelas
+Contours	Curvas
+My picture	Minha imagem
+DJI picture	Imagem da DJI
+Background picture	Imagem de fundo
+OSD Fonts	Fontes do OSD
+Your own typeface (.dpf)	Sua própria fonte (.dpf)
+Your own goggles OSD typeface (.ofa)	Sua própria fonte do OSD do óculos (.ofa)
+Overlay typeface	Fonte da sobreposição
+Overlay symbols	Símbolos da sobreposição
+Goggles OSD typeface	Fonte do OSD do óculos
+Sounds	Sons
+Melody / Mute	Melodia / Mudo
+Original	Original
+Soft click	Clique suave
+Chime	Sino
+Bubble	Bolha
+Wood	Madeira
+Tick	Tique
+Buzzer volume	Volume do buzzer
+Apply to all sounds	Aplicar a todos os sons
+Band and channel	Banda e canal
+DEVICES & VIEWERS	APARELHOS E ESPECTADORES
+# with video	# com vídeo
+# found	# achados
+about # s	cerca de # s
+no video	sem vídeo

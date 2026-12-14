@@ -1,0 +1,285 @@
+diff --git a/mods/analog/test/measure.test.ts b/mods/analog/test/measure.test.ts
+new file mode 100644
+index 0000000..d948ea9
+--- /dev/null
++++ b/mods/analog/test/measure.test.ts
+@@ -0,0 +1,23 @@
++// The analog viewer's measurement log (view/measure.h): its CSV rows, and that nothing is written without the flag file.
++// Run: pnpm test (or tsx --test mods/analog/test/measure.test.ts)
++import assert from "node:assert/strict";
++import { execFileSync, spawnSync } from "node:child_process";
++import { rmSync } from "node:fs";
++import { dirname, join, resolve } from "node:path";
++import { fileURLToPath } from "node:url";
++import { hostC } from "../../../host/testing.ts";
++import { tmpDir } from "../../../host/leftovers.ts";
++
++const { after, before, test } = hostC;
++const DIR = resolve(dirname(fileURLToPath(import.meta.url)));
++const BIN = tmpDir("tg-measure-");
++
++before(() => {
++  execFileSync("cc", ["-O2", "-Wall", "-Wextra", "-std=gnu11", "-o", join(BIN, "measure_test"), join(DIR, "measure_test.c"), "-lm"], { stdio: "inherit" });
++});
++after(() => rmSync(BIN, { recursive: true, force: true }));
++
++test("measure: CSV row matches its header; written only while the flag file exists; rotated past 2 MB", () => {
++  const r = spawnSync(join(BIN, "measure_test"), [BIN], { encoding: "utf8", timeout: 20000 });
++  assert.equal(r.status, 0, `the C test failed:\n${r.stdout ?? ""}${r.stderr ?? ""}`);
++});
+diff --git a/mods/analog/test/measure_test.c b/mods/analog/test/measure_test.c
+new file mode 100644
+index 0000000..f2f3fe7
+--- /dev/null
++++ b/mods/analog/test/measure_test.c
+@@ -0,0 +1,56 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++#include "../view/measure.h"
++#include <math.h>
++#include <stdlib.h>
++
++static int fails;
++#define CHECK(c) do { if (!(c)) { fails++; printf("FAIL line %d: %s\n", __LINE__, #c); } } while (0)
++
++static long size_of(const char *p) { struct stat st; return stat(p, &st) == 0 ? (long)st.st_size : -1; }
++static int commas(const char *s) { int n = 0; for (; *s; s++) n += *s == ','; return n; }
++static int lines(const char *p) {
++    FILE *f = fopen(p, "r"); int n = 0, c;
++    if (!f) return -1;
++    while ((c = fgetc(f)) != EOF) n += c == '\n';
++    fclose(f);
++    return n;
++}
++
++int main(int argc, char **argv) {
++    if (argc != 2) return 2;
++    measure_paths(argv[1]);
++    measure_t m = { .wall_s = 1765700000.5, .t_s = 12, .mhz = 5800, .pal = 1, .colour = 1, .video = 1, .fields = 50, .synced_pct = 100,
++                    .shown = 50, .chase = 1, .lat_ms = 1.25, .lat_max_ms = 3.5, .signal_db = -71, .gain = 20,
++                    .ant_db = { -71, -74.5, NAN, -80 } };
++    char row[400];
++    CHECK(measure_format(row, sizeof row, &m));
++    CHECK(commas(row) == commas(MEASURE_HEADER));
++    CHECK(strstr(row, ",PAL,1,1,50.0,100,50.0,chase,1.25,3.50,") != NULL);
++    CHECK(strstr(row, ",-71.0,-74.5,,-80.0\n") != NULL);
++    m.lat_ms = -1;
++    CHECK(measure_format(row, sizeof row, &m) && strstr(row, ",chase,,,") != NULL);
++    char small[40];
++    CHECK(!measure_format(small, sizeof small, &m));
++
++    /* no flag: nothing written, and off */
++    unlink(g_measure.flag); unlink(g_measure.csv);
++    strcpy(g_measure.row, row);
++    measure_flush();
++    CHECK(!measure_on() && size_of(g_measure.csv) < 0 && !g_measure.row[0]);
++    /* flag: the header once, then the rows */
++    FILE *f = fopen(g_measure.flag, "w"); if (f) fclose(f);
++    strcpy(g_measure.row, row); measure_flush();
++    strcpy(g_measure.row, row); measure_flush();
++    measure_flush();                    /* no row handed over: nothing */
++    CHECK(measure_on() && lines(g_measure.csv) == 3);
++    /* past 2 MB: to .1, and a new file with its header */
++    CHECK(truncate(g_measure.csv, (2 << 20) + 1) == 0);
++    strcpy(g_measure.row, row); measure_flush();
++    char old[320]; snprintf(old, sizeof old, "%s.1", g_measure.csv);
++    CHECK(size_of(old) == (2 << 20) + 1 && lines(g_measure.csv) == 2);
++    unlink(g_measure.flag);
++    measure_flush();
++    CHECK(!measure_on());
++    if (!fails) printf("ok\n");
++    return fails != 0;
++}
+diff --git a/mods/analog/view/later.h b/mods/analog/view/later.h
+index 4c12695..edb4c10 100644
+--- a/mods/analog/view/later.h
++++ b/mods/analog/view/later.h
+@@ -15,7 +15,7 @@
+ #include <sys/stat.h>
+ #include <unistd.h>
+ 
+-enum { LATER_STATUS, LATER_CLOCK, LATER_LOG, LATER_FLIGHT, LATER_READ, LATER_N };         /* each is filled by one thread only */
++enum { LATER_STATUS, LATER_CLOCK, LATER_LOG, LATER_FLIGHT, LATER_READ, LATER_MEASURE, LATER_N };         /* each is filled by one thread only */
+ 
+ static struct {
+     sem_t sem;
+diff --git a/mods/analog/view/measure.h b/mods/analog/view/measure.h
+new file mode 100644
+index 0000000..be90cc4
+--- /dev/null
++++ b/mods/analog/view/measure.h
+@@ -0,0 +1,94 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++/*
++ * Measurement log for latency and range tests: one CSV row a second while a flag file exists.
++ *
++ *   touch <run>/analog-measure        on; the viewer sees it within a second
++ *   rm    <run>/analog-measure        off
++ *   <run>/analog-measure.csv          the rows; renamed to .csv.1 past 2 MB (later.h)
++ *
++ * The picture's threads only fill a row in memory (one snprintf a second). The flag check (access) and the write run on
++ * later.h's thread, as every other file of the viewer: flash never holds up the picture. Without the flag nothing
++ * is written. Columns: MEASURE_HEADER.
++ */
++#ifndef ANALOG_MEASURE_H
++#define ANALOG_MEASURE_H
++#include <stdio.h>
++#include <string.h>
++#include <sys/stat.h>
++#include <unistd.h>
++
++#define MEASURE_FLAG "analog-measure"
++#define MEASURE_CSV  "analog-measure.csv"
++
++#define MEASURE_HEADER "wall_s,t_s,mhz,standard,colour,video,fields_per_s,synced_pct,shown_per_s,mode,lat_ms,lat_max_ms," \
++                       "late_rows_pct,dropped,no_buffer,display_skipped,display_errors,lost_pct,restarts,signal_db,gain,noise_pct," \
++                       "ant0_db,ant1_db,ant2_db,ant3_db\n"
++
++typedef struct {
++    double wall_s, t_s;                 /* wall clock (Unix seconds) and seconds since the picture started */
++    int mhz, pal, colour, video;        /* video: the status file's verdict */
++    double fields, synced_pct, shown;   /* per second; synced: fields with a clear picture */
++    int chase;                          /* 1: rows go to the panel as they come in (pace.h); 0: whole fields */
++    double lat_ms, lat_max_ms;          /* chase: from the line on air to its row on the panel; whole fields: from the
++                                           radio frame that ended the field to its push to the display. <0: none */
++    double late_pct;                    /* chase: rows written too late for the refresh they were meant for */
++    unsigned dropped, no_buffer, skipped, errors;  /* fields the decoder had no slot for, no screen buffer, display's */
++    double lost_pct;                    /* samples lost before the decoder */
++    unsigned restarts;                  /* of the radio's stream */
++    int signal_db, gain;                /* the frames' peak less the gain (view.c signal_db: not an RSSI) */
++    double noise_pct;                   /* phase jumps */
++    double ant_db[4];                   /* four antennas combined: each one's power against the strongest; NAN: not known */
++} measure_t;
++
++static struct {
++    char flag[300], csv[300];
++    char row[400];
++    int on;                             /* atomic: the flag was there at the last look */
++} g_measure;
++
++static void measure_paths(const char *dir) {
++    snprintf(g_measure.flag, sizeof g_measure.flag, "%s/%s", dir, MEASURE_FLAG);
++    snprintf(g_measure.csv, sizeof g_measure.csv, "%s/%s", dir, MEASURE_CSV);
++}
++
++static int measure_on(void) { return __atomic_load_n(&g_measure.on, __ATOMIC_RELAXED); }
++
++static void measure_db(char *out, size_t n, double v) {
++    if (v != v) out[0] = 0;             /* NAN: empty */
++    else snprintf(out, n, "%.1f", v);
++}
++
++/* The row, ending in a newline. 0: it did not fit */
++static int measure_format(char *out, size_t n, const measure_t *m) {
++    char a[4][16], lat[16], lmax[16];
++    for (int i = 0; i < 4; i++) measure_db(a[i], sizeof a[i], m->ant_db[i]);
++    if (m->lat_ms < 0) lat[0] = lmax[0] = 0;
++    else { snprintf(lat, sizeof lat, "%.2f", m->lat_ms); snprintf(lmax, sizeof lmax, "%.2f", m->lat_max_ms); }
++    const int r = snprintf(out, n, "%.3f,%.1f,%d,%s,%d,%d,%.1f,%.0f,%.1f,%s,%s,%s,%.1f,%u,%u,%u,%u,%.3f,%u,%d,%d,%.2f,%s,%s,%s,%s\n",
++                           m->wall_s, m->t_s, m->mhz, m->pal ? "PAL" : "NTSC", m->colour, m->video, m->fields, m->synced_pct,
++                           m->shown, m->chase ? "chase" : "field", lat, lmax, m->late_pct, m->dropped, m->no_buffer, m->skipped,
++                           m->errors, m->lost_pct, m->restarts, m->signal_db, m->gain, m->noise_pct, a[0], a[1], a[2], a[3]);
++    return r > 0 && (size_t)r < n;
++}
++
++/* On later.h's thread: look for the flag, and append the row handed over (if any) */
++static void measure_flush(void) {
++    const int on = access(g_measure.flag, F_OK) == 0;
++    __atomic_store_n(&g_measure.on, on, __ATOMIC_RELAXED);
++    if (!on || !g_measure.row[0]) { g_measure.row[0] = 0; return; }
++    struct stat st;
++    const int fresh = stat(g_measure.csv, &st) != 0 || st.st_size == 0;
++    if (fresh || st.st_size > (2 << 20)) {
++        if (!fresh) {
++            char old[sizeof g_measure.csv + 4];
++            snprintf(old, sizeof old, "%s.1", g_measure.csv);
++            rename(g_measure.csv, old);
++        }
++        FILE *f = fopen(g_measure.csv, "w");
++        if (f) { fputs(MEASURE_HEADER, f); fclose(f); }
++    }
++    FILE *f = fopen(g_measure.csv, "a");
++    if (f) { fputs(g_measure.row, f); fclose(f); }
++    g_measure.row[0] = 0;
++}
++#endif
+diff --git a/mods/analog/view/view.c b/mods/analog/view/view.c
+index a0ff206..09fd4d1 100644
+--- a/mods/analog/view/view.c
++++ b/mods/analog/view/view.c
+@@ -36,6 +36,7 @@
+ #include "gfsk.h"
+ #include "hud.h"
+ #include "later.h"
++#include "measure.h"
+ #include "pace.h"
+ #include "picture.h"
+ #include "radio.h"
+@@ -776,6 +777,52 @@ static void flight_report(int mhz, uint64_t t, uint64_t start) {
+     last = t; lost0 = g_lost; jumps0 = g_jumps; steps0 = g_steps; fields0 = V.fields; synced0 = V.synced; r0 = r;
+ }
+ 
++/* Once a second, for measure.h: a row only while its flag is there; the flag is looked for on later.h's thread */
++static void measure_tick(int mhz, uint64_t t, uint64_t start) {
++    static uint64_t last, lost0, jumps0, steps0, shown_lat0;
++    static unsigned fields0, synced0, shown0, late0, nobuf0;
++    static screen_stats_t d0;
++    static radio_stats_t r0;
++    if (!last) last = t;
++    if (t - last < 1000000u || __atomic_load_n(&g_later.f[LATER_MEASURE].full, __ATOMIC_ACQUIRE)) return;
++    const double s = (t - last) / 1e6;
++    radio_stats_t r; screen_stats_t d;
++    radio_stats(&r); screen_stats(&d);
++    pthread_mutex_lock(&G.mu);          /* G's sums are reset only by report(), which runs without a status file */
++    const unsigned rows = G.n, tears = G.tears;
++    const double sum = G.sum, max = G.max;
++    G.n = G.tears = 0; G.sum = G.max = 0;
++    pthread_mutex_unlock(&G.mu);
++    const unsigned f = V.fields - fields0, sh = g_out.shown - shown0;
++    const uint64_t lat_sum = g_out.lat_sum - shown_lat0, lat_max = g_out.lat_max;
++    g_out.lat_max = 0;
++    g_measure.row[0] = 0;
++    if (measure_on()) {
++        pthread_mutex_lock(&C.mu);
++        const int pk = g_peak[g_ant], pk_gain = g_peak_gain[g_ant];
++        pthread_mutex_unlock(&C.mu);
++        const uint32_t w = __atomic_load_n(&g_heard, __ATOMIC_RELAXED);
++        float p[4], most = 0;
++        for (int a = 0; a < 4; a++) { __atomic_load(&g_antnow[a], &p[a], __ATOMIC_RELAXED); if (p[a] > most) most = p[a]; }
++        measure_t m = {
++            .wall_s = (double)time(NULL), .t_s = (t - start) / 1e6, .mhz = mhz, .pal = D.out_h == 288, .colour = D.color_locked,
++            .video = __atomic_load_n(&g_video, __ATOMIC_RELAXED), .fields = f / s, .synced_pct = f ? (V.synced - synced0) * 100.0 / f : 0,
++            .shown = sh / s, .chase = rows > 0, .lat_ms = rows ? sum / rows / 1e3 : sh ? lat_sum / 1e3 / sh : -1,
++            .lat_max_ms = rows ? max / 1e3 : lat_max / 1e3, .late_pct = rows ? 100.0 * tears / rows : 0,
++            .dropped = g_out.late - late0, .no_buffer = g_out.no_buffer - nobuf0, .skipped = d.dropped - d0.dropped,
++            .errors = d.errors - d0.errors, .lost_pct = (g_lost - lost0) * 100.0 / (RADIO_RATE * s), .restarts = r.restarts - r0.restarts,
++            .signal_db = signal_db(pk, pk_gain), .gain = pk_gain,
++            .noise_pct = g_steps - steps0 ? (g_jumps - jumps0) * 100.0 / (g_steps - steps0) : 0,
++        };
++        for (int a = 0; a < 4; a++)
++            m.ant_db[a] = (w >> 24) == 0x0fu && most > 0 ? m.signal_db + 10 * log10(p[a] > most * 1e-6f ? p[a] / most : 1e-6) : NAN;
++        if (!measure_format(g_measure.row, sizeof g_measure.row, &m)) g_measure.row[0] = 0;
++    }
++    later_call(LATER_MEASURE, measure_flush);
++    last = t; lost0 = g_lost; jumps0 = g_jumps; steps0 = g_steps; fields0 = V.fields; synced0 = V.synced; shown0 = g_out.shown;
++    shown_lat0 = g_out.lat_sum; late0 = g_out.late; nobuf0 = g_out.no_buffer; d0 = d; r0 = r;
++}
++
+ int main(int argc, char **argv) {
+     int mhz = 0, secs = 0, antennas = RADIO_ALL;
+     uint32_t flags = RADIO_FLAGS;
+@@ -840,6 +887,7 @@ int main(int argc, char **argv) {
+     if (!fixed_flags) flags = (set.wide ? RADIO_FLAGS_20 : RADIO_FLAGS) | (set.combine == 2 ? IQP_F_FOUR : set.combine ? IQP_F_COMBINE : 0u) | (fast ? IQP_F_FAST_GAIN : 0u);
+     __atomic_store_n(&g_mrc4_dc, (flags & IQP_F_BW(15)) == IQP_F_BW(5) ? 3 : 2, __ATOMIC_RELAXED);
+     g_flags = flags;
++    if (g_status) measure_paths(TG_PATH_RUN);
+     if (!file && g_status) hud_start(hud_sample, TG_PATH_CONFIG "/" SETTINGS_FILE);   /* before first_in_line: not real-time */
+     if (!file && g_status) flight_log("picture starts: %s, %d MHz, %s MHz wide, gain %d, %s", g_name, mhz, (flags & IQP_F_BW(15)) == IQP_F_BW(5) ? "20" : "10", g_gain, g_width == PIC_WIDE ? "16:9" : "4:3");
+     if (!file && g_status && (flags & (IQP_F_COMBINE | IQP_F_FOUR))) flight_log("antennas: %s combined", (flags & IQP_F_FOUR) ? "all four" : "the best two");
+@@ -898,6 +946,7 @@ int main(int argc, char **argv) {
+             if (!file && !fixed_flags && set.combine != combine) { flight_log("antennas: %s, the picture starts again", set.combine == 2 ? "all four combined" : set.combine ? "two combined" : "the best one"); rc = VIEW_RESTART; break; }
+         }
+         if (g_status) flight_report(mhz, t, start);
++        if (g_status) measure_tick(mhz, t, start);
+     }
+ out:
+     if (cleaning) {

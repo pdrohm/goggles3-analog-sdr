@@ -57,3 +57,7 @@ results/step7_iq/
 
 # Landing page build helpers (page lives in site/)
 site/node_modules/
+
+# Release build output
+dist/
+build/tinkerglass/out/

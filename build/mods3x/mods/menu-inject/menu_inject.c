@@ -609,9 +609,9 @@ static void mode_request(const char *mode)
     log_line(mode);
 }
 
-static const char *const PG_BANDS[6] = {"A", "B", "E", "F", "R", "L"};
+static const char *const PG_BANDS[6] = {"A", "B", "E", "F", "R", "H"};
 static const char *const PG_BAND_NAMES[6] = {
-    "A  Boscam A", "B  Boscam B", "E  Boscam E", "F  Fatshark", "R  Raceband", "L  Lowband"
+    "A  Boscam A", "B  Boscam B", "E  Boscam E", "F  Fatshark", "R  Raceband", "H  Banda H"
 };
 static const int PG_FREQ[6][8] = {
     {5865,5845,5825,5805,5785,5765,5745,5725},
@@ -619,7 +619,7 @@ static const int PG_FREQ[6][8] = {
     {5705,5685,5665,5645,5885,5905,5925,5945},
     {5740,5760,5780,5800,5820,5840,5860,5880},
     {5658,5695,5732,5769,5806,5843,5880,5917},
-    {5362,5399,5436,5473,5510,5547,5584,5621},
+    {5653,5703,5753,5803,5853,5903,5953,6003},   /* H8 is above the radio (5969): the engine refuses it */
 };
 static int g_band = 3, g_chan = 0, g_state_loaded;
 
@@ -781,10 +781,9 @@ static void *pg_build(int page)
         i = put_s(b, i, "   "); i = put_d(b, i, PG_FREQ[g_band][g_chan]); i = put_s(b, i, " MHz"); b[i] = 0;
         pg_add(ds, b, PG_CHAN);
         pg_add(ds, "Buscar canais", PG_SEARCH);
-        pg_add(ds, "Fechar v\xed" "deo anal\xf3" "gico", PG_CLOSE);
-        pg_add(ds, "Voltar ao digital (reinicia)", PG_DIGITAL);
+        pg_add(ds, "Voltar ao digital", PG_DIGITAL);
     } else if (page == 3) {
-        pg_add(ds, "Sim: reiniciar no digital", PG_DIG_YES);
+        pg_add(ds, "Sim: voltar ao digital", PG_DIG_YES);
         pg_add(ds, "Cancelar", PG_DIG_NO);
     } else if (page == 1) {
         for (int k = 0; k < 6; k++) {
@@ -861,6 +860,8 @@ static void pg_row_action(void *obj, void *sender)
             ((fn_voidp)(*(void ***)root)[SLOT_DISMISS])(root);   /* our hook -> stock */
         sys_unlink(SV_OFF_PATH);
         log_line("video: on now");
+        g3_load_state();
+        g3_tune();                   /* the remembered channel, for the analog engine (analog.cmd) */
         mode_request("analog");      /* radio off (digital boot): modo.sh hooks it */
         return;
     }

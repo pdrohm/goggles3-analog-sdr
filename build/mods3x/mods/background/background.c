@@ -209,6 +209,10 @@ static void bg_load_conf(char *buf, size_t n)
 
 static int bg_should_serve(const char *path, char *out, size_t n)
 {
+    /* fast path: only the stock pictures in /system/etc/extern_bitmap (no config read for other files) */
+    static const char dir[] = "/system/etc/extern_bitmap/";
+    const char *k = NULL, *fb = NULL;
+    if (!path || strncmp(path, dir, sizeof dir - 1) || !bg_key_for(bg_basename(path), &k, &fb)) return 0;
     char conf[BG_MAX];
     bg_load_conf(conf, sizeof conf);
     if (!bg_redirect(path, conf, out, n)) return 0;

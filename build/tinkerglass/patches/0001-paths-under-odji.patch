@@ -1,0 +1,96 @@
+diff --git a/contract/device.json b/contract/device.json
+index f62c194..55ba96a 100644
+--- a/contract/device.json
++++ b/contract/device.json
+@@ -5,30 +5,30 @@
+   "sdk": "1.1.0",
+   "index_format": 1,
+   "paths": {
+-    "vendor_mount": "/vendor",
+-    "vendor_root": "/vendor/tinkerglass",
+-    "current": "/vendor/tinkerglass/current",
+-    "boot_rc": "/vendor/tinkerglass/boot.rc",
+-    "cache_dir": "/cache/upgrade_test",
++    "vendor_mount": "/data",
++    "vendor_root": "/data/local/tmp/odji/tg/vendor",
++    "current": "/data/local/tmp/odji/tg/vendor/current",
++    "boot_rc": "/data/local/tmp/odji/tg/vendor/boot.rc",
++    "cache_dir": "/data/local/tmp/odji/tg/cache-unused",
+     "bootmode": "/sys/devices/platform/soc/soc:bootmode/bootmode",
+     "aging_state": "/data/dji/amt/state",
+     "blackbox_log": "/blackbox/system/system.log",
+-    "data_root": "/data/tinkerglass",
+-    "config": "/data/tinkerglass/config",
+-    "data": "/data/tinkerglass/data",
+-    "state": "/data/tinkerglass/state",
+-    "log": "/data/tinkerglass/log",
+-    "run": "/data/tinkerglass/run",
+-    "stage": "/data/tinkerglass/stage",
+-    "uploads": "/data/tinkerglass/uploads",
++    "data_root": "/data/local/tmp/odji/tg",
++    "config": "/data/local/tmp/odji/tg/config",
++    "data": "/data/local/tmp/odji/tg/data",
++    "state": "/data/local/tmp/odji/tg/state",
++    "log": "/data/local/tmp/odji/tg/log",
++    "run": "/data/local/tmp/odji/tg/run",
++    "stage": "/data/local/tmp/odji/tg/stage",
++    "uploads": "/data/local/tmp/odji/tg/uploads",
+     "ui_binary": "/system/bin/dji_glasses",
+     "dji_lib_dir": "/system/lib64",
+     "shell": "/system/bin/sh",
+     "input_dir": "/dev/input",
+     "dev_mem": "/dev/mem",
+-    "legacy_natartos": "/vendor/natartos",
+-    "legacy_data_root": "/data/vendor/tinkerglass",
+-    "analog_dir": "/data/tinkerglass/data/analog",
++    "legacy_natartos": "/data/local/tmp/odji/tg/legacy-none",
++    "legacy_data_root": "/data/local/tmp/odji/tg/legacy-data-none",
++    "analog_dir": "/data/local/tmp/odji/tg/data/analog",
+     "radio_reset": "/sys/class/gpio/gpio0/value",
+     "radio_power_1": "/sys/class/gpio/gpio96/value",
+     "radio_power_2": "/sys/class/gpio/gpio99/value",
+diff --git a/device/runtime/boot/boot.rc b/device/runtime/boot/boot.rc
+index 330de97..8e33a2e 100644
+--- a/device/runtime/boot/boot.rc
++++ b/device/runtime/boot/boot.rc
+@@ -1,5 +1,5 @@
+ # tinkerglass boot start. Fixed content: never generated. Installed inside every
+-# version and, unchanged, at /vendor/tinkerglass/boot.rc; init parses it at runtime
++# version and, unchanged, at /data/local/tmp/odji/tg/vendor/boot.rc; init parses it at runtime
+ # when `tgd boot` planted the boot trigger in /cache/upgrade_test and the
+ # trigger's command set `ctl.loadrc`.
+ #
+@@ -19,13 +19,13 @@ on property:dji.tinkerglass.boot=1
+ on property:dji.tinkerglass.ping=1
+     setprop dji.tinkerglass.pong 1
+ 
+-service tinkerglass_boot /vendor/tinkerglass/current/bin/tgd boot
++service tinkerglass_boot /data/local/tmp/odji/tg/vendor/current/bin/tgd boot
+     user root
+     group root system input
+     disabled
+     oneshot
+ 
+-service tinkerglass /vendor/tinkerglass/current/bin/tgd start
++service tinkerglass /data/local/tmp/odji/tg/vendor/current/bin/tgd start
+     user root
+     group root system input
+     disabled
+@@ -33,7 +33,7 @@ service tinkerglass /vendor/tinkerglass/current/bin/tgd start
+ 
+ # the USB switch of a host session (tgd usb switch): under init, because stopping adbd kills
+ # everything in its cgroup, an ADB shell's children included
+-service tinkerglass_usbswitch /vendor/tinkerglass/current/bin/tgd usb enter
++service tinkerglass_usbswitch /data/local/tmp/odji/tg/vendor/current/bin/tgd usb enter
+     user root
+     group root
+     disabled
+@@ -59,7 +59,7 @@ on property:dji.tinkerglass.usb=1
+     mount functionfs tgv /dev/usb-ffs/tgv no_disconnect=1
+     start tinkerglass_usbd
+ 
+-service tinkerglass_usbd /vendor/tinkerglass/current/bin/tg-usbd
++service tinkerglass_usbd /data/local/tmp/odji/tg/vendor/current/bin/tg-usbd
+     user root
+     group root
+     disabled
